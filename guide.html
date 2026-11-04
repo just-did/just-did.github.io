@@ -38,6 +38,30 @@
     <p class="page-lead" data-zh="三步连起来，之后每天要做的只有一件事：记。" data-en="Connect in three steps. After that, there is only one thing to do every day: record."></p>
   </section>
 
+  <!-- demo video -->
+  <section class="section-tight demo-section">
+    <div class="container">
+      <div class="demo-wrap">
+        <div class="demo-card">
+          <div class="demo-head">
+            <span>演示视频</span>
+            <a href="https://www.bilibili.com/video/BV1ZqxD6gEWt/" target="_blank" rel="noopener" data-zh="在 B 站观看 ↗" data-en="Watch on Bilibili ↗"></a>
+          </div>
+          <div class="demo-frame" id="demo-frame">
+            <button type="button" class="demo-cover" id="demo-play">
+              <span class="demo-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="demo-cover-title" data-zh="just-did 使用演示" data-en="just-did demo"></span>
+              <span class="demo-cover-sub" data-zh="点击播放 · 需联网" data-en="Click to play · network required"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /demo video -->
+
   <section class="section-tight container">
     <h2 class="guide-sub" data-zh="快速上手" data-en="Quick start"></h2>
     <div class="step">
@@ -133,6 +157,38 @@
   </div>
 </footer>
 <!-- /footer -->
+
+<script>
+/* demo video — 点击封面后再加载 B 站播放器（方案 B） */
+(function () {
+  "use strict";
+
+  var PLAYER_SRC = "https://player.bilibili.com/player.html"
+    + "?bvid=BV1ZqxD6gEWt"
+    + "&page=1"
+    + "&autoplay=1"
+    + "&danmaku=0"
+    + "&high_quality=1";
+
+  var btn = document.getElementById("demo-play");
+  var frame = document.getElementById("demo-frame");
+  if (!btn || !frame) return;
+
+  btn.addEventListener("click", function () {
+    var iframe = document.createElement("iframe");
+    iframe.src = PLAYER_SRC;
+    iframe.title = "just-did 使用演示视频";
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("scrolling", "no");
+    iframe.setAttribute("allowfullscreen", "true");
+    iframe.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture");
+
+    frame.innerHTML = "";
+    frame.appendChild(iframe);
+    iframe.focus();
+  });
+})();
+</script>
 
 </body>
 </html>
