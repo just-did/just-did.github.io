@@ -163,32 +163,44 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
-  color: var(--muted);
+  color: #6B675F;
   cursor: pointer;
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.theme-toggle:hover {
+  color: #166AF5;
+  background: var(--surface);
+  border-color: #166AF5;
+}
+
+/* 基类：只负责尺寸，绝不写 display: none */
+.theme-toggle__icon {
+  display: block;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
-.theme-toggle:hover { color: var(--fg); background: var(--surface); }
 
-/* 日间显示月亮（点击进入夜间），夜间显示太阳 */
-.theme-toggle .theme-icon {
-  display: none;
-  width: 16px;
-  height: 16px;
-}
-.theme-toggle .theme-icon-moon { display: block; }
+/* 日间：只显示月亮 */
+.theme-toggle__icon--sun { display: none; }
 
-:root[data-theme="dark"] .theme-toggle .theme-icon-moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .theme-icon-sun { display: block; }
+/* 夜间：切到太阳；按钮颜色换成浅灰以适配深底 */
+:root[data-theme="dark"] .theme-toggle { color: #E8E6E1; }
+:root[data-theme="dark"] .theme-toggle__icon--moon { display: none; }
+:root[data-theme="dark"] .theme-toggle__icon--sun  { display: block; }
 
+/* 无 JS 且系统深色时的回退 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-toggle .theme-icon-moon { display: none; }
-  :root:not([data-theme]) .theme-toggle .theme-icon-sun { display: block; }
+  :root:not([data-theme]) .theme-toggle { color: #E8E6E1; }
+  :root:not([data-theme]) .theme-toggle__icon--moon { display: none; }
+  :root:not([data-theme]) .theme-toggle__icon--sun  { display: block; }
 }
 
 .nav-toggle {
