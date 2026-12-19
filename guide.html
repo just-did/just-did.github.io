@@ -70,7 +70,7 @@
         <li><a href="#migration"><span class="guide-toc-number" aria-hidden="true">06</span><span data-zh="换电脑迁移" data-en="Move to a new PC">换电脑迁移</span></a></li>
         <li><a href="#cleanup"><span class="guide-toc-number" aria-hidden="true">07</span><span data-zh="清理历史记录" data-en="Clear old records">清理历史记录</span></a></li>
         <li><a href="#config"><span class="guide-toc-number" aria-hidden="true">08</span><span data-zh="桌面端配置" data-en="Desktop configuration">桌面端配置</span></a></li>
-        <li><a href="#backup"><span class="guide-toc-number" aria-hidden="true">09</span><span data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</span></a></li>
+        <li><a href="#backup"><span class="guide-toc-number" aria-hidden="true">09</span><span data-zh="备份与导入" data-en="Backup and import">备份与导入</span></a></li>
       </ol>
       </nav>
     </details>
@@ -120,7 +120,7 @@
 <div class="step guide-task"><h3 class="step-title" data-zh="随手记" data-en="Capture an entry">随手记</h3><p class="step-text" data-zh="电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。" data-en="PC: click the floating window to open the input; press Enter to save. Double-click it to open the main window.">电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。</p>
 <p class="step-text" data-zh="手机：打开应用直接输入。记录按日期保存在手机暂存区，稍后再同步也可以。" data-en="Phone: open the app and type. Your entries are saved by date on the phone until you sync them.">手机：打开应用直接输入。记录按日期保存在手机暂存区，稍后再同步也可以。</p></div>
 <h3 class="step-title guide-legacy-anchor" id="review"><span data-zh="回看与复制日报" data-en="Review and copy reports">回看与复制日报</span></h3>
-<div class="step guide-task"><h3 class="step-title" data-zh="打开当天日报" data-en="Open a daily report">打开当天日报</h3><p class="step-text" data-zh="电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 可选中日报文字，按 Ctrl+C 复制。" data-en="PC: select a date with entries to view its timeline. In Windows 1.2.1, select report text and press Ctrl+C to copy it.">电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 可选中日报文字，按 Ctrl+C 复制。</p>
+<div class="step guide-task"><h3 class="step-title" data-zh="打开当天日报" data-en="Open a daily report">打开当天日报</h3><p class="step-text" data-zh="电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 或更新版本可选中日报文字，按 Ctrl+C 复制。" data-en="PC: select a date with entries to view its timeline. In Windows 1.2.1 or later, select report text and press Ctrl+C to copy it.">电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 或更新版本可选中日报文字，按 Ctrl+C 复制。</p>
 <p class="step-text" data-zh="手机：在日历中打开暂存记录或已拉取的日报，已保存在手机上的内容可离线查看。" data-en="Phone: open staged entries or fetched reports from the calendar. Content already on the phone is available offline.">手机：在日历中打开暂存记录或已拉取的日报，已保存在手机上的内容可离线查看。</p></div>
 
 <h2 class="guide-sub" id="sync" data-chapter="03" data-zh="手机与电脑同步" data-en="Sync phone and PC">手机与电脑同步</h2>
@@ -132,7 +132,7 @@
 <h2 class="guide-sub" id="network" data-chapter="04" data-zh="网络说明" data-en="Network and troubleshooting">网络说明</h2>
 <p class="step-text" data-zh="日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。" data-en="Daily sync and PC migration require the devices to share a local network. Do not expose the port to the internet. Ethernet on the PC and Wi-Fi on the phone can work if the devices are on the same LAN and can reach one another.">日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。</p>
 <ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="确认设备在同一网络" data-en="Check the local network">确认设备在同一网络</h3><p class="step-text" data-zh="确认手机没有连到访客网络，电脑和手机没有被网络隔离。" data-en="Check that the phone is not on a guest network and that the network does not isolate the devices.">确认手机没有连到访客网络，电脑和手机没有被网络隔离。</p></div></li>
-<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="确认电脑端服务已开启" data-en="Check the desktop service">确认电脑端服务已开启</h3><p class="step-text" data-zh="日常同步使用 Windows 1.2.1 的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。" data-en="Daily sync in Windows 1.2.1 uses TCP port 18080. For migration, scan the QR code generated for the current step rather than assuming it uses port 18080.">日常同步使用 Windows 1.2.1 的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="确认电脑端服务已开启" data-en="Check the desktop service">确认电脑端服务已开启</h3><p class="step-text" data-zh="日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。" data-en="Daily sync on Windows uses TCP port 18080. For migration, scan the QR code generated for the current step rather than assuming it uses port 18080.">日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。</p></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="检查 Windows 防火墙，再重试" data-en="Check Windows Firewall, then retry">检查 Windows 防火墙，再重试</h3><p class="step-text" data-zh="在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。" data-en="On a trusted LAN, check whether Windows Firewall allows incoming connections for Just Did. Leave the firewall enabled. Scan again, or follow the retry prompt if a migration is already in progress.">在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。</p></div></li></ol>
 
 <h2 class="guide-sub" id="storage" data-chapter="05" data-zh="数据存储" data-en="Data storage">数据存储</h2>
@@ -152,9 +152,10 @@
 <div class="step guide-task"><h3 class="step-title" data-zh="电脑端：按日期清理" data-en="PC: clear records by date">电脑端：按日期清理</h3><p class="step-text" data-zh="在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。" data-en="Open storage management under Data Management on the PC. Stop the sync service and make sure there are no unfinished sync batches before clearing records.">在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。</p>
 <p class="step-text" data-zh="可以选中具体日期，也可以选择清理一周前、一月前或一年前的记录。先核对范围和数量，再在确认界面执行。" data-en="Select specific dates, or clear records older than a week, month or year. Check the date range and count before confirming.">可以选中具体日期，也可以选择清理一周前、一月前或一年前的记录。先核对范围和数量，再在确认界面执行。</p>
 <p class="note-box" data-zh="清理会删除日报原文及索引，不能在应用里撤销。执行前请核对所选日期。" data-en="Clearing deletes the report files and index entries and cannot be undone in the app. Double-check the selected dates before confirming.">清理会删除日报原文及索引，不能在应用里撤销。执行前请核对所选日期。</p></div>
+      <p class="guide-related"><a href="#backup" data-zh="清理前先导出备份" data-en="Export a backup before clearing records">清理前先导出备份</a></p>
 
     <h2 class="guide-sub" id="config" data-chapter="08" data-zh="桌面端配置（config.yml）" data-en="Desktop configuration (config.yml)">桌面端配置（config.yml）</h2>
-    <p class="step-text" data-zh="适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。" data-en="For Windows desktop 1.2.1. When launched directly from the extracted folder, config.yml is usually next to JustDid.exe. If the file is missing, the app attempts to create it.">适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。</p>
+    <p class="step-text" data-zh="适用于当前 Windows 桌面端。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。" data-en="For the current Windows desktop version. When launched directly from the extracted folder, config.yml is usually next to JustDid.exe. If the file is missing, the app attempts to create it.">适用于当前 Windows 桌面端。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。</p>
     <div class="config-reference">
       <section class="card config-card config-card-active" aria-labelledby="config-effective">
         <div class="config-card-heading">
@@ -164,7 +165,7 @@
         <div class="config-overview">
           <div>
             <dl class="config-key"><div><dt><span data-zh="配置项" data-en="Key">配置项</span></dt><dd><code>data-root</code></dd></div><div><dt><span data-zh="默认值" data-en="Default">默认值</span></dt><dd><code>just-did-data</code></dd></div></dl>
-            <p class="step-text" data-zh="存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。如果做过数据迁移，实际使用的目录以已保存的迁移状态为准。" data-en="Stores plain-text reports and the SQLite index. Use an absolute path, or a path relative to JustDid.exe. If you have migrated data, the saved migration state determines the active folder.">存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。如果做过数据迁移，实际使用的目录以已保存的迁移状态为准。</p>
+            <p class="step-text" data-zh="存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。执行过扫码迁移或备份合并导入后，应用会按保存的状态打开实际使用的数据目录。" data-en="Stores plain-text reports and the SQLite index. Use an absolute path, or a path relative to JustDid.exe. After QR migration or a backup merge, the app uses the active data folder recorded in its saved state.">存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。执行过扫码迁移或备份合并导入后，应用会按保存的状态打开实际使用的数据目录。</p>
           </div>
           <div class="config-sample">
             <h4 data-zh="示例：改放到 D 盘" data-en="Example: store data on drive D">示例：改放到 D 盘</h4>
@@ -180,7 +181,7 @@
       </section>
       <details class="card config-card config-reserved">
         <summary><span><span data-zh="端口与窗口" data-en="Ports and windows">端口与窗口</span></span><span class="config-status config-status-reserved" data-zh="当前不生效" data-en="Not applied in this version">当前不生效</span></summary>
-        <p class="step-text"><span data-zh="这些字段会写入配置文件，但 1.2.1 不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。" data-en="Version 1.2.1 stores these fields but does not apply them. The defaults below come from the file, not the actual window size or position.">这些字段会写入配置文件，但 1.2.1 不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。</span></p>
+        <p class="step-text"><span data-zh="这些字段会写入配置文件，但当前版本不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。" data-en="The current version stores these fields but does not apply them. The defaults below come from the file, not the actual window size or position.">这些字段会写入配置文件，但当前版本不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。</span></p>
         <dl class="config-list">
           <div class="config-entry"><dt><code>server.port</code></dt><dd class="config-defaults"><code>18080</code></dd><dd><span data-zh="修改此项不会改变同步端口，同步仍使用 18080。" data-en="Editing this key does not change the sync port, which remains 18080.">修改此项不会改变同步端口，同步仍使用 18080。</span></dd></div>
           <div class="config-entry"><dt><code>ui.floating_window.x</code><code>ui.floating_window.y</code></dt><dd class="config-defaults"><code>100</code><code>200</code></dd><dd><span data-zh="悬浮窗位置不受这两个值控制。" data-en="These values do not control the floating-window position.">悬浮窗位置不受这两个值控制。</span></dd></div>
@@ -189,12 +190,15 @@
       </details>
     </div>
 
-<h2 class="guide-sub" id="backup" data-chapter="09" data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</h2>
-<div class="step guide-task guide-backup-status">
-  <p class="guide-feature-status" data-zh="未开发完成" data-en="Not yet implemented">未开发完成</p>
-  <p class="step-text" data-zh="计划支持把电脑端日报导出为 ZIP 备份，以及从备份文件恢复。当前 Windows 1.2.1 尚未提供可用的 ZIP 备份和恢复入口。" data-en="ZIP export and restore are planned for desktop reports. Windows 1.2.1 does not currently offer a working ZIP backup or restore option.">计划支持把电脑端日报导出为 ZIP 备份，以及从备份文件恢复。当前 Windows 1.2.1 尚未提供可用的 ZIP 备份和恢复入口。</p>
-  <p class="step-text"><span data-zh="扫码迁移生成的传输包不是可手动导入的备份。要把旧电脑的记录合并到新电脑，请看" data-en="The transfer package is not a backup you can import manually. To merge records from an old PC into a new one, see">扫码迁移生成的传输包不是可手动导入的备份。要把旧电脑的记录合并到新电脑，请看</span> <a href="#migration" data-zh="换电脑迁移" data-en="moving to a new PC">换电脑迁移</a><span data-zh="。" data-en=".">。</span></p>
-</div>
+      <h2 class="guide-sub" id="backup" data-chapter="09" data-zh="备份与导入" data-en="Backup and import">备份与导入</h2>
+      <p class="step-text" data-zh="适用于 Windows 电脑端 v1.2.2 或更新版本。通过一个 ZIP 备份或合并日报，无需手机、联网或扫码。" data-en="Available on Windows desktop v1.2.2 and later. Use one ZIP to back up or merge reports without a phone, network, or QR scan.">适用于 Windows 电脑端 v1.2.2 或更新版本。通过一个 ZIP 备份或合并日报，无需手机、联网或扫码。</p>
+      <ol class="guide-sequence">
+        <li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="导出备份" data-en="Export a backup">导出备份</h3><p class="step-text" data-zh="打开「数据管理 → 备份与导入 → 导出备份」。选择保存位置，可直接使用推荐文件名，也可以改名。" data-en="Open Data Management → Backup and Import → Export Backup. Pick a location and keep or edit the suggested filename.">打开「数据管理 → 备份与导入 → 导出备份」。选择保存位置，可直接使用推荐文件名，也可以改名。</p></div></li>
+        <li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="选择 ZIP，核对预览" data-en="Select the ZIP and review the preview">选择 ZIP，核对预览</h3><p class="step-text" data-zh="在目标电脑打开同一入口，点「导入并合并」。选择 JustDid 导出的 ZIP，核对备份时间、日期范围、当前和新增记录数量；确认前可取消。" data-en="On the destination PC, choose Import and Merge. Select a ZIP exported by JustDid and review its date, range, and record counts. You can cancel before confirming.">在目标电脑打开同一入口，点「导入并合并」。选择 JustDid 导出的 ZIP，核对备份时间、日期范围、当前和新增记录数量；确认前可取消。</p></div></li>
+        <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="合并并启用" data-en="Merge and activate">合并并启用</h3><p class="step-text" data-zh="已有日报不会被覆盖，同日同分钟的内容合在一张卡片里。完成后立即看到合并后的日报，无需重启；同一份备份不会重复导入。" data-en="Existing reports are not overwritten. Entries in the same minute on the same day appear together. The view refreshes without restarting, and the same backup is not imported twice.">已有日报不会被覆盖，同日同分钟的内容合在一张卡片里。完成后立即看到合并后的日报，无需重启；同一份备份不会重复导入。</p></div></li>
+      </ol>
+      <p class="note-box" data-zh="备份和导入期间仍可查看日报，暂不能写入或同步；如有未完成的电脑端同步，先处理再操作。ZIP 不加密，请妥善保管。" data-en="Reports remain readable while backup or import pauses writes and sync. Finish any pending desktop sync first. The ZIP is not encrypted; keep it somewhere safe.">备份和导入期间仍可查看日报，暂不能写入或同步；如有未完成的电脑端同步，先处理再操作。ZIP 不加密，请妥善保管。</p>
+      <p class="guide-related"><a href="#migration" data-zh="找手机扫码迁移？" data-en="Looking for QR migration?">找手机扫码迁移？</a> <a href="reliability.html#backup-reliability" data-zh="了解本地导入如何保护原数据" data-en="See how local import protects existing data">了解本地导入如何保护原数据</a></p>
   </section>
 
     </div>

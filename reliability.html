@@ -496,6 +496,18 @@
       </div>
     </div>
   </section>
+  <section class="section-tight" aria-labelledby="backup-reliability">
+    <div class="container">
+      <h2 class="guide-sub" id="backup-reliability" data-zh="本地备份与导入可靠性" data-en="Local backup and import reliability">本地备份与导入可靠性</h2>
+      <p class="section-lead" data-zh="本地备份用一个 ZIP，不走手机中转、分片或回执。处理中可以读日报，写入和同步会暂停。" data-en="Local backup uses one ZIP, without a phone relay, chunks, or receipts. Reports remain readable while writes and sync are paused.">本地备份用一个 ZIP，不走手机中转、分片或回执。处理中可以读日报，写入和同步会暂停。</p>
+      <div class="mech-list">
+        <article class="mech"><span class="mech-tag">integrity-check</span><div><h3 class="mech-name" data-zh="先校验，再预览" data-en="Verify before preview">先校验，再预览</h3><p class="mech-desc" data-zh="只接受 JustDid 导出的备份 ZIP。校验内容后显示合并预览，确认之前不修改当前日报。" data-en="Only JustDid backup ZIPs are accepted. The app verifies the contents and shows a preview without changing current reports.">只接受 JustDid 导出的备份 ZIP。校验内容后显示合并预览，确认之前不修改当前日报。</p></div></article>
+        <article class="mech"><span class="mech-tag">staged-commit</span><div><h3 class="mech-name" data-zh="先合并，再切换" data-en="Merge before switching">先合并，再切换</h3><p class="mech-desc" data-zh="合并在独立目录中准备。校验通过后才切换当前数据，原数据目录保留，界面无需重启。" data-en="The app prepares the merge in a separate directory. Only after validation does it switch the active data; the previous directory is kept and the view refreshes in place.">合并在独立目录中准备。校验通过后才切换当前数据，原数据目录保留，界面无需重启。</p></div></article>
+        <article class="mech"><span class="mech-tag">idempotency</span><div><h3 class="mech-name" data-zh="避免重复导入" data-en="Prevent repeat imports">避免重复导入</h3><p class="mech-desc" data-zh="按备份内容识别已导入的数据。同一份备份不会重复合并；不同备份有相同记录时，不会自动逐条去重。" data-en="Already imported backups are identified by their content. The same backup is not merged twice; matching entries across different backups are not automatically deduplicated.">按备份内容识别已导入的数据。同一份备份不会重复合并；不同备份有相同记录时，不会自动逐条去重。</p></div></article>
+      </div>
+      <p class="guide-related"><a href="guide.html#backup" data-zh="查看备份与导入步骤" data-en="See the backup and import steps">查看备份与导入步骤</a></p>
+    </div>
+  </section>
 </main>
 
 <!-- footer -->
