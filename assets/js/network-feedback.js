@@ -71,6 +71,8 @@
 
   const frame = document.getElementById("demo-frame");
   if (!frame) return;
+  const disclosure = document.getElementById("demo-disclosure");
+  const videoPanel = document.getElementById("demo-video-panel");
   const reload = document.getElementById("demo-reload");
   const cover = document.getElementById("demo-play");
   const progress = document.getElementById("demo-loading");
@@ -95,6 +97,7 @@
   }
 
   function loadPlayer() {
+    if ((disclosure && !disclosure.open) || videoPanel?.hidden) return;
     clearTimeout(timer);
     if (player) player.remove();
     const current = ++attempt;
@@ -124,6 +127,21 @@
     iframe.src = src;
     frame.append(iframe);
   }
+
+  function resetPlayer() {
+    ++attempt;
+    clearTimeout(timer);
+    if (player) player.remove();
+    player = null;
+    delete frame.dataset.state;
+    cover.hidden = false;
+    progress.hidden = true;
+    retry.hidden = true;
+  }
+  if (disclosure) disclosure.addEventListener("toggle", () => {
+    if (!disclosure.open) resetPlayer();
+  });
+  if (videoPanel) videoPanel.addEventListener("demo-hide", resetPlayer);
 
   cover.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

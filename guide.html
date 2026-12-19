@@ -12,6 +12,7 @@
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/network-feedback.js" defer></script>
+  <script src="assets/js/illustrated-guide.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
@@ -83,13 +84,35 @@
 <p class="step-text" data-zh="Android：使用同一签名的正式版直接覆盖安装，不要为升级先卸载已有应用。" data-en="Android: install the official update signed with the same key over the existing app. Do not uninstall it first.">Android：使用同一签名的正式版直接覆盖安装，不要为升级先卸载已有应用。</p>
 <details class="guide-legacy"><summary><span data-zh="从 1.0.0 升到 1.1.0 后日历空了？" data-en="Empty calendar after upgrading from 1.0.0 to 1.1.0?">从 1.0.0 升到 1.1.0 后日历空了？</span></summary><p class="step-text" data-zh="1.1.0 开始使用 just-did-data 数据根，旧目录里的记录不会自动搬过去。先退出程序并保留原文件，再检查旧目录下的 data/ 和 just_do.db；如果新数据根已经有记录，不要直接覆盖。" data-en="Version 1.1.0 began using the just-did-data root and does not move older files automatically. Quit the app and keep the originals, then check for data/ and just_do.db in the old folder. Do not overwrite a new root that already contains records.">1.1.0 开始使用 just-did-data 数据根，旧目录里的记录不会自动搬过去。先退出程序并保留原文件，再检查旧目录下的 data/ 和 just_do.db；如果新数据根已经有记录，不要直接覆盖。</p></details>
 <p class="guide-related"><a href="download.html" data-zh="前往下载" data-en="Go to downloads">前往下载</a> <a href="#storage" data-zh="查看数据存储位置" data-en="Find the data folder">查看数据存储位置</a></p></div>
-  <!-- demo video -->
+  <!-- versioned demos -->
   <section class="guide-demo-inline demo-section" id="demo">
-    <div>
-      <div class="demo-wrap">
-        <div class="demo-card">
+    <div class="demo-wrap demo-versioned">
+      <details class="demo-card demo-disclosure" id="demo-disclosure">
+        <summary class="demo-summary">
+          <span class="demo-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+          <span class="demo-summary-title" data-zh="使用演示" data-en="Demos">使用演示</span>
+          <span class="demo-summary-action" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 8 5 5 5-5"/></svg></span>
+        </summary>
+        <div id="illustrated-guide" role="region" aria-labelledby="manual-reader-label">
+          <dialog class="manual-reader" id="manual-reader" aria-labelledby="manual-reader-label" open>
+            <div class="demo-head">
+              <span id="manual-reader-label" data-zh="图文说明 · 电脑端 v1.2.2 · 手机端 v1.2.0" data-en="Guide in Chinese · Windows v1.2.2 · Android v1.2.0">图文说明 · 电脑端 v1.2.2 · 手机端 v1.2.0</span>
+              <button class="btn btn-ghost manual-zoom" id="manual-zoom" type="button" hidden>
+                <span class="manual-zoom-enter" data-zh="放大查看" data-en="Expand reader">放大查看</span>
+                <span class="manual-zoom-exit" data-zh="退出放大" data-en="Exit expanded view">退出放大</span>
+              </button>
+              <a class="manual-open-tab" id="manual-open-tab" target="_blank" rel="noopener" hidden data-zh="在新标签查看" data-en="Open in a new tab">在新标签查看</a>
+            </div>
+            <div class="demo-frame" id="manual-frame" data-document="assets/guides/desktop-1.2.2-android-1.2.0/index.html">
+              <div class="demo-cover">
+                <button class="btn btn-primary" type="button" id="manual-show" data-zh="展示" data-en="Show guide">展示</button>
+              </div>
+            </div>
+          </dialog>
+        </div>
+        <div id="demo-video-panel" role="region" aria-labelledby="demo-video-label" hidden>
           <div class="demo-head">
-            <span data-zh="演示视频" data-en="Video demo">演示视频</span>
+            <span id="demo-video-label" data-zh="录制于 v1.2.0 之前，界面和操作可能与当前版本不同。" data-en="Recorded before v1.2.0. The interface and steps may differ from the current version.">录制于 v1.2.0 之前，界面和操作可能与当前版本不同。</span>
             <a href="https://www.bilibili.com/video/BV1ZqxD6gEWt/" target="_blank" rel="noopener" data-zh="在 B 站观看 ↗" data-en="Watch on Bilibili ↗">在 B 站观看 ↗</a>
           </div>
           <div class="demo-frame" id="demo-frame">
@@ -111,10 +134,40 @@
           </div>
           <button class="demo-reload" type="button" id="demo-reload" data-zh="没播出来？重新加载播放器" data-en="Not playing? Reload player">没播出来？重新加载播放器</button>
         </div>
+      </details>
+      <div class="demo-select-wrap" id="demo-select-wrap">
+        <button class="demo-version-select" type="button" id="demo-version-picker" aria-expanded="false" aria-controls="demo-version-list" aria-labelledby="demo-select-label demo-select-current">
+          <span class="demo-select-label" id="demo-select-label" data-zh="选择演示版本" data-en="Choose a demo version">选择演示版本</span>
+          <span id="demo-select-current">
+            <span data-demo-current="manual" data-zh="v1.2.2 图文" data-en="v1.2.2 guide">v1.2.2 图文</span>
+            <span data-demo-current="video" data-zh="v1.2.0 前视频" data-en="Pre-v1.2.0 video" hidden>v1.2.0 前视频</span>
+          </span>
+          <svg class="demo-select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+        </button>
+        <div class="demo-version-list" id="demo-version-list" role="group" aria-labelledby="demo-select-label" hidden>
+          <button class="demo-version-choice" type="button" data-demo-version="manual" aria-pressed="true">
+            <span class="demo-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6m-6 4h6"/></svg></span>
+            <span class="demo-choice-copy">
+              <strong data-zh="图文使用说明" data-en="Illustrated guide">图文使用说明</strong>
+              <span class="demo-choice-version" data-zh="电脑 v1.2.2 · 手机 v1.2.0" data-en="Windows v1.2.2 · Android v1.2.0">电脑 v1.2.2 · 手机 v1.2.0</span>
+              <span class="demo-choice-description" data-zh="带截图的操作步骤，涵盖同步、备份和迁移。" data-en="Step-by-step screenshots for sync, backups and migration.">带截图的操作步骤，涵盖同步、备份和迁移。</span>
+            </span>
+            <svg class="demo-choice-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
+          </button>
+          <button class="demo-version-choice" type="button" data-demo-version="video" aria-pressed="false">
+            <span class="demo-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            <span class="demo-choice-copy">
+              <strong data-zh="旧版演示视频" data-en="Earlier video demo">旧版演示视频</strong>
+              <span class="demo-choice-version" data-zh="录制于 v1.2.0 之前" data-en="Recorded before v1.2.0">录制于 v1.2.0 之前</span>
+              <span class="demo-choice-description" data-zh="B 站视频，界面和操作可能与新版不同。" data-en="Bilibili video. The layout and steps may differ in newer versions.">B 站视频，界面和操作可能与新版不同。</span>
+            </span>
+            <svg class="demo-choice-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
-  <!-- /demo video -->
+  <!-- /versioned demos -->
 
 <h2 class="guide-sub" id="record" data-chapter="02" data-zh="记录与回看" data-en="Record and review">记录与回看</h2>
 <div class="step guide-task"><h3 class="step-title" data-zh="随手记" data-en="Capture an entry">随手记</h3><p class="step-text" data-zh="电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。" data-en="PC: click the floating window to open the input; press Enter to save. Double-click it to open the main window.">电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。</p>
@@ -127,13 +180,18 @@
 <ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="扫码连接" data-en="Scan to connect">扫码连接</h3><p class="step-text" data-zh="电脑主窗口开启同步服务；在手机端点连接状态，扫电脑主窗口的二维码。" data-en="Start the sync service in the PC main window. Tap connection status on the phone and scan the QR code in the PC window.">电脑主窗口开启同步服务；在手机端点连接状态，扫电脑主窗口的二维码。</p></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="手机推送记录" data-en="Push entries from the phone">手机推送记录</h3><p class="step-text" data-zh="在手机上推送暂存记录。同步失败时，保留该批记录，等连接恢复后重试；不要把「丢弃」当作重试。" data-en="Push staged entries from the phone. If sync fails, keep the batch and retry when the connection returns. Discarding is not a retry.">在手机上推送暂存记录。同步失败时，保留该批记录，等连接恢复后重试；不要把「丢弃」当作重试。</p></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="手机拉取日报" data-en="Fetch reports to the phone">手机拉取日报</h3><p class="step-text" data-zh="在手机日历中选择日期并拉取电脑上的日报。拉取后的内容可离线查看。" data-en="Select dates in the phone calendar and fetch reports from the PC. You can read them offline afterward.">在手机日历中选择日期并拉取电脑上的日报。拉取后的内容可离线查看。</p></div></li></ol>
-<p class="guide-related"><a href="#network" data-zh="连不上？查看网络排查" data-en="Cannot connect? Check the network">连不上？查看网络排查</a> <a href="reliability.html#sync-reliability" data-zh="了解同步保护机制" data-en="See sync safeguards">了解同步保护机制</a></p>
+<p class="guide-related"><a href="#network-adapter" data-zh="连不上？查看网卡选择" data-en="Cannot connect? Choose a network adapter">连不上？查看网卡选择</a> <a href="reliability.html#sync-reliability" data-zh="了解同步保护机制" data-en="See sync safeguards">了解同步保护机制</a></p>
 
 <h2 class="guide-sub" id="network" data-chapter="04" data-zh="网络说明" data-en="Network and troubleshooting">网络说明</h2>
-<p class="step-text" data-zh="日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。" data-en="Daily sync and PC migration require the devices to share a local network. Do not expose the port to the internet. Ethernet on the PC and Wi-Fi on the phone can work if the devices are on the same LAN and can reach one another.">日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。</p>
+<p class="step-text" data-zh="日常同步和电脑迁移都需要设备在局域网内互通，不用把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以。使用 USB 共享时，请选 Windows 中对应的以太网连接。" data-en="Daily sync and PC migration require a reachable local connection. Do not expose the ports to the internet. Ethernet on the PC and Wi-Fi on the phone can work on the same LAN. With USB tethering, select the corresponding Ethernet adapter in Windows.">日常同步和电脑迁移都需要设备在局域网内互通，不用把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以。使用 USB 共享时，请选 Windows 中对应的以太网连接。</p>
 <ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="确认设备在同一网络" data-en="Check the local network">确认设备在同一网络</h3><p class="step-text" data-zh="确认手机没有连到访客网络，电脑和手机没有被网络隔离。" data-en="Check that the phone is not on a guest network and that the network does not isolate the devices.">确认手机没有连到访客网络，电脑和手机没有被网络隔离。</p></div></li>
-<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="确认电脑端服务已开启" data-en="Check the desktop service">确认电脑端服务已开启</h3><p class="step-text" data-zh="日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。" data-en="Daily sync on Windows uses TCP port 18080. For migration, scan the QR code generated for the current step rather than assuming it uses port 18080.">日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。</p></div></li>
-<li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="检查 Windows 防火墙，再重试" data-en="Check Windows Firewall, then retry">检查 Windows 防火墙，再重试</h3><p class="step-text" data-zh="在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。" data-en="On a trusted LAN, check whether Windows Firewall allows incoming connections for Just Did. Leave the firewall enabled. Scan again, or follow the retry prompt if a migration is already in progress.">在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。</p></div></li></ol>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="确认电脑端服务已开启" data-en="Check the desktop service">确认电脑端服务已开启</h3><p class="step-text" data-zh="日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。" data-en="Daily sync on Windows uses TCP port 18080. For migration, scan the QR code generated for the current step rather than assuming it uses port 18080.">日常同步使用 Windows 端的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。</p> <a href="#network-adapter" data-zh="电脑有多个网络？先确认选对网卡" data-en="PC on two networks? Check the selected adapter">电脑有多个网络？先确认选对网卡</a></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="检查 Windows 防火墙，再重试" data-en="Check Windows Firewall, then retry">检查 Windows 防火墙，再重试</h3><p class="step-text" data-zh="在可信的局域网内，确认 Windows 防火墙允许 JustDid 接收入站连接，并且放行范围与当前网卡的网络类型一致。如果只允许了「专用网络」，请确认手机实际连接的 Wi-Fi 或 USB 共享网络在 Windows 中标为「专用」。不要关闭防火墙；陌生网络保持为「公用」。" data-en="On a trusted LAN, allow inbound connections for JustDid in Windows Firewall and match the rule to the selected adapter’s network profile. If the rule only allows Private networks, check that the Wi-Fi or USB tethering connection used by the phone is marked Private in Windows. Leave the firewall enabled and keep unfamiliar networks Public.">在可信的局域网内，确认 Windows 防火墙允许 JustDid 接收入站连接，并且放行范围与当前网卡的网络类型一致。如果只允许了「专用网络」，请确认手机实际连接的 Wi-Fi 或 USB 共享网络在 Windows 中标为「专用」。不要关闭防火墙；陌生网络保持为「公用」。</p></div></li></ol>
+<div class="step guide-task" id="network-adapter">
+  <h3 class="step-title" data-zh="切换网卡（Windows v1.2.3 起）" data-en="Switch network adapters (Windows v1.2.3 and later)">切换网卡（Windows v1.2.3 起）</h3>
+  <p class="step-text" data-zh="在首页「手机同步」或「数据管理 → 数据迁移」找到网络选项：先停止服务，选手机能访问的网卡，再手动启动服务，用手机扫新二维码。传输进行中，请等当前传输结束后再停止。" data-en="In Phone Sync on the home screen or in Data Management → Data Migration, stop the service, select an adapter the phone can reach, then start the service and scan the new QR code. Wait for an active transfer to finish before stopping.">在首页「手机同步」或「数据管理 → 数据迁移」找到网络选项：先停止服务，选手机能访问的网卡，再手动启动服务，用手机扫新二维码。传输进行中，请等当前传输结束后再停止。</p>
+  <p class="step-text" data-zh="选中的网卡断开或 IP 地址变化时，应用会收起旧码，不会自动切到另一张网卡。连接恢复后，确认网卡，再启动服务并重新扫码。" data-en="If the selected adapter disconnects or its IP address changes, the app hides the old code and does not switch adapters automatically. Once the connection returns, check the adapter, restart the service and scan again.">选中的网卡断开或 IP 地址变化时，应用会收起旧码，不会自动切到另一张网卡。连接恢复后，确认网卡，再启动服务并重新扫码。</p>
+</div>
 
 <h2 class="guide-sub" id="storage" data-chapter="05" data-zh="数据存储" data-en="Data storage">数据存储</h2>
 <div class="step guide-task"><h3 class="step-title" data-zh="电脑：日报和索引存放在本机" data-en="PC: reports and index stay on the device">电脑：日报和索引存放在本机</h3><p class="step-text" data-zh="默认数据根在 JustDid.exe 旁边的 just-did-data/。当前数据目录里，data/YYYY/MM/DD.txt 是日报原文，just_do.db 是 SQLite 索引。做过迁移时，正在使用的目录以已保存的迁移状态为准。" data-en="By default, the data root is just-did-data/ next to JustDid.exe. The active data folder contains report text in data/YYYY/MM/DD.txt and the SQLite index in just_do.db. After migration, the saved migration state determines the active folder.">默认数据根在 JustDid.exe 旁边的 just-did-data/。当前数据目录里，data/YYYY/MM/DD.txt 是日报原文，just_do.db 是 SQLite 索引。做过迁移时，正在使用的目录以已保存的迁移状态为准。</p>
@@ -146,7 +204,7 @@
 <li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="手机：扫码接收" data-en="Phone: scan to receive">手机：扫码接收</h3><p class="step-text" data-zh="在手机打开「数据管理 → 数据迁移」，扫旧电脑的导出码，等接收完成。" data-en="Open Data Management → Data Migration on the phone and scan the old PC’s export code. Wait for the transfer to finish.">在手机打开「数据管理 → 数据迁移」，扫旧电脑的导出码，等接收完成。</p></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="新电脑：确认合并" data-en="New PC: confirm the merge">新电脑：确认合并</h3><p class="step-text" data-zh="新电脑选择从手机接收，用手机扫接收码。核对新电脑的合并预览，再点「合并并启用」。已有记录保留，合并后在当前窗口重新加载，无需重启。" data-en="Choose to receive from the phone on the new PC and scan its receiving code. Check the merge preview and confirm. Existing entries are kept and the merged data loads without restarting.">新电脑选择从手机接收，用手机扫接收码。核对新电脑的合并预览，再点「合并并启用」。已有记录保留，合并后在当前窗口重新加载，无需重启。</p></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">4</span><div><h3 class="step-title" data-zh="手机：扫码确认回执" data-en="Phone: scan the receipt">手机：扫码确认回执</h3><p class="step-text" data-zh="用手机扫描新电脑显示的完成回执码，确认本次迁移完成。手机负责中转，不会覆盖手机上的日记。" data-en="Use the phone to scan the receipt on the new PC and confirm completion. The phone relays the package without overwriting its own diary.">用手机扫描新电脑显示的完成回执码，确认本次迁移完成。手机负责中转，不会覆盖手机上的日记。</p></div></li></ol>
-<p class="guide-related"><a href="#network" data-zh="查看连接条件" data-en="Check network requirements">查看连接条件</a> <a href="reliability.html#migration-reliability" data-zh="了解迁移保护机制" data-en="See migration safeguards">了解迁移保护机制</a></p>
+<p class="guide-related"><a href="#network-adapter" data-zh="迁移连不上？查看网卡选择" data-en="Migration not connecting? Choose a network adapter">迁移连不上？查看网卡选择</a> <a href="reliability.html#migration-reliability" data-zh="了解迁移保护机制" data-en="See migration safeguards">了解迁移保护机制</a></p>
 
 <h2 class="guide-sub" id="cleanup" data-chapter="07" data-zh="清理历史记录" data-en="Clear old records">清理历史记录</h2>
 <div class="step guide-task"><h3 class="step-title" data-zh="电脑端：按日期清理" data-en="PC: clear records by date">电脑端：按日期清理</h3><p class="step-text" data-zh="在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。" data-en="Open storage management under Data Management on the PC. Stop the sync service and make sure there are no unfinished sync batches before clearing records.">在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。</p>
