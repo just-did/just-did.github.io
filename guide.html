@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>使用指南 · just-did</title>
+  <title>使用指南 · JustDid</title>
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/48x48.png">
@@ -19,7 +19,7 @@
 <!-- nav -->
 <header class="nav">
   <div class="container nav-inner">
-    <a class="nav-logo" href="index.html"><img src="assets/icons/32x32.png" alt="just-did">just-did</a>
+    <a class="nav-logo" href="index.html"><img src="assets/icons/32x32.png" alt="">JustDid</a>
     <nav class="nav-links" id="nav-links">
       <a href="index.html" data-zh="首页" data-en="Home">首页</a>
       <a href="download.html" data-zh="下载" data-en="Download">下载</a>
@@ -48,11 +48,12 @@
 </header>
 <!-- /nav -->
 
-<main id="main-content" tabindex="-1">
-  <section class="page-head container">
+<main id="main-content" class="guide-page" tabindex="-1">
+  <section class="page-head container guide-page-head">
     <p class="eyebrow" data-zh="从这里开始" data-en="GET STARTED">从这里开始</p>
     <h1 class="page-title" data-zh="使用指南" data-en="Guide">使用指南</h1>
-    <p class="page-lead" data-zh="三步连起来，之后每天要做的只有一件事：记。" data-en="Connect in three steps. After that, there is only one thing to do every day: record.">三步连起来，之后每天要做的只有一件事：记。</p>
+    <p class="page-lead" data-zh="从安装和日常记录开始；需要同步、换电脑或排查连接时，可直接跳到对应章节。" data-en="Start with installation and daily recording, or jump directly to sync, moving to a new PC, or connection help.">从安装和日常记录开始；需要同步、换电脑或排查连接时，可直接跳到对应章节。</p>
+    <nav class="guide-shortcuts" aria-label="常用任务" data-zh-aria-label="常用任务" data-en-aria-label="Common tasks"><a href="#start" data-zh="第一次使用" data-en="First time here">第一次使用</a> <a href="#network" data-zh="手机连不上电脑" data-en="Phone cannot connect">手机连不上电脑</a> <a href="#migration" data-zh="换一台电脑" data-en="Move to a new PC">换一台电脑</a></nav>
   </section>
 
   <div class="guide-reading-layout">
@@ -61,23 +62,30 @@
       <nav class="guide-toc" aria-labelledby="guide-toc-heading">
       <h2 id="guide-toc-heading" data-zh="本页目录" data-en="On this page">本页目录</h2>
       <ol>
-        <li><a href="#demo"><span class="guide-toc-number" aria-hidden="true">01</span><span data-zh="演示视频" data-en="Video demo">演示视频</span></a></li>
-        <li><a href="#start"><span class="guide-toc-number" aria-hidden="true">02</span><span data-zh="快速上手" data-en="Quick start">快速上手</span></a></li>
-        <li><a href="#record"><span class="guide-toc-number" aria-hidden="true">03</span><span data-zh="日常记录" data-en="Recording">日常记录</span></a></li>
-        <li><a href="#sync"><span class="guide-toc-number" aria-hidden="true">04</span><span data-zh="同步" data-en="Sync">同步</span></a></li>
-        <li><a href="#review"><span class="guide-toc-number" aria-hidden="true">05</span><span data-zh="查看与管理" data-en="Review and manage">查看与管理</span></a></li>
-        <li><a href="#backup"><span class="guide-toc-number" aria-hidden="true">06</span><span data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</span></a></li>
-        <li><a href="#storage"><span class="guide-toc-number" aria-hidden="true">07</span><span data-zh="数据存储" data-en="Data storage">数据存储</span></a></li>
-        <li><a href="#migration"><span class="guide-toc-number" aria-hidden="true">08</span><span data-zh="换电脑时迁移数据" data-en="Move data to a new PC">换电脑时迁移数据</span></a></li>
-        <li><a href="#network"><span class="guide-toc-number" aria-hidden="true">09</span><span data-zh="网络说明" data-en="Network notes">网络说明</span></a></li>
-        <li><a href="#config"><span class="guide-toc-number" aria-hidden="true">10</span><span data-zh="配置文件" data-en="Configuration">配置文件</span></a></li>
+        <li><a href="#start"><span class="guide-toc-number" aria-hidden="true">01</span><span data-zh="安装与升级" data-en="Install and update">安装与升级</span></a></li>
+        <li><a href="#record"><span class="guide-toc-number" aria-hidden="true">02</span><span data-zh="记录与回看" data-en="Record and review">记录与回看</span></a></li>
+        <li><a href="#sync"><span class="guide-toc-number" aria-hidden="true">03</span><span data-zh="手机与电脑同步" data-en="Sync phone and PC">手机与电脑同步</span></a></li>
+        <li><a href="#network"><span class="guide-toc-number" aria-hidden="true">04</span><span data-zh="网络说明" data-en="Network and troubleshooting">网络说明</span></a></li>
+        <li><a href="#storage"><span class="guide-toc-number" aria-hidden="true">05</span><span data-zh="数据存储" data-en="Data storage">数据存储</span></a></li>
+        <li><a href="#migration"><span class="guide-toc-number" aria-hidden="true">06</span><span data-zh="换电脑迁移" data-en="Move to a new PC">换电脑迁移</span></a></li>
+        <li><a href="#cleanup"><span class="guide-toc-number" aria-hidden="true">07</span><span data-zh="清理历史记录" data-en="Clear old records">清理历史记录</span></a></li>
+        <li><a href="#config"><span class="guide-toc-number" aria-hidden="true">08</span><span data-zh="桌面端配置" data-en="Desktop configuration">桌面端配置</span></a></li>
+        <li><a href="#backup"><span class="guide-toc-number" aria-hidden="true">09</span><span data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</span></a></li>
       </ol>
       </nav>
     </details>
     <div class="guide-reading-content">
+  <section class="section-tight container guide-chapters">
+<h2 class="guide-sub" id="start" data-chapter="01" data-zh="安装与升级" data-en="Install and update">安装与升级</h2>
+<ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="Windows：解压运行" data-en="Windows: unzip and run">Windows：解压运行</h3><p class="step-text" data-zh="下载 Windows 便携版 ZIP，解压到有写入权限的文件夹，运行 JustDid.exe。" data-en="Download the portable Windows ZIP, extract it to a writable folder and run JustDid.exe.">下载 Windows 便携版 ZIP，解压到有写入权限的文件夹，运行 JustDid.exe。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="Android：安装 APK" data-en="Android: install the APK">Android：安装 APK</h3><p class="step-text" data-zh="下载正式版 APK，按手机提示完成安装。打开后可以直接记录，不必先连接电脑。" data-en="Download the official APK and follow the Android installation prompts. You can record immediately without connecting to a PC.">下载正式版 APK，按手机提示完成安装。打开后可以直接记录，不必先连接电脑。</p></div></li></ol>
+<div class="step guide-task"><h3 class="step-title" data-zh="已有用户怎么升级" data-en="Update an existing installation">已有用户怎么升级</h3><p class="step-text" data-zh="Windows：先完全退出旧版，保留原有数据目录和 config.yml。如果新版解压到另一个位置，不要把看到空日历当作数据已删除，先检查新版指向的目录。" data-en="Windows: fully quit the old version and keep the data folder and config.yml. If you extract the new version elsewhere and see an empty calendar, first check which folder the new version is using.">Windows：先完全退出旧版，保留原有数据目录和 config.yml。如果新版解压到另一个位置，不要把看到空日历当作数据已删除，先检查新版指向的目录。</p>
+<p class="step-text" data-zh="Android：使用同一签名的正式版直接覆盖安装，不要为升级先卸载已有应用。" data-en="Android: install the official update signed with the same key over the existing app. Do not uninstall it first.">Android：使用同一签名的正式版直接覆盖安装，不要为升级先卸载已有应用。</p>
+<details class="guide-legacy"><summary><span data-zh="从 1.0.0 升到 1.1.0 后日历空了？" data-en="Empty calendar after upgrading from 1.0.0 to 1.1.0?">从 1.0.0 升到 1.1.0 后日历空了？</span></summary><p class="step-text" data-zh="1.1.0 开始使用 just-did-data 数据根，旧目录里的记录不会自动搬过去。先退出程序并保留原文件，再检查旧目录下的 data/ 和 just_do.db；如果新数据根已经有记录，不要直接覆盖。" data-en="Version 1.1.0 began using the just-did-data root and does not move older files automatically. Quit the app and keep the originals, then check for data/ and just_do.db in the old folder. Do not overwrite a new root that already contains records.">1.1.0 开始使用 just-did-data 数据根，旧目录里的记录不会自动搬过去。先退出程序并保留原文件，再检查旧目录下的 data/ 和 just_do.db；如果新数据根已经有记录，不要直接覆盖。</p></details>
+<p class="guide-related"><a href="download.html" data-zh="前往下载" data-en="Go to downloads">前往下载</a> <a href="#storage" data-zh="查看数据存储位置" data-en="Find the data folder">查看数据存储位置</a></p></div>
   <!-- demo video -->
-  <section class="section-tight demo-section" id="demo">
-    <div class="container">
+  <section class="guide-demo-inline demo-section" id="demo">
+    <div>
       <div class="demo-wrap">
         <div class="demo-card">
           <div class="demo-head">
@@ -89,7 +97,7 @@
               <span class="demo-play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span>
-              <span class="demo-cover-title" data-zh="just-did 使用演示" data-en="just-did demo">just-did 使用演示</span>
+              <span class="demo-cover-title" data-zh="JustDid 使用演示" data-en="JustDid demo">JustDid 使用演示</span>
               <span class="demo-cover-sub" data-zh="点击播放 · 需联网" data-en="Click to play · network required">点击播放 · 需联网</span>
             </a>
             <div class="demo-feedback" id="demo-loading" tabindex="-1" hidden>
@@ -108,100 +116,44 @@
   </section>
   <!-- /demo video -->
 
-  <section class="section-tight container">
-    <h2 class="guide-sub" id="start" data-zh="快速上手" data-en="Quick start">快速上手</h2>
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>
-        <div class="step-title" data-zh="电脑端：解压运行" data-en="Desktop: unzip and run">电脑端：解压运行</div>
-        <p class="step-text" data-zh="下载便携 ZIP 解压到任意目录，运行 JustDid.exe。屏幕右侧出现悬浮窗，主界面里有你的日报日历。" data-en="Download the portable ZIP, unzip it anywhere and run JustDid.exe. A floating window docks to the right edge; the main window holds your calendar.">下载便携 ZIP 解压到任意目录，运行 JustDid.exe。屏幕右侧出现悬浮窗，主界面里有你的日报日历。</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>
-        <div class="step-title" data-zh="手机端：安装打开" data-en="Phone: install and open">手机端：安装打开</div>
-        <p class="step-text" data-zh="下载 APK 安装，打开后即是记录输入框，可以立刻开始随手记录。" data-en="Install the APK and open it. The input box is right there — start capturing immediately.">下载 APK 安装，打开后即是记录输入框，可以立刻开始随手记录。</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>
-        <div class="step-title" data-zh="扫码连接" data-en="Scan to connect">扫码连接</div>
-        <p class="step-text" data-zh="让手机和电脑处于同一局域网（同一个 WiFi）。点手机端的状态指示器扫码，对准电脑主界面上的二维码。连接成功后状态点变绿，之后每 60 秒自动健康检查。" data-en="Put both devices on the same LAN (same Wi-Fi). Tap the status indicator on the phone, point at the QR code in the desktop main window. The status dot turns green; health checks run every 60 s automatically.">让手机和电脑处于同一局域网（同一个 WiFi）。点手机端的状态指示器扫码，对准电脑主界面上的二维码。连接成功后状态点变绿，之后每 60 秒自动健康检查。</p>
-      </div>
-    </div>
+<h2 class="guide-sub" id="record" data-chapter="02" data-zh="记录与回看" data-en="Record and review">记录与回看</h2>
+<div class="step guide-task"><h3 class="step-title" data-zh="随手记" data-en="Capture an entry">随手记</h3><p class="step-text" data-zh="电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。" data-en="PC: click the floating window to open the input; press Enter to save. Double-click it to open the main window.">电脑：单击悬浮窗展开输入框，写完按 Enter 保存。双击悬浮窗打开主界面。</p>
+<p class="step-text" data-zh="手机：打开应用直接输入。记录按日期保存在手机暂存区，稍后再同步也可以。" data-en="Phone: open the app and type. Your entries are saved by date on the phone until you sync them.">手机：打开应用直接输入。记录按日期保存在手机暂存区，稍后再同步也可以。</p></div>
+<h3 class="step-title guide-legacy-anchor" id="review"><span data-zh="回看与复制日报" data-en="Review and copy reports">回看与复制日报</span></h3>
+<div class="step guide-task"><h3 class="step-title" data-zh="打开当天日报" data-en="Open a daily report">打开当天日报</h3><p class="step-text" data-zh="电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 可选中日报文字，按 Ctrl+C 复制。" data-en="PC: select a date with entries to view its timeline. In Windows 1.2.1, select report text and press Ctrl+C to copy it.">电脑：点击日历中有记录的日期查看时间线。Windows 1.2.1 可选中日报文字，按 Ctrl+C 复制。</p>
+<p class="step-text" data-zh="手机：在日历中打开暂存记录或已拉取的日报，已保存在手机上的内容可离线查看。" data-en="Phone: open staged entries or fetched reports from the calendar. Content already on the phone is available offline.">手机：在日历中打开暂存记录或已拉取的日报，已保存在手机上的内容可离线查看。</p></div>
 
-    <h2 class="guide-sub" id="record" data-zh="日常记录" data-en="Recording">日常记录</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="电脑端：单击悬浮窗展开输入框，写完回车即存，窗口自动折起。双击悬浮窗打开主界面。" data-en="Desktop: click the floating window to expand the input, press Enter to save — it folds away. Double-click opens the main window.">电脑端：单击悬浮窗展开输入框，写完回车即存，窗口自动折起。双击悬浮窗打开主界面。</p>
-        <p class="step-text" style="margin-top:8px" data-zh="手机端：打开即输入框，按天自动归档到暂存区。" data-en="Phone: open and type. Entries are filed by day into the staging area.">手机端：打开即输入框，按天自动归档到暂存区。</p>
-      </div>
-    </div>
+<h2 class="guide-sub" id="sync" data-chapter="03" data-zh="手机与电脑同步" data-en="Sync phone and PC">手机与电脑同步</h2>
+<ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="扫码连接" data-en="Scan to connect">扫码连接</h3><p class="step-text" data-zh="电脑主窗口开启同步服务；在手机端点连接状态，扫电脑主窗口的二维码。" data-en="Start the sync service in the PC main window. Tap connection status on the phone and scan the QR code in the PC window.">电脑主窗口开启同步服务；在手机端点连接状态，扫电脑主窗口的二维码。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="手机推送记录" data-en="Push entries from the phone">手机推送记录</h3><p class="step-text" data-zh="在手机上推送暂存记录。同步失败时，保留该批记录，等连接恢复后重试；不要把「丢弃」当作重试。" data-en="Push staged entries from the phone. If sync fails, keep the batch and retry when the connection returns. Discarding is not a retry.">在手机上推送暂存记录。同步失败时，保留该批记录，等连接恢复后重试；不要把「丢弃」当作重试。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="手机拉取日报" data-en="Fetch reports to the phone">手机拉取日报</h3><p class="step-text" data-zh="在手机日历中选择日期并拉取电脑上的日报。拉取后的内容可离线查看。" data-en="Select dates in the phone calendar and fetch reports from the PC. You can read them offline afterward.">在手机日历中选择日期并拉取电脑上的日报。拉取后的内容可离线查看。</p></div></li></ol>
+<p class="guide-related"><a href="#network" data-zh="连不上？查看网络排查" data-en="Cannot connect? Check the network">连不上？查看网络排查</a> <a href="reliability.html#sync-reliability" data-zh="了解同步保护机制" data-en="See sync safeguards">了解同步保护机制</a></p>
 
-    <h2 class="guide-sub" id="sync" data-zh="同步" data-en="Sync">同步</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="推送：手机端一键推送暂存记录，打包为 ZIP 批数据发给电脑端；失败时数据保留，可重试或丢弃，不会丢失。" data-en="Push: one tap sends the staging entries to the desktop as a ZIP batch. On failure the data is kept — retry or discard, nothing is lost.">推送：手机端一键推送暂存记录，打包为 ZIP 批数据发给电脑端；失败时数据保留，可重试或丢弃，不会丢失。</p>
-        <p class="step-text" style="margin-top:8px" data-zh="拉取：在手机端日历上多选日期，批量拉取日报与索引，供离线查看。" data-en="Fetch: multi-select dates on the phone calendar to pull daily reports and their index for offline reading.">拉取：在手机端日历上多选日期，批量拉取日报与索引，供离线查看。</p>
-      </div>
-    </div>
+<h2 class="guide-sub" id="network" data-chapter="04" data-zh="网络说明" data-en="Network and troubleshooting">网络说明</h2>
+<p class="step-text" data-zh="日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。" data-en="Daily sync and PC migration require the devices to share a local network. Do not expose the port to the internet. Ethernet on the PC and Wi-Fi on the phone can work if the devices are on the same LAN and can reach one another.">日常同步和电脑迁移都要求设备在同一局域网，不需要把端口映射到公网。电脑用网线、手机用 Wi-Fi 也可以，只要两者在同一局域网且能互通。</p>
+<ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="确认设备在同一网络" data-en="Check the local network">确认设备在同一网络</h3><p class="step-text" data-zh="确认手机没有连到访客网络，电脑和手机没有被网络隔离。" data-en="Check that the phone is not on a guest network and that the network does not isolate the devices.">确认手机没有连到访客网络，电脑和手机没有被网络隔离。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="确认电脑端服务已开启" data-en="Check the desktop service">确认电脑端服务已开启</h3><p class="step-text" data-zh="日常同步使用 Windows 1.2.1 的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。" data-en="Daily sync in Windows 1.2.1 uses TCP port 18080. For migration, scan the QR code generated for the current step rather than assuming it uses port 18080.">日常同步使用 Windows 1.2.1 的 TCP 18080。迁移时使用应用当前步骤生成的二维码，不要把 18080 当成迁移端口。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="检查 Windows 防火墙，再重试" data-en="Check Windows Firewall, then retry">检查 Windows 防火墙，再重试</h3><p class="step-text" data-zh="在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。" data-en="On a trusted LAN, check whether Windows Firewall allows incoming connections for Just Did. Leave the firewall enabled. Scan again, or follow the retry prompt if a migration is already in progress.">在可信的局域网内检查 Windows 防火墙是否允许 Just Did 接收入站连接。无需关闭防火墙。回到应用重新扫码；已经在迁移中时，优先按页面提示重试。</p></div></li></ol>
 
-    <h2 class="guide-sub" id="review" data-zh="查看与管理" data-en="Review and manage">查看与管理</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="电脑端：日历视图里，有记录的日期带绿点；点击日期查看当天时间线；存储统计面板显示每日占用。" data-en="Desktop: calendar view with green dots on days that have entries; click a day for its timeline; the storage panel shows per-day usage.">电脑端：日历视图里，有记录的日期带绿点；点击日期查看当天时间线；存储统计面板显示每日占用。</p>
-        <p class="step-text" style="margin-top:8px" data-zh="手机端：暂存与已拉取日报按时间线合并展示；离线状态下可沉浸式滑动查看（上滑上一天、下滑下一天）；管理页可查看缓存占用、清理缓存、按来源统计日报。" data-en="Phone: staging and fetched reports merge into one timeline; swipe up/down for previous/next day even offline; the manage page shows cache usage, cleanup and per-source stats.">手机端：暂存与已拉取日报按时间线合并展示；离线状态下可沉浸式滑动查看（上滑上一天、下滑下一天）；管理页可查看缓存占用、清理缓存、按来源统计日报。</p>
-      </div>
-    </div>
+<h2 class="guide-sub" id="storage" data-chapter="05" data-zh="数据存储" data-en="Data storage">数据存储</h2>
+<div class="step guide-task"><h3 class="step-title" data-zh="电脑：日报和索引存放在本机" data-en="PC: reports and index stay on the device">电脑：日报和索引存放在本机</h3><p class="step-text" data-zh="默认数据根在 JustDid.exe 旁边的 just-did-data/。当前数据目录里，data/YYYY/MM/DD.txt 是日报原文，just_do.db 是 SQLite 索引。做过迁移时，正在使用的目录以已保存的迁移状态为准。" data-en="By default, the data root is just-did-data/ next to JustDid.exe. The active data folder contains report text in data/YYYY/MM/DD.txt and the SQLite index in just_do.db. After migration, the saved migration state determines the active folder.">默认数据根在 JustDid.exe 旁边的 just-did-data/。当前数据目录里，data/YYYY/MM/DD.txt 是日报原文，just_do.db 是 SQLite 索引。做过迁移时，正在使用的目录以已保存的迁移状态为准。</p>
+<p class="guide-related"><a href="#config" data-zh="查看数据路径配置" data-en="See data path configuration">查看数据路径配置</a></p></div>
+<div class="step guide-task"><h3 class="step-title" data-zh="手机：区分暂存记录和已拉取的日报" data-en="Phone: staged entries and fetched reports are separate">手机：区分暂存记录和已拉取的日报</h3><p class="step-text" data-zh="自己刚记的内容先留在手机，等待推送；从电脑拉取的日报在手机保存供离线查看。两种内容不要混为一谈，尤其不要为排查连接而清除应用数据。" data-en="New entries stay on the phone until you push them. Reports fetched from the PC are saved for offline reading. Do not clear the app’s data to troubleshoot a connection.">自己刚记的内容先留在手机，等待推送；从电脑拉取的日报在手机保存供离线查看。两种内容不要混为一谈，尤其不要为排查连接而清除应用数据。</p></div>
 
-    <h2 class="guide-sub" id="backup" data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="电脑端可一键将全部日报导出为 ZIP 备份，也可从备份恢复；支持按周/月/年阈值批量清理旧数据（带二次确认）。" data-en="The desktop exports all daily reports to a ZIP backup in one click and can restore from it. Bulk cleanup by week/month/year thresholds comes with a confirmation step.">电脑端可一键将全部日报导出为 ZIP 备份，也可从备份恢复；支持按周/月/年阈值批量清理旧数据（带二次确认）。</p>
-      </div>
-    </div>
+<h2 class="guide-sub" id="migration" data-chapter="06" data-zh="换电脑迁移" data-en="Move to a new PC">换电脑迁移</h2>
+<p class="step-text" data-zh="两台电脑和 Android 都需使用 1.2.0 或更新版本，连接同一局域网。两台电脑都要先处理未完成的同步；手机上尚未同步的记录可以保留，不会随本次迁移带走。" data-en="Both PCs and Android need version 1.2.0 or later and must be on the same LAN. Finish any pending sync on both PCs first. Unsynced phone entries can stay on the phone and are not included.">两台电脑和 Android 都需使用 1.2.0 或更新版本，连接同一局域网。两台电脑都要先处理未完成的同步；手机上尚未同步的记录可以保留，不会随本次迁移带走。</p>
+<ol class="guide-sequence"><li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3 class="step-title" data-zh="旧电脑：导出迁移数据" data-en="Old PC: export migration data">旧电脑：导出迁移数据</h3><p class="step-text" data-zh="打开「数据管理 → 数据迁移」，选择导出到手机，显示导出二维码。" data-en="Open Data Management → Data Migration, then export to the phone to show the export QR code.">打开「数据管理 → 数据迁移」，选择导出到手机，显示导出二维码。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3 class="step-title" data-zh="手机：扫码接收" data-en="Phone: scan to receive">手机：扫码接收</h3><p class="step-text" data-zh="在手机打开「数据管理 → 数据迁移」，扫旧电脑的导出码，等接收完成。" data-en="Open Data Management → Data Migration on the phone and scan the old PC’s export code. Wait for the transfer to finish.">在手机打开「数据管理 → 数据迁移」，扫旧电脑的导出码，等接收完成。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3 class="step-title" data-zh="新电脑：确认合并" data-en="New PC: confirm the merge">新电脑：确认合并</h3><p class="step-text" data-zh="新电脑选择从手机接收，用手机扫接收码。核对新电脑的合并预览，再点「合并并启用」。已有记录保留，合并后在当前窗口重新加载，无需重启。" data-en="Choose to receive from the phone on the new PC and scan its receiving code. Check the merge preview and confirm. Existing entries are kept and the merged data loads without restarting.">新电脑选择从手机接收，用手机扫接收码。核对新电脑的合并预览，再点「合并并启用」。已有记录保留，合并后在当前窗口重新加载，无需重启。</p></div></li>
+<li class="step"><span class="step-num" aria-hidden="true">4</span><div><h3 class="step-title" data-zh="手机：扫码确认回执" data-en="Phone: scan the receipt">手机：扫码确认回执</h3><p class="step-text" data-zh="用手机扫描新电脑显示的完成回执码，确认本次迁移完成。手机负责中转，不会覆盖手机上的日记。" data-en="Use the phone to scan the receipt on the new PC and confirm completion. The phone relays the package without overwriting its own diary.">用手机扫描新电脑显示的完成回执码，确认本次迁移完成。手机负责中转，不会覆盖手机上的日记。</p></div></li></ol>
+<p class="guide-related"><a href="#network" data-zh="查看连接条件" data-en="Check network requirements">查看连接条件</a> <a href="reliability.html#migration-reliability" data-zh="了解迁移保护机制" data-en="See migration safeguards">了解迁移保护机制</a></p>
 
-    <h2 class="guide-sub" id="storage" data-zh="数据存储与迁移" data-en="Storage and migration">数据存储与迁移</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="数据根：日报与索引统一存放在数据根 just-did-data/ 下——日报是纯文本 data/YYYY/MM/DD.txt，索引库是 just_do.db，两者同根。" data-en="Data root: reports and index live together under just-did-data/ — plain-text reports at data/YYYY/MM/DD.txt, the index at just_do.db. One folder holds everything.">数据根：日报与索引统一存放在数据根 just-did-data/ 下——日报是纯文本 data/YYYY/MM/DD.txt，索引库是 just_do.db，两者同根。</p>
-        <p class="step-text" style="margin-top:8px" data-zh="升级迁移（v1.0.0 → v1.1.0）：v1.1.0 不会自动迁移旧数据。先退出程序，把旧安装目录下的 just_do.db 与 data/ 文件夹整体移入新数据根 just-did-data/ 下，重启后日历即恢复。" data-en="Upgrading from v1.0.0: old data is not migrated automatically. Quit the app, move just_do.db and the data/ folder from your old install directory into the new data root just-did-data/, then restart — your calendar is back.">升级迁移（v1.0.0 → v1.1.0）：v1.1.0 不会自动迁移旧数据。先退出程序，把旧安装目录下的 just_do.db 与 data/ 文件夹整体移入新数据根 just-did-data/ 下，重启后日历即恢复。</p>
-        <p class="step-text" style="margin-top:8px" data-zh="自定义存储位置：编辑 config.yml 顶层配置 data-root 即可把数据根指向任意目录——缺失或留空时默认 {应用目录}/just-did-data，相对路径按应用目录解析，绝对路径原样使用。" data-en="Custom location: set the top-level data-root key in config.yml to point the data root anywhere — missing or blank falls back to {app dir}/just-did-data; relative paths resolve against the app directory, absolute paths are used as-is.">自定义存储位置：编辑 config.yml 顶层配置 data-root 即可把数据根指向任意目录——缺失或留空时默认 {应用目录}/just-did-data，相对路径按应用目录解析，绝对路径原样使用。</p>
-        <div class="note-box"><span data-zh="注意：" data-en="Note:">注意：</span> <span data-zh="移动数据或修改配置前请先退出程序，避免运行中的文件被占用。" data-en="quit the app before moving files or editing config.yml.">移动数据或修改配置前请先退出程序，避免运行中的文件被占用。</span></div>
-      </div>
-    </div>
+<h2 class="guide-sub" id="cleanup" data-chapter="07" data-zh="清理历史记录" data-en="Clear old records">清理历史记录</h2>
+<div class="step guide-task"><h3 class="step-title" data-zh="电脑端：按日期清理" data-en="PC: clear records by date">电脑端：按日期清理</h3><p class="step-text" data-zh="在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。" data-en="Open storage management under Data Management on the PC. Stop the sync service and make sure there are no unfinished sync batches before clearing records.">在电脑端打开「数据管理」里的存储管理。先停止同步服务，并确认没有未完成的同步批次。如果有，先处理同步再回来清理。</p>
+<p class="step-text" data-zh="可以选中具体日期，也可以选择清理一周前、一月前或一年前的记录。先核对范围和数量，再在确认界面执行。" data-en="Select specific dates, or clear records older than a week, month or year. Check the date range and count before confirming.">可以选中具体日期，也可以选择清理一周前、一月前或一年前的记录。先核对范围和数量，再在确认界面执行。</p>
+<p class="note-box" data-zh="清理会删除日报原文及索引，不能在应用里撤销。执行前请核对所选日期。" data-en="Clearing deletes the report files and index entries and cannot be undone in the app. Double-check the selected dates before confirming.">清理会删除日报原文及索引，不能在应用里撤销。执行前请核对所选日期。</p></div>
 
-    <h2 class="guide-sub" id="migration" data-zh="换电脑时迁移数据" data-en="Move data to a new PC">换电脑时迁移数据</h2>
-    <div class="step">
-      <div class="step-num">1</div>
-      <div><p class="step-text" data-zh="旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，并连接同一局域网。旧电脑如有未完成的同步，先完成同步，再选「数据管理 → 数据迁移」导出，用手机扫码接收。" data-en="Use v1.2.0 or newer on both PCs and Android and connect them to the same local network. Finish any pending sync on the old PC, then use Data Management → Data Migration to export and scan with your phone.">旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，并连接同一局域网。旧电脑如有未完成的同步，先完成同步，再选「数据管理 → 数据迁移」导出，用手机扫码接收。</p></div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div><p class="step-text" data-zh="新电脑进入「数据管理 → 数据迁移」选择接收，手机扫描新电脑的接收码。新电脑先显示合并预览，确认后会把旧日记和新电脑已有日记合并并立即加载，无需重启。" data-en="Start receiving under Data Management → Data Migration on the new PC and scan its receiving code with your phone. Review the merge preview there and confirm. The new PC keeps its existing entries and immediately loads the merged diary without restarting.">新电脑进入「数据管理 → 数据迁移」选择接收，手机扫描新电脑的接收码。新电脑先显示合并预览，确认后会把旧日记和新电脑已有日记合并并立即加载，无需重启。</p></div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div><p class="step-text" data-zh="合并完成后，用手机扫描新电脑显示的回执码，确认本次迁移完成。手机仅中转迁移包，不会覆盖手机上的日记。" data-en="After the merge, scan the receipt QR code shown on the new PC to complete the transfer. The phone relays the migration package; it does not overwrite your phone's diary.">合并完成后，用手机扫描新电脑显示的回执码，确认本次迁移完成。手机仅中转迁移包，不会覆盖手机上的日记。</p></div>
-    </div>
-
-    <h2 class="guide-sub" id="network" data-zh="网络说明" data-en="Network notes">网络说明</h2>
-    <div class="step">
-      <div class="step-num" data-zh="·" data-en="·">·</div>
-      <div>
-        <p class="step-text" data-zh="桌面端 1.2.1 的同步服务使用 18080 端口，供局域网连接。手机和电脑应处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。" data-en="Desktop version 1.2.1 uses port 18080 for LAN sync. Both devices should be on the same local network. If they cannot connect, check whether the PC firewall allows that port.">桌面端 1.2.1 的同步服务使用 18080 端口，供局域网连接。手机和电脑应处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。</p>
-        <div class="note-box"><span data-zh="排查顺序：" data-en="Checklist:">排查顺序：</span> <span data-zh="同一 WiFi → 防火墙放行 18080 → 重启电脑端服务" data-en="same Wi-Fi → firewall allows 18080 → restart the desktop service">同一 WiFi → 防火墙放行 18080 → 重启电脑端服务</span></div>
-      </div>
-    </div>
-
-    <h2 class="guide-sub" id="config" data-zh="桌面端配置（config.yml）" data-en="Desktop configuration (config.yml)">桌面端配置（config.yml）</h2>
+    <h2 class="guide-sub" id="config" data-chapter="08" data-zh="桌面端配置（config.yml）" data-en="Desktop configuration (config.yml)">桌面端配置（config.yml）</h2>
     <p class="step-text" data-zh="适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。" data-en="For Windows desktop 1.2.1. When launched directly from the extracted folder, config.yml is usually next to JustDid.exe. If the file is missing, the app attempts to create it.">适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。</p>
     <div class="config-reference">
       <section class="card config-card config-card-active" aria-labelledby="config-effective">
@@ -236,6 +188,13 @@
         </dl>
       </details>
     </div>
+
+<h2 class="guide-sub" id="backup" data-chapter="09" data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</h2>
+<div class="step guide-task guide-backup-status">
+  <p class="guide-feature-status" data-zh="未开发完成" data-en="Not yet implemented">未开发完成</p>
+  <p class="step-text" data-zh="计划支持把电脑端日报导出为 ZIP 备份，以及从备份文件恢复。当前 Windows 1.2.1 尚未提供可用的 ZIP 备份和恢复入口。" data-en="ZIP export and restore are planned for desktop reports. Windows 1.2.1 does not currently offer a working ZIP backup or restore option.">计划支持把电脑端日报导出为 ZIP 备份，以及从备份文件恢复。当前 Windows 1.2.1 尚未提供可用的 ZIP 备份和恢复入口。</p>
+  <p class="step-text"><span data-zh="扫码迁移生成的传输包不是可手动导入的备份。要把旧电脑的记录合并到新电脑，请看" data-en="The transfer package is not a backup you can import manually. To merge records from an old PC into a new one, see">扫码迁移生成的传输包不是可手动导入的备份。要把旧电脑的记录合并到新电脑，请看</span> <a href="#migration" data-zh="换电脑迁移" data-en="moving to a new PC">换电脑迁移</a><span data-zh="。" data-en=".">。</span></p>
+</div>
   </section>
 
     </div>
@@ -251,7 +210,7 @@
       <a href="https://github.com/just-did/just-did-app">just-did-app</a>
       <a href="https://github.com/just-did/just-did.github.io" data-zh="本站仓库" data-en="This site">本站仓库</a>
     </div>
-    <div class="footer-copy">just-did · Apache-2.0</div>
+    <div class="footer-copy">JustDid · Apache-2.0</div>
   </div>
 </footer>
 <!-- /footer -->
