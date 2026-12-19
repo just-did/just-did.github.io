@@ -143,7 +143,7 @@ details[open] > .faq-q::after { content: '−'; }
 .network-nav.is-active > span { display: block; width: fit-content; max-width: calc(100% - 24px); margin: 5px auto 0; padding: 3px 11px; border-radius: 999px; background: var(--surface); color: var(--brand); border: 1px solid var(--line); font-size: 12px; box-shadow: var(--shadow); }
 @keyframes portal-progress { from { transform: scaleX(.08); } to { transform: scaleX(.88); } }
 .network-nav[data-slow="true"]::before { opacity: .65; }
-.download-notice { margin: 10px 0 0; padding: 9px 12px; border-inline-start: 2px solid var(--brand); background: var(--wash); color: var(--fg); border-radius: 0 9px 9px 0; font-size: 13px; line-height: 1.5; }
+.download-notice { margin: 10px 0 0; padding: 9px 12px; border: 1px solid color-mix(in srgb,var(--brand) 24%,var(--line)); background: var(--wash); color: var(--fg); border-radius: 9px; font-size: 13px; line-height: 1.5; }
 .demo-frame { position: relative; }
 .demo-frame iframe { border: 0; }
 .demo-frame [hidden], .download-notice[hidden] { display: none !important; }
@@ -274,7 +274,7 @@ details[open] > .faq-q::after { content: '−'; }
 }
 .faq-item[open] {
   border-color: color-mix(in srgb,var(--brand) 34%,var(--line));
-  box-shadow: inset 3px 0 color-mix(in srgb,var(--brand) 58%,var(--line));
+  box-shadow: 0 4px 14px color-mix(in srgb,var(--brand) 9%,transparent);
 }
 @media (max-width: 768px) {
   .hero::before { mask-image: radial-gradient(ellipse at 99% 76%,#000,transparent 73%); }
@@ -356,7 +356,7 @@ main :is(:is(.grid-2, .grid-4) > .card, .dl-card, .demo-card, .rel-teaser) {
   box-shadow: 0 4px 14px color-mix(in srgb, var(--card-accent) 9%, transparent);
 }
 .faq-item[open] .faq-q::after { border-color: var(--card-edge); }
-.note-box { border-inline-start: 3px solid var(--card-edge); }
+.note-box { border-width: 1px; border-style: solid; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.grid-2, .grid-4) > .card:hover, .dl-card:hover {
     border-color: color-mix(in srgb, var(--card-accent) 64%, var(--line));
@@ -655,7 +655,7 @@ main > .hero ~ .section:has(.rel-teaser) { padding-block-start: clamp(10px, 1.8v
 /* Guide configuration reference. Keep YAML paths and defaults readable on phones. */
 .config-reference { display: grid; gap: 12px; margin-top: 14px; }
 .config-card { min-width: 0; padding: clamp(14px, 2.1vw, 22px); border-radius: 12px; }
-.config-card-active { border-inline-start: 3px solid var(--brand); }
+.config-card-active { border-color: color-mix(in srgb,var(--brand) 24%,var(--line)); }
 .config-card-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
 .config-card-heading h3, .config-sample h4 { margin: 0; font-size: 16px; }
 .config-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; line-height: 1.4; font-weight: 650; }
@@ -720,7 +720,7 @@ main > .hero ~ .section:has(.rel-teaser) { padding-block-start: clamp(10px, 1.8v
 .guide-page .guide-sequence > .step + .step { border-top: 1px solid var(--line); }
 .guide-page .guide-sequence .step-num { display: grid; place-items: center; width: 31px; height: 31px; min-width: 31px; background: var(--guide-tint); border: 1px solid var(--guide-rule); border-radius: 7px; color: var(--brand); font: 650 13px var(--font-mono); }
 .guide-page .guide-chapters .note-box { margin-top: 7px; padding: 10px 12px; background: var(--guide-tint); border-color: var(--guide-rule); }
-.guide-page #cleanup + .guide-task .note-box { background: color-mix(in srgb,#c58a30 12%,var(--surface)); border-color: color-mix(in srgb,#c58a30 48%,var(--line)); border-inline-start: 3px solid #b7823b; }
+.guide-page #cleanup + .guide-task .note-box { background: color-mix(in srgb,#c58a30 12%,var(--surface)); border-color: color-mix(in srgb,#c58a30 48%,var(--line)); }
 .guide-page .guide-related { gap: 5px 18px; margin-block: 8px 0; }
 .guide-page .guide-related a { color: var(--brand); font-weight: 600; }
 .guide-page .guide-demo-inline { margin-top: 16px; }
@@ -741,3 +741,55 @@ main > .hero ~ .section:has(.rel-teaser) { padding-block-start: clamp(10px, 1.8v
 }
 .guide-page .guide-feature-status { justify-self: start; margin: 0; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); background: var(--code-bg); font-size: 13px; font-weight: 650; }
 .guide-page .guide-backup-status a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Compact icon-and-title rows on homepage cards. */
+.home-card-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.home-card-heading > .card-icon { flex: 0 0 auto; width: 19px; height: 19px; padding: 7px; margin: 0; }
+.home-card-heading > .card-title { min-width: 0; margin: 0; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* Homepage cards echo the hero’s blue-green light and fine grid. */
+.home-card-surface {
+  --home-card-blue: color-mix(in srgb, var(--aurora-sky) 29%, var(--surface));
+  --home-card-mint: color-mix(in srgb, var(--aurora-jade) 21%, var(--surface));
+  position: relative;
+  isolation: isolate;
+}
+main > .hero ~ .section .home-card-surface {
+  border-color: color-mix(in srgb, var(--aurora-jade) 44%, var(--line));
+  background-image:
+    repeating-linear-gradient(118deg, #ffffff07 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 99% 0, var(--home-card-blue), transparent 70%),
+    radial-gradient(ellipse at 5% 108%, var(--home-card-mint), transparent 62%);
+  box-shadow: 0 8px 20px color-mix(in srgb, #102636 15%, transparent), inset 0 1px color-mix(in srgb, var(--aurora-sky) 34%, var(--surface));
+}
+.home-card-surface::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand) 22%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 100% 0, #000b, transparent 57%);
+}
+.home-card-surface .home-card-heading > .card-icon {
+  border-radius: 9px;
+  border-color: color-mix(in srgb, var(--aurora-jade) 43%, var(--line));
+  background: linear-gradient(138deg, var(--home-card-mint), var(--home-card-blue));
+}
+@media (hover: hover) and (pointer: fine) {
+  main > .hero ~ .section .home-card-surface:hover {
+    border-color: color-mix(in srgb, var(--aurora-jade) 65%, var(--line));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  main > .hero ~ .section .home-card-surface { background-color: var(--surface); background-image: linear-gradient(150deg, var(--home-card-mint), var(--surface) 57%, var(--home-card-blue)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .home-card-surface::before { display: none; }
+}
+@media (forced-colors: active) {
+  main > .hero ~ .section .home-card-surface { background: Canvas; border-color: CanvasText; }
+  .home-card-surface::before { display: none; }
+}
