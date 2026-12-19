@@ -48,15 +48,48 @@
 </header>
 <!-- /nav -->
 
-<main id="main-content" tabindex="-1">
-  <section class="page-head container">
+<main id="main-content" class="reliability-page" tabindex="-1">
+  <section class="page-head container reliability-intro">
+    <div class="reliability-intro-grid">
+      <div class="reliability-intro-copy">
     <p class="eyebrow" data-zh="工程细节" data-en="UNDER THE HOOD">工程细节</p>
     <h1 class="page-title" data-zh="为可靠而设计" data-en="Designed for reliability">为可靠而设计</h1>
-    <p class="page-lead" data-zh="同步是数据的命脉。七条机制层层设防，让每一次同步都经得起中断与异常。" data-en="Sync is where data lives or dies. Seven mechanisms guard every batch against interruption and failure.">同步是数据的命脉。七条机制层层设防，让每一次同步都经得起中断与异常。</p>
+    <p class="page-lead" data-zh="同步和换电脑是两件事。日常同步防止同一批记录重复写入；电脑迁移先校验、再合并，成功后才启用新数据。" data-en="Daily sync and moving to a new PC have different safeguards. Sync prevents duplicate batch writes. Migration verifies the package, merges entries, and only then activates the new data.">同步和换电脑是两件事。日常同步防止同一批记录重复写入；电脑迁移先校验、再合并，成功后才启用新数据。</p>
+      </div>
+    <nav class="reliability-index" aria-label="可靠性章节 / Reliability sections">
+      <a class="reliability-index-link reliability-index-link--sync" href="#sync-reliability">
+        <span class="reliability-index-number" aria-hidden="true">01</span>
+        <span class="reliability-index-copy">
+          <strong data-zh="同步可靠性" data-en="Sync reliability">同步可靠性</strong>
+          <span data-zh="6 项机制 · 2 张图" data-en="6 safeguards · 2 diagrams">6 项机制 · 2 张图</span>
+        </span>
+        <span class="reliability-index-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="reliability-index-link reliability-index-link--migration" href="#migration-reliability">
+        <span class="reliability-index-number" aria-hidden="true">02</span>
+        <span class="reliability-index-copy">
+          <strong data-zh="迁移可靠性" data-en="Migration reliability">迁移可靠性</strong>
+          <span data-zh="8 项机制 · 2 张图" data-en="8 safeguards · 2 diagrams">8 项机制 · 2 张图</span>
+        </span>
+        <span class="reliability-index-arrow" aria-hidden="true">↓</span>
+      </a>
+    </nav>
+    </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tight" aria-labelledby="sync-reliability">
     <div class="container">
+      <div class="reliability-chapter-head">
+        <span class="reliability-chapter-number" aria-hidden="true">01</span>
+        <div class="reliability-chapter-copy">
+          <h2 class="guide-sub" id="sync-reliability" data-zh="日常同步可靠性" data-en="Daily sync reliability">日常同步可靠性</h2>
+          <p class="section-lead" data-zh="以下机制保护手机和电脑之间的日常同步。" data-en="These safeguards protect day-to-day sync between your phone and PC.">以下机制保护手机和电脑之间的日常同步。</p>
+        </div>
+        <nav class="reliability-figure-links" aria-label="同步图表 / Sync diagrams">
+          <a href="#sync-exchange-heading" data-zh="交互图" data-en="Exchange diagram">交互图</a>
+          <a href="#sync-state-heading" data-zh="状态机" data-en="State machine">状态机</a>
+        </nav>
+      </div>
       <div class="mech-list">
         <div class="mech">
           <span class="mech-tag">two-phase-write</span>
@@ -82,14 +115,11 @@
           <span class="mech-tag">tamper-detect</span>
           <div><div class="mech-name" data-zh="篡改检测" data-en="Tamper detection">篡改检测</div><div class="mech-desc" data-zh="启动与聚焦时对比文件时间戳，发现外部改动可一键修复。" data-en="File timestamps are checked on startup and focus; external edits can be repaired in one click.">启动与聚焦时对比文件时间戳，发现外部改动可一键修复。</div></div>
         </div>
-        <div class="mech">
-          <span class="mech-tag">api-tests</span>
-          <div><div class="mech-name" data-zh="接口测试" data-en="API tests">接口测试</div><div class="mech-desc" data-zh="推送、拉取、二维码接口均有自动化测试脚本验证。" data-en="Submit, fetch and QR endpoints are covered by automated test scripts.">推送、拉取、二维码接口均有自动化测试脚本验证。</div></div>
-        </div>
       </div>
 
-      <div class="flow-wrap">
-        <div class="flow-diagram" tabindex="0" role="region" aria-label="局域网同步流程 / LAN sync flow">
+      <details class="flow-wrap exchange-diagram-disclosure" open>
+        <summary id="sync-exchange-heading" class="state-diagram-heading"><h3 data-zh="同步交互图" data-en="Sync exchange diagram">同步交互图</h3></summary>
+        <div class="flow-diagram" tabindex="0" role="region" aria-labelledby="sync-exchange-heading">
         <svg viewBox="0 0 900 240" role="img" aria-label="just-did sync data flow">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -98,36 +128,371 @@
           </defs>
 
           <rect x="20" y="55" width="180" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-          <text x="36" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)">手机端 · App</text>
-          <text x="36" y="106" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">staging/ 随手暂存</text>
+          <text x="36" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="手机端 · App" data-en="Phone · App">手机端 · App</text>
+          <text x="36" y="106" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="staging/ 随手暂存" data-en="staging/ · unsent notes">staging/ 随手暂存</text>
           <text x="36" y="126" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">Pending → Syncing</text>
-          <text x="36" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">30s 无确认自动回退</text>
+          <text x="36" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="超时后保留原批次" data-en="Keep batch after timeout">超时后保留原批次</text>
 
           <rect x="360" y="55" width="180" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-          <text x="376" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)">电脑端 · Desktop</text>
-          <text x="376" y="106" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">HTTP 服务 :18080</text>
-          <text x="376" y="126" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">局域网二维码</text>
-          <text x="376" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">全局同步互斥锁</text>
+          <text x="376" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="电脑端 · Desktop" data-en="Desktop · PC">电脑端 · Desktop</text>
+          <text x="376" y="106" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="HTTP 服务 :18080" data-en="HTTP service :18080">HTTP 服务 :18080</text>
+          <text x="376" y="126" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="局域网二维码" data-en="LAN pairing code">局域网二维码</text>
+          <text x="376" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="全局同步互斥锁" data-en="Global sync lock">全局同步互斥锁</text>
 
           <rect x="700" y="55" width="180" height="120" rx="10" fill="var(--code-bg)" stroke="var(--line)"/>
-          <text x="716" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)">日报文件</text>
+          <text x="716" y="82" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="日报文件" data-en="Daily log files">日报文件</text>
           <text x="716" y="106" font-family="var(--font-mono)" font-size="12" fill="var(--brand)">data/2026/08/16.txt</text>
-          <text x="716" y="126" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">纯文本 · 任何编辑器</text>
-          <text x="716" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">可直接打开</text>
+          <text x="716" y="126" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="纯文本 · 任何编辑器" data-en="Plain text · any editor">纯文本 · 任何编辑器</text>
+          <text x="716" y="146" font-family="var(--font-mono)" font-size="12" fill="var(--muted)" data-zh="可直接打开" data-en="Open directly">可直接打开</text>
 
           <line x1="200" y1="88" x2="360" y2="88" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <text x="280" y="74" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)">扫码配对 · 一键推送 ZIP + 批ID</text>
+          <text x="280" y="74" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)" data-zh="扫码推送 ZIP + 批 ID" data-en="Push ZIP + batch ID">扫码推送 ZIP + 批 ID</text>
           <text x="280" y="104" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--brand)">idempotent · lock · ack</text>
 
           <line x1="360" y1="142" x2="200" y2="142" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
-          <text x="280" y="162" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)">拉取日报 · 日历多选</text>
+          <text x="280" y="162" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)" data-zh="拉取日报 · 日历多选" data-en="Fetch selected dates">拉取日报 · 日历多选</text>
 
           <line x1="540" y1="115" x2="700" y2="115" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <text x="620" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)">两阶段写入</text>
+          <text x="620" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--fg)" data-zh="两阶段写入" data-en="Two-phase write">两阶段写入</text>
           <text x="620" y="134" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--brand)">snapshot → rename</text>
         </svg>
         </div>
         <p class="flow-caption" data-zh="扫码配对后，手机推送的每一批数据都经过幂等校验与两阶段写入，才落成纯文本日报；拉取方向同样受互斥锁保护。" data-en="After scan-to-connect, every batch pushed from the phone passes idempotency checks and a two-phase write before it lands as a plain-text daily log; fetches are protected by the same global lock.">扫码配对后，手机推送的每一批数据都经过幂等校验与两阶段写入，才落成纯文本日报；拉取方向同样受互斥锁保护。</p>
+      </details>
+      <details class="flow-wrap state-diagram-figure">
+        <summary id="sync-state-heading" class="state-diagram-heading"><h3 data-zh="同步状态机" data-en="Sync state machine">同步状态机</h3></summary>
+        <div class="flow-diagram state-diagram-scroll" tabindex="0" role="region" aria-labelledby="sync-state-heading">
+          <svg viewBox="0 0 900 390" role="img" aria-labelledby="sync-state-title sync-state-description">
+            <title id="sync-state-title" data-zh="同步推送状态机" data-en="Sync push state machine">同步推送状态机</title>
+            <desc id="sync-state-description" data-zh="手机待推送、推送中、收到确认三个阶段。电脑先查批 ID，写快照后进入覆盖中，覆盖完成再确认。同一个批次失败可重试；覆盖中可续跑，已完成的批次直接确认。" data-en="Phone stages are pending, sending, and acknowledged. The PC checks the batch ID, saves snapshots, applies them, then acknowledges the batch. The same batch can be retried; unfinished writes can resume, and completed batches are acknowledged without rewriting.">手机待推送、推送中、收到确认三个阶段。电脑先查批 ID，写快照后进入覆盖中，覆盖完成再确认。同一个批次失败可重试；覆盖中可续跑，已完成的批次直接确认。</desc>
+            <defs>
+              <marker id="sync-state-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--state-main)"/></marker>
+              <marker id="sync-state-branch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--state-branch)"/></marker>
+            </defs>
+            <rect class="state-lane" x="8" y="14" width="884" height="139" rx="12"/>
+            <rect class="state-lane" x="8" y="198" width="884" height="183" rx="12"/>
+            <text class="state-lane-name" x="25" y="38" data-zh="手机 · 批次推送" data-en="Phone · Batch push">手机 · 批次推送</text>
+            <text class="state-lane-name" x="288" y="222" data-zh="电脑 · 批次落盘" data-en="PC · Batch persistence">电脑 · 批次落盘</text>
+            <path class="state-edge state-edge--main" data-from="Pending" data-to="Syncing" d="M306 110H402" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--pause" data-from="Syncing" data-to="Pending" d="M480 87V63H230V85" marker-end="url(#sync-state-branch)"/>
+            <path class="state-edge state-edge--main" data-from="Syncing" data-to="CHECK BATCH" d="M448 133V178H120V231" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--main" data-from="CHECK BATCH" data-to="SNAPSHOT" d="M196 256H227" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--main" data-from="SNAPSHOT" data-to="COVERING" d="M381 256H457" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--main" data-from="COVERING" data-to="DONE" d="M611 256H672" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--main" data-from="DONE" data-to="Synced" d="M750 233V135" marker-end="url(#sync-state-main)"/>
+            <path class="state-edge state-edge--pause" data-from="COVERING" data-to="COVERING" d="M511 279V310H559V281" marker-end="url(#sync-state-branch)"/>
+            <path class="state-edge state-edge--pause" data-from="CHECK BATCH" data-to="DONE" d="M120 279V362H750V281" marker-end="url(#sync-state-branch)"/>
+            <g class="state-node" data-state="Pending">
+              <rect x="154" y="87" width="152" height="46" rx="9"/>
+              <text class="state-title" x="230" y="108" text-anchor="middle" data-zh="待推送" data-en="Pending">待推送</text>
+              <text class="state-id" x="230" y="123" text-anchor="middle">Pending</text>
+            </g>
+            <g class="state-node" data-state="Syncing">
+              <rect x="404" y="87" width="152" height="46" rx="9"/>
+              <text class="state-title" x="480" y="108" text-anchor="middle" data-zh="推送中" data-en="Sending">推送中</text>
+              <text class="state-id" x="480" y="123" text-anchor="middle">Syncing</text>
+            </g>
+            <g class="state-node state-node--done" data-state="Synced">
+              <rect x="674" y="87" width="152" height="46" rx="9"/>
+              <text class="state-title" x="750" y="108" text-anchor="middle" data-zh="已确认" data-en="Acknowledged">已确认</text>
+              <text class="state-id" x="750" y="123" text-anchor="middle">Synced</text>
+            </g>
+            <g class="state-node" data-state="CHECK BATCH">
+              <rect x="44" y="233" width="152" height="46" rx="9"/>
+              <text class="state-title" x="120" y="254" text-anchor="middle" data-zh="查询批 ID" data-en="Check batch ID">查询批 ID</text>
+              <text class="state-id" x="120" y="269" text-anchor="middle">CHECK BATCH</text>
+            </g>
+            <g class="state-node" data-state="SNAPSHOT">
+              <rect x="229" y="233" width="152" height="46" rx="9"/>
+              <text class="state-title" x="305" y="254" text-anchor="middle" data-zh="写合并快照" data-en="Write snapshots">写合并快照</text>
+              <text class="state-id" x="305" y="269" text-anchor="middle">SNAPSHOT</text>
+            </g>
+            <g class="state-node" data-state="COVERING">
+              <rect x="459" y="233" width="152" height="46" rx="9"/>
+              <text class="state-title" x="535" y="254" text-anchor="middle" data-zh="覆盖中" data-en="Apply snapshots">覆盖中</text>
+              <text class="state-id" x="535" y="269" text-anchor="middle">COVERING</text>
+            </g>
+            <g class="state-node state-node--done" data-state="DONE">
+              <rect x="674" y="233" width="152" height="46" rx="9"/>
+              <text class="state-title" x="750" y="254" text-anchor="middle" data-zh="批次完成" data-en="Batch complete">批次完成</text>
+              <text class="state-id" x="750" y="269" text-anchor="middle">DONE</text>
+            </g>
+            <text class="state-title" x="355" y="52" text-anchor="middle" data-zh="超时或失败 · 保留批次，等待重试" data-en="Timeout or failure · keep batch for retry">超时或失败 · 保留批次，等待重试</text>
+            <text class="state-title" x="285" y="171" text-anchor="middle" data-zh="POST /sync/submit · 同一 X-Batch-ID" data-en="POST /sync/submit · same X-Batch-ID">POST /sync/submit · 同一 X-Batch-ID</text>
+            <text class="state-title" x="767" y="181" data-zh="成功回执" data-en="Success ack">成功回执</text>
+            <text class="state-title" x="535" y="330" text-anchor="middle" data-zh="重启或同批重试 · 续跑覆盖" data-en="Restart or retry · resume applying">重启或同批重试 · 续跑覆盖</text>
+            <text class="state-title" x="435" y="351" text-anchor="middle" data-zh="已完成的批 ID 直接确认，不重复写入" data-en="Completed batch ID: acknowledge without rewriting">已完成的批 ID 直接确认，不重复写入</text>
+          </svg>
+        </div>
+        <div class="state-diagram-key">
+          <span class="state-key-main" data-zh="正常流转与成功确认" data-en="Normal path and success ack">正常流转与成功确认</span>
+          <span class="state-key-branch" data-zh="保留重试、续跑或幂等返回" data-en="Retry, resume, or idempotent return">保留重试、续跑或幂等返回</span>
+        </div>
+        <p class="flow-caption" data-zh="手机收到成功回执后才清除本地批文件。该图描述的是推送批次；主动拉取日报见上方交互图。" data-en="The phone clears its local batch only after a successful acknowledgment. This diagram covers push batches; see the exchange diagram above for fetching logs.">手机收到成功回执后才清除本地批文件。该图描述的是推送批次；主动拉取日报见上方交互图。</p>
+      </details>
+    </div>
+  </section>
+  <section class="section-tight" aria-labelledby="migration-reliability">
+    <div class="container">
+      <div class="reliability-chapter-head">
+        <span class="reliability-chapter-number" aria-hidden="true">02</span>
+        <div class="reliability-chapter-copy">
+          <h2 class="guide-sub" id="migration-reliability" data-zh="电脑迁移可靠性" data-en="PC migration reliability">电脑迁移可靠性</h2>
+          <p class="section-lead" data-zh="换电脑时，旧电脑导出、手机中转、新电脑合并。迁移不是覆盖恢复，新电脑已有的记录也会保留。" data-en="When you move to a new PC, the old PC exports, the phone relays, and the new PC merges. Migration keeps entries already on the new PC instead of replacing them.">换电脑时，旧电脑导出、手机中转、新电脑合并。迁移不是覆盖恢复，新电脑已有的记录也会保留。</p>
+        </div>
+        <nav class="reliability-figure-links" aria-label="迁移图表 / Migration diagrams">
+          <a href="#migration-exchange-heading" data-zh="交互图" data-en="Exchange diagram">交互图</a>
+          <a href="#migration-state-heading" data-zh="状态机" data-en="State machine">状态机</a>
+        </nav>
+      </div>
+      <div class="mech-list">
+        <article class="mech">
+          <span class="mech-tag">write-lock</span>
+          <div>
+            <h3 class="mech-name" data-zh="迁移写锁" data-en="Migration write lock">迁移写锁</h3>
+            <p class="mech-desc" data-zh="同步在途或状态未完成时拒绝迁移。进入迁移后，两台电脑各自持有本地写锁，读取不受影响。" data-en="Running or unfinished sync blocks migration. Once migration begins, each PC holds a local write lock; reads remain available.">同步在途或状态未完成时拒绝迁移。进入迁移后，两台电脑各自持有本地写锁，读取不受影响。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">snapshot</span>
+          <div>
+            <h3 class="mech-name" data-zh="一致性快照" data-en="Consistent snapshot">一致性快照</h3>
+            <p class="mech-desc" data-zh="旧电脑在写锁保护下导出快照，不移动或删除源数据。手机只中转，待同步的记录不进入快照。" data-en="The old PC exports a consistent snapshot under the write lock without moving or deleting source data. Unsynced phone entries are not included.">旧电脑在写锁保护下导出快照，不移动或删除源数据。手机只中转，待同步的记录不进入快照。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">integrity-check</span>
+          <div>
+            <h3 class="mech-name" data-zh="分卷完整性校验" data-en="Part integrity checks">分卷完整性校验</h3>
+            <p class="mech-desc" data-zh="迁移包以 8 MiB 分卷，接收方按清单核对每卷长度和 SHA-256；未校验通过的数据不会进入合并。" data-en="The package is split into 8 MiB parts. The receiver checks each part’s length and SHA-256 against the manifest before allowing it into the merge.">迁移包以 8 MiB 分卷，接收方按清单核对每卷长度和 SHA-256；未校验通过的数据不会进入合并。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">resume</span>
+          <div>
+            <h3 class="mech-name" data-zh="断点续传" data-en="Resumable transfer">断点续传</h3>
+            <p class="mech-desc" data-zh="手机和新电脑保留已验证分卷。连接恢复后按进度补传缺失分卷，不必重新传整包。" data-en="The phone and new PC keep verified parts. On reconnect, only missing parts need to be transferred, not the entire package.">手机和新电脑保留已验证分卷。连接恢复后按进度补传缺失分卷，不必重新传整包。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">two-phase-commit</span>
+          <div>
+            <h3 class="mech-name" data-zh="两阶段提交" data-en="Two-phase commit">两阶段提交</h3>
+            <p class="mech-desc" data-zh="准备阶段在独立目录合并日报、重建索引并校验；提交阶段原子切换当前数据目录。两阶段都在新电脑本地完成，校验失败不启用新数据。" data-en="In the prepare phase, the new PC merges entries, rebuilds the index, and validates the result in a separate folder. In the commit phase, it atomically switches the active data folder. Both phases are local; failed validation leaves the original data active.">准备阶段在独立目录合并日报、重建索引并校验；提交阶段原子切换当前数据目录。两阶段都在新电脑本地完成，校验失败不启用新数据。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">state-machine</span>
+          <div>
+            <h3 class="mech-name" data-zh="迁移状态机" data-en="Migration state machine">迁移状态机</h3>
+            <p class="mech-desc" data-zh="接收 → 校验 → 预览待确认 → 提交 → 完成。每步只允许对应操作：缺卷退回接收，未确认不能提交，任务状态保留在本机。" data-en="Receive → Verify → Preview → Commit → Complete. Each state allows only the matching actions: missing parts return to receiving, and committing requires confirmation. Task state is saved locally.">接收 → 校验 → 预览待确认 → 提交 → 完成。每步只允许对应操作：缺卷退回接收，未确认不能提交，任务状态保留在本机。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">crash-recovery</span>
+          <div>
+            <h3 class="mech-name" data-zh="迁移日志与崩溃恢复" data-en="Migration journal and crash recovery">迁移日志与崩溃恢复</h3>
+            <p class="mech-desc" data-zh="切换前持久化迁移日志。异常退出后检查目录指针和候选数据，决定完成提交或恢复原目录，不盲目重放合并。" data-en="A persistent journal is written before the switch. After an interruption, the app checks the active pointer and prepared data to finish the commit or restore the previous folder without replaying the merge blindly.">切换前持久化迁移日志。异常退出后检查目录指针和候选数据，决定完成提交或恢复原目录，不盲目重放合并。</p>
+          </div>
+        </article>
+        <article class="mech">
+          <span class="mech-tag">idempotency</span>
+          <div>
+            <h3 class="mech-name" data-zh="导入幂等性" data-en="Import idempotency">导入幂等性</h3>
+            <p class="mech-desc" data-zh="用导出 ID 和迁移清单摘要识别同一包。已提交的包再次导入时返回原回执，不再次合并；手机扫码确认完成。" data-en="An export ID and manifest digest identify the package. Reimporting a committed package returns its existing receipt without merging again; the phone scans the receipt to confirm completion.">用导出 ID 和迁移清单摘要识别同一包。已提交的包再次导入时返回原回执，不再次合并；手机扫码确认完成。</p>
+          </div>
+        </article>
+      </div>
+
+      <details class="flow-wrap exchange-diagram-disclosure" open>
+        <summary id="migration-exchange-heading" class="state-diagram-heading"><h3 data-zh="迁移交互图" data-en="Migration exchange diagram">迁移交互图</h3></summary>
+        <div class="flow-diagram migration-flow" tabindex="0" role="region" aria-labelledby="migration-exchange-heading">
+          <svg viewBox="0 0 900 240" role="img" aria-labelledby="migration-flow-title migration-flow-desc">
+            <title id="migration-flow-title" data-zh="电脑迁移交互流程" data-en="PC migration exchange">电脑迁移交互流程</title>
+            <desc id="migration-flow-desc" data-zh="手机扫码从旧电脑拉取分卷，确认保存后，再向新电脑上传所需分卷。新电脑提交成功后，手机扫码读取回执。" data-en="The phone scans the old PC’s code to pull parts and confirms they are saved. It uploads the required parts to the new PC, then scans the receipt when the new PC commits.">手机扫码从旧电脑拉取分卷，确认保存后，再向新电脑上传所需分卷。新电脑提交成功后，手机扫码读取回执。</desc>
+            <defs>
+              <marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <rect x="20" y="55" width="180" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="36" y="83" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="旧电脑 · A" data-en="Old PC · A">旧电脑 · A</text>
+            <text x="36" y="108" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="写锁 → 一致性快照" data-en="Write lock → snapshot">写锁 → 一致性快照</text>
+            <text x="36" y="130" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="清单 + 8 MiB 分卷" data-en="Manifest + 8 MiB parts">清单 + 8 MiB 分卷</text>
+            <text x="36" y="152" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="持久化导出回执" data-en="Persist export receipt">持久化导出回执</text>
+            <rect x="360" y="55" width="180" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="376" y="83" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="Android 手机" data-en="Android phone">Android 手机</text>
+            <text x="376" y="108" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="扫码配对 · 局域网 HTTPS" data-en="QR pairing · LAN HTTPS">扫码配对 · 局域网 HTTPS</text>
+            <text x="376" y="130" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="SHA-256 校验 · 本地暂存" data-en="SHA-256 check · staging">SHA-256 校验 · 本地暂存</text>
+            <text x="376" y="152" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="复用已验证分卷" data-en="Reuse verified parts">复用已验证分卷</text>
+            <rect x="700" y="55" width="180" height="120" rx="10" fill="var(--code-bg)" stroke="var(--line)"/>
+            <text x="716" y="83" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--fg)" data-zh="新电脑 · B" data-en="New PC · B">新电脑 · B</text>
+            <text x="716" y="108" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="两阶段提交：暂存合并" data-en="Prepare: stage and validate">两阶段提交：暂存合并</text>
+            <text x="716" y="130" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="两阶段提交：原子切换" data-en="Commit: atomic switch">两阶段提交：原子切换</text>
+            <text x="716" y="152" font-family="var(--font-body)" font-size="12" fill="var(--muted)" data-zh="导出 ID + 清单摘要去重" data-en="Export ID + manifest digest">导出 ID + 清单摘要去重</text>
+            <line x1="200" y1="91" x2="360" y2="91" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#migration-arrow)"/>
+            <text x="280" y="74" font-family="var(--font-body)" font-size="12" text-anchor="middle" fill="var(--fg)" data-zh="GET 清单 / 分卷" data-en="GET manifest / parts">GET 清单 / 分卷</text>
+            <line x1="360" y1="138" x2="200" y2="138" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#migration-arrow)"/>
+            <text x="280" y="158" font-family="var(--font-body)" font-size="12" text-anchor="middle" fill="var(--fg)" data-zh="POST 导出回执" data-en="POST export receipt">POST 导出回执</text>
+            <line x1="540" y1="91" x2="700" y2="91" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#migration-arrow)"/>
+            <text x="620" y="74" font-family="var(--font-body)" font-size="12" text-anchor="middle" fill="var(--fg)" data-zh="PUT 上传缺失分卷" data-en="PUT missing parts">PUT 上传缺失分卷</text>
+            <line x1="700" y1="138" x2="540" y2="138" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#migration-arrow)"/>
+            <text x="620" y="158" font-family="var(--font-body)" font-size="12" text-anchor="middle" fill="var(--fg)" data-zh="扫码读取完成回执" data-en="Scan completion receipt">扫码读取完成回执</text>
+          </svg>
+        </div>
+        <p class="flow-caption" data-zh="实线是迁移数据，虚线是确认。手机先确认旧电脑的包已完整保存，新电脑提交成功后再扫描完成回执。" data-en="Solid arrows show data transfer; dashed arrows show acknowledgments. The phone first confirms that the old PC’s package is saved, then scans the completion receipt after the new PC commits.">实线是迁移数据，虚线是确认。手机先确认旧电脑的包已完整保存，新电脑提交成功后再扫描完成回执。</p>
+      </details>
+      <details class="flow-wrap state-diagram-figure">
+        <summary id="migration-state-heading" class="state-diagram-heading"><h3 data-zh="迁移状态机" data-en="Migration state machine">迁移状态机</h3></summary>
+        <div class="flow-diagram state-diagram-scroll" tabindex="0" role="region" aria-labelledby="migration-state-heading">
+          <svg viewBox="0 0 900 512" role="img" aria-labelledby="migration-state-title migration-state-desc">
+            <title id="migration-state-title" data-zh="迁移任务状态机" data-en="Migration task state machine">迁移任务状态机</title>
+            <desc id="migration-state-desc" data-zh="旧电脑导出后，手机下载并上传至新电脑；新电脑校验合并、等待用户确认，再提交并清理。下载和上传中断可恢复，确认前可取消，提交中断由恢复流程处理。" data-en="The old PC exports, the phone downloads and uploads, and the new PC validates, stages, waits for confirmation, commits, and cleans up. Interrupted transfers can resume, confirmation can be cancelled, and interrupted commits enter recovery.">旧电脑导出后，手机下载并上传至新电脑；新电脑校验合并、等待用户确认，再提交并清理。下载和上传中断可恢复，确认前可取消，提交中断由恢复流程处理。</desc>
+            <defs>
+              <marker id="state-arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--state-main)"/>
+              </marker>
+              <marker id="state-arrow-branch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--state-branch)"/>
+              </marker>
+              <marker id="state-arrow-stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--state-stop)"/>
+              </marker>
+            </defs>
+            <rect class="state-lane" x="6" y="17" width="888" height="187" rx="12"/>
+            <rect class="state-lane" x="6" y="210" width="888" height="147" rx="12"/>
+            <rect class="state-lane" x="6" y="363" width="888" height="141" rx="12"/>
+            <text class="state-lane-name" x="28" y="47" data-zh="01 · 导出与下载" data-en="01 · Export and download">01 · 导出与下载</text>
+            <text class="state-lane-name" x="870" y="332" text-anchor="end" data-zh="02 · 上传与合并" data-en="02 · Upload and merge">02 · 上传与合并</text>
+            <text class="state-lane-name" x="603" y="389" data-zh="03 · 提交与清理" data-en="03 · Commit and cleanup">03 · 提交与清理</text>
+            <path class="state-edge state-edge--main" data-from="start" data-to="INIT" d="M30 100H47" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="INIT" data-to="EXPORTING" d="M186 100H199" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="EXPORTING" data-to="WAIT_PHONE_DOWNLOAD" d="M338 100H369" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="WAIT_PHONE_DOWNLOAD" data-to="DOWNLOADING" d="M508 100H549" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="DOWNLOADING" data-to="PHONE_READY" d="M688 100H729" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--pause" data-from="DOWNLOADING" data-to="DOWNLOAD_INTERRUPTED" d="M599 123V151" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--pause" data-from="DOWNLOAD_INTERRUPTED" data-to="DOWNLOADING" d="M641 153V125" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--main" data-from="PHONE_READY" data-to="WAIT_TARGET" d="M800 123V227" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="WAIT_TARGET" data-to="UPLOADING" d="M732 252H691" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="UPLOADING" data-to="TARGET_VERIFY" d="M552 252H511" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="TARGET_VERIFY" data-to="IMPORTING" d="M372 252H341" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="IMPORTING" data-to="WAIT_USER_CONFIRM" d="M202 252H189" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--pause" data-from="UPLOADING" data-to="UPLOAD_INTERRUPTED" d="M599 275V303" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--pause" data-from="UPLOAD_INTERRUPTED" data-to="UPLOADING" d="M641 305V277" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--neutral" data-from="WAIT_USER_CONFIRM" data-to="CANCELLED" d="M50 252H17V328H20" marker-end="url(#state-arrow-stop)"/>
+            <path class="state-edge state-edge--failure" data-from="IMPORTING" data-to="FAILED" d="M270 275V303" marker-end="url(#state-arrow-stop)"/>
+            <path class="state-edge state-edge--main" data-from="WAIT_USER_CONFIRM" data-to="COMMITTING" d="M118 275V437" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="COMMITTING" data-to="COMPLETED" d="M186 462H369" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--pause" data-from="COMMITTING" data-to="RECOVERING" d="M150 439V391H199" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--pause" data-from="RECOVERING" data-to="COMPLETED" d="M338 391H440V437" marker-end="url(#state-arrow-branch)"/>
+            <path class="state-edge state-edge--failure" data-from="RECOVERING" data-to="FAILED" d="M270 368V353" marker-end="url(#state-arrow-stop)"/>
+            <path class="state-edge state-edge--main" data-from="COMPLETED" data-to="CLEANUP" d="M508 462H549" marker-end="url(#state-arrow-main)"/>
+            <path class="state-edge state-edge--main" data-from="CLEANUP" data-to="end" d="M688 462H725" marker-end="url(#state-arrow-main)"/>
+            <circle cx="23" cy="100" r="6" fill="var(--state-main)"/>
+            <circle cx="737" cy="462" r="9" fill="none" stroke="var(--state-main)" stroke-width="1.5"/>
+            <circle cx="737" cy="462" r="5" fill="var(--state-main)"/>
+            <g class="state-node state-node--normal" data-state="INIT">
+              <rect x="50" y="77" width="136" height="46" rx="9"/>
+              <text x="118" y="98" class="state-title" text-anchor="middle" data-zh="初始化" data-en="Initialize">初始化</text>
+              <text x="118" y="113" class="state-id" text-anchor="middle">INIT</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="EXPORTING">
+              <rect x="202" y="77" width="136" height="46" rx="9"/>
+              <text x="270" y="98" class="state-title" text-anchor="middle" data-zh="打包导出" data-en="Export package">打包导出</text>
+              <text x="270" y="113" class="state-id" text-anchor="middle">EXPORTING</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="WAIT_PHONE_DOWNLOAD">
+              <rect x="372" y="77" width="136" height="46" rx="9"/>
+              <text x="440" y="98" class="state-title" text-anchor="middle" data-zh="等待手机下载" data-en="Wait for phone">等待手机下载</text>
+              <text x="440" y="113" class="state-id" text-anchor="middle">WAIT_PHONE_DOWNLOAD</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="DOWNLOADING">
+              <rect x="552" y="77" width="136" height="46" rx="9"/>
+              <text x="620" y="98" class="state-title" text-anchor="middle" data-zh="下载分卷" data-en="Download parts">下载分卷</text>
+              <text x="620" y="113" class="state-id" text-anchor="middle">DOWNLOADING</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="PHONE_READY">
+              <rect x="732" y="77" width="136" height="46" rx="9"/>
+              <text x="800" y="98" class="state-title" text-anchor="middle" data-zh="手机包就绪" data-en="Package ready">手机包就绪</text>
+              <text x="800" y="113" class="state-id" text-anchor="middle">PHONE_READY</text>
+            </g>
+            <g class="state-node state-node--pause" data-state="DOWNLOAD_INTERRUPTED">
+              <rect x="552" y="153" width="136" height="46" rx="9"/>
+              <text x="620" y="174" class="state-title" text-anchor="middle" data-zh="下载中断" data-en="Download interrupted">下载中断</text>
+              <text x="620" y="189" class="state-id" text-anchor="middle">DOWNLOAD_INTERRUPTED</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="WAIT_TARGET">
+              <rect x="732" y="229" width="136" height="46" rx="9"/>
+              <text x="800" y="250" class="state-title" text-anchor="middle" data-zh="等待新电脑接收" data-en="Wait for new PC">等待新电脑接收</text>
+              <text x="800" y="265" class="state-id" text-anchor="middle">WAIT_TARGET</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="UPLOADING">
+              <rect x="552" y="229" width="136" height="46" rx="9"/>
+              <text x="620" y="250" class="state-title" text-anchor="middle" data-zh="上传分卷" data-en="Upload parts">上传分卷</text>
+              <text x="620" y="265" class="state-id" text-anchor="middle">UPLOADING</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="TARGET_VERIFY">
+              <rect x="372" y="229" width="136" height="46" rx="9"/>
+              <text x="440" y="250" class="state-title" text-anchor="middle" data-zh="新电脑校验" data-en="Verify on new PC">新电脑校验</text>
+              <text x="440" y="265" class="state-id" text-anchor="middle">TARGET_VERIFY</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="IMPORTING">
+              <rect x="202" y="229" width="136" height="46" rx="9"/>
+              <text x="270" y="250" class="state-title" text-anchor="middle" data-zh="暂存合并" data-en="Stage merge">暂存合并</text>
+              <text x="270" y="265" class="state-id" text-anchor="middle">IMPORTING</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="WAIT_USER_CONFIRM">
+              <rect x="50" y="229" width="136" height="46" rx="9"/>
+              <text x="118" y="250" class="state-title" text-anchor="middle" data-zh="等待用户确认" data-en="Wait for confirmation">等待用户确认</text>
+              <text x="118" y="265" class="state-id" text-anchor="middle">WAIT_USER_CONFIRM</text>
+            </g>
+            <g class="state-node state-node--pause" data-state="UPLOAD_INTERRUPTED">
+              <rect x="552" y="305" width="136" height="46" rx="9"/>
+              <text x="620" y="326" class="state-title" text-anchor="middle" data-zh="上传中断" data-en="Upload interrupted">上传中断</text>
+              <text x="620" y="341" class="state-id" text-anchor="middle">UPLOAD_INTERRUPTED</text>
+            </g>
+            <g class="state-node state-node--failure" data-state="FAILED">
+              <rect x="202" y="305" width="136" height="46" rx="9"/>
+              <text x="270" y="326" class="state-title" text-anchor="middle" data-zh="失败" data-en="Failed">失败</text>
+              <text x="270" y="341" class="state-id" text-anchor="middle">FAILED</text>
+            </g>
+            <g class="state-node state-node--neutral" data-state="CANCELLED">
+              <rect x="20" y="305" width="84" height="46" rx="9"/>
+              <text x="62" y="326" class="state-title" text-anchor="middle" data-zh="取消" data-en="Cancelled">取消</text>
+              <text x="62" y="341" class="state-id" text-anchor="middle">CANCELLED</text>
+            </g>
+            <g class="state-node state-node--pause" data-state="RECOVERING">
+              <rect x="202" y="368" width="136" height="46" rx="9"/>
+              <text x="270" y="389" class="state-title" text-anchor="middle" data-zh="提交恢复" data-en="Recover commit">提交恢复</text>
+              <text x="270" y="404" class="state-id" text-anchor="middle">RECOVERING</text>
+            </g>
+            <g class="state-node state-node--normal" data-state="COMMITTING">
+              <rect x="50" y="439" width="136" height="46" rx="9"/>
+              <text x="118" y="460" class="state-title" text-anchor="middle" data-zh="提交切换" data-en="Switch active data">提交切换</text>
+              <text x="118" y="475" class="state-id" text-anchor="middle">COMMITTING</text>
+            </g>
+            <g class="state-node state-node--done" data-state="COMPLETED">
+              <rect x="372" y="439" width="136" height="46" rx="9"/>
+              <text x="440" y="460" class="state-title" text-anchor="middle" data-zh="迁移完成" data-en="Completed">迁移完成</text>
+              <text x="440" y="475" class="state-id" text-anchor="middle">COMPLETED</text>
+            </g>
+            <g class="state-node state-node--neutral" data-state="CLEANUP">
+              <rect x="552" y="439" width="136" height="46" rx="9"/>
+              <text x="620" y="460" class="state-title" text-anchor="middle" data-zh="清理临时数据" data-en="Clean temporary data">清理临时数据</text>
+              <text x="620" y="475" class="state-id" text-anchor="middle">CLEANUP</text>
+            </g>
+          </svg>
+        </div>
+        <div class="state-diagram-key">
+          <span class="state-key-main" data-zh="正常流转" data-en="Normal path">正常流转</span>
+          <span class="state-key-branch" data-zh="中断续传或提交恢复" data-en="Resume or recover">中断续传或提交恢复</span>
+          <span class="state-key-stop" data-zh="失败或取消" data-en="Failure or cancellation">失败或取消</span>
+        </div>
+        <p class="flow-caption" data-zh="按迁移设计附录的任务状态绘制；这些是跨旧电脑、手机和新电脑的流程状态，不是单一接口的返回值。" data-en="Based on the migration design appendix. These are workflow states across the old PC, phone, and new PC, not the return values of a single API.">按迁移设计附录的任务状态绘制；这些是跨旧电脑、手机和新电脑的流程状态，不是单一接口的返回值。</p>
+      </details>
+      <div class="note-box">
+        <span data-zh="准备换电脑？旧电脑、新电脑和 Android 请使用 1.2.0 或更新版本。" data-en="Moving to a new PC? Use 1.2.0 or newer on both PCs and Android.">准备换电脑？旧电脑、新电脑和 Android 请使用 1.2.0 或更新版本。</span>
+        <a href="guide.html#migration" data-zh="查看迁移步骤" data-en="See the migration steps">查看迁移步骤</a>
       </div>
     </div>
   </section>
@@ -147,5 +512,22 @@
 </footer>
 <!-- /footer -->
 
+<script>
+  (() => {
+    const links = document.querySelectorAll('.reliability-figure-links a');
+    function openDiagram(hash) {
+      if (!/^#(?:sync|migration)-(?:state|exchange)-heading$/.test(hash)) return;
+      const panel = document.getElementById(hash.slice(1)).closest("details");
+      if (panel) panel.open = true;
+    }
+    for (const link of links) {
+      link.addEventListener("click", (event) => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openDiagram(link.hash);
+      });
+    }
+    window.addEventListener("hashchange", () => openDiagram(location.hash));
+    openDiagram(location.hash);
+  })();
+</script>
 </body>
 </html>

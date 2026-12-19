@@ -53,20 +53,30 @@
     <p class="eyebrow" data-zh="从这里开始" data-en="GET STARTED">从这里开始</p>
     <h1 class="page-title" data-zh="使用指南" data-en="Guide">使用指南</h1>
     <p class="page-lead" data-zh="三步连起来，之后每天要做的只有一件事：记。" data-en="Connect in three steps. After that, there is only one thing to do every day: record.">三步连起来，之后每天要做的只有一件事：记。</p>
-    <nav class="guide-jump" aria-label="On this page">
-      <a href="#start" data-zh="快速上手" data-en="Quick start">快速上手</a>
-      <a href="#record" data-zh="记录" data-en="Recording">记录</a>
-      <a href="#sync" data-zh="同步" data-en="Sync">同步</a>
-      <a href="#review" data-zh="查看与管理" data-en="Review">查看与管理</a>
-      <a href="#backup" data-zh="备份" data-en="Backup">备份</a>
-      <a href="#storage" data-zh="存储" data-en="Storage">存储</a>
-      <a href="#migration" data-zh="换电脑" data-en="Move to a new PC">换电脑</a>
-      <a href="#network" data-zh="网络" data-en="Network">网络</a>
-    </nav>
   </section>
 
+  <div class="guide-reading-layout">
+    <details class="guide-toc-float">
+      <summary><span data-zh="目录" data-en="Contents">目录</span></summary>
+      <nav class="guide-toc" aria-labelledby="guide-toc-heading">
+      <h2 id="guide-toc-heading" data-zh="本页目录" data-en="On this page">本页目录</h2>
+      <ol>
+        <li><a href="#demo"><span class="guide-toc-number" aria-hidden="true">01</span><span data-zh="演示视频" data-en="Video demo">演示视频</span></a></li>
+        <li><a href="#start"><span class="guide-toc-number" aria-hidden="true">02</span><span data-zh="快速上手" data-en="Quick start">快速上手</span></a></li>
+        <li><a href="#record"><span class="guide-toc-number" aria-hidden="true">03</span><span data-zh="日常记录" data-en="Recording">日常记录</span></a></li>
+        <li><a href="#sync"><span class="guide-toc-number" aria-hidden="true">04</span><span data-zh="同步" data-en="Sync">同步</span></a></li>
+        <li><a href="#review"><span class="guide-toc-number" aria-hidden="true">05</span><span data-zh="查看与管理" data-en="Review and manage">查看与管理</span></a></li>
+        <li><a href="#backup"><span class="guide-toc-number" aria-hidden="true">06</span><span data-zh="备份与恢复" data-en="Backup and restore">备份与恢复</span></a></li>
+        <li><a href="#storage"><span class="guide-toc-number" aria-hidden="true">07</span><span data-zh="数据存储" data-en="Data storage">数据存储</span></a></li>
+        <li><a href="#migration"><span class="guide-toc-number" aria-hidden="true">08</span><span data-zh="换电脑时迁移数据" data-en="Move data to a new PC">换电脑时迁移数据</span></a></li>
+        <li><a href="#network"><span class="guide-toc-number" aria-hidden="true">09</span><span data-zh="网络说明" data-en="Network notes">网络说明</span></a></li>
+        <li><a href="#config"><span class="guide-toc-number" aria-hidden="true">10</span><span data-zh="配置文件" data-en="Configuration">配置文件</span></a></li>
+      </ol>
+      </nav>
+    </details>
+    <div class="guide-reading-content">
   <!-- demo video -->
-  <section class="section-tight demo-section">
+  <section class="section-tight demo-section" id="demo">
     <div class="container">
       <div class="demo-wrap">
         <div class="demo-card">
@@ -168,7 +178,7 @@
       </div>
     </div>
 
-    <h2 class="guide-sub" id="migration" data-zh="用手机换电脑" data-en="Move to a new PC with your phone">用手机换电脑</h2>
+    <h2 class="guide-sub" id="migration" data-zh="换电脑时迁移数据" data-en="Move data to a new PC">换电脑时迁移数据</h2>
     <div class="step">
       <div class="step-num">1</div>
       <div><p class="step-text" data-zh="旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，并连接同一局域网。旧电脑如有未完成的同步，先完成同步，再选「数据管理 → 数据迁移」导出，用手机扫码接收。" data-en="Use v1.2.0 or newer on both PCs and Android and connect them to the same local network. Finish any pending sync on the old PC, then use Data Management → Data Migration to export and scan with your phone.">旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，并连接同一局域网。旧电脑如有未完成的同步，先完成同步，再选「数据管理 → 数据迁移」导出，用手机扫码接收。</p></div>
@@ -186,11 +196,50 @@
     <div class="step">
       <div class="step-num" data-zh="·" data-en="·">·</div>
       <div>
-        <p class="step-text" data-zh="电脑端同步服务默认监听 18080 端口（config.yml 可改），仅在局域网内提供服务。两端需要处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。" data-en="The desktop sync service listens on port 18080 by default (changeable in config.yml) and only serves the local network. Both devices must be on the same LAN; if the connection fails, check whether the firewall allows that port.">电脑端同步服务默认监听 18080 端口（config.yml 可改），仅在局域网内提供服务。两端需要处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。</p>
+        <p class="step-text" data-zh="桌面端 1.2.1 的同步服务使用 18080 端口，供局域网连接。手机和电脑应处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。" data-en="Desktop version 1.2.1 uses port 18080 for LAN sync. Both devices should be on the same local network. If they cannot connect, check whether the PC firewall allows that port.">桌面端 1.2.1 的同步服务使用 18080 端口，供局域网连接。手机和电脑应处于同一局域网；若连接失败，请检查电脑防火墙是否放行该端口。</p>
         <div class="note-box"><span data-zh="排查顺序：" data-en="Checklist:">排查顺序：</span> <span data-zh="同一 WiFi → 防火墙放行 18080 → 重启电脑端服务" data-en="same Wi-Fi → firewall allows 18080 → restart the desktop service">同一 WiFi → 防火墙放行 18080 → 重启电脑端服务</span></div>
       </div>
     </div>
+
+    <h2 class="guide-sub" id="config" data-zh="桌面端配置（config.yml）" data-en="Desktop configuration (config.yml)">桌面端配置（config.yml）</h2>
+    <p class="step-text" data-zh="适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。" data-en="For Windows desktop 1.2.1. When launched directly from the extracted folder, config.yml is usually next to JustDid.exe. If the file is missing, the app attempts to create it.">适用于 Windows 桌面端 1.2.1。直接运行解压目录里的 JustDid.exe 时，通常可在它旁边找到 config.yml。若文件不存在，程序会尝试生成默认配置。</p>
+    <div class="config-reference">
+      <section class="card config-card config-card-active" aria-labelledby="config-effective">
+        <div class="config-card-heading">
+          <h3 id="config-effective" data-zh="数据存放位置" data-en="Data location">数据存放位置</h3>
+          <span class="config-status config-status-active" data-zh="重启后生效" data-en="Applies after restart">重启后生效</span>
+        </div>
+        <div class="config-overview">
+          <div>
+            <dl class="config-key"><div><dt><span data-zh="配置项" data-en="Key">配置项</span></dt><dd><code>data-root</code></dd></div><div><dt><span data-zh="默认值" data-en="Default">默认值</span></dt><dd><code>just-did-data</code></dd></div></dl>
+            <p class="step-text" data-zh="存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。如果做过数据迁移，实际使用的目录以已保存的迁移状态为准。" data-en="Stores plain-text reports and the SQLite index. Use an absolute path, or a path relative to JustDid.exe. If you have migrated data, the saved migration state determines the active folder.">存放日报 TXT 和 SQLite 索引。可以填绝对路径；相对路径从 JustDid.exe 所在目录算起。如果做过数据迁移，实际使用的目录以已保存的迁移状态为准。</p>
+          </div>
+          <div class="config-sample">
+            <h4 data-zh="示例：改放到 D 盘" data-en="Example: store data on drive D">示例：改放到 D 盘</h4>
+            <pre class="config-example"><code>data-root: 'D:/JustDid/just-did-data'</code></pre>
+            <p class="step-text" data-zh="先完全退出程序并备份 config.yml，保存修改后再打开程序。" data-en="Quit the app and back up config.yml before editing. Save the file, then reopen the app.">先完全退出程序并备份 config.yml，保存修改后再打开程序。</p>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong data-zh="改路径不会搬迁已有数据。" data-en="Changing the path does not move existing data.">改路径不会搬迁已有数据。</strong>
+          <span data-zh="指向空目录时可能看不到原有记录。换电脑请按" data-en="If the new folder is empty, existing records may not appear. When switching PCs, follow the">指向空目录时可能看不到原有记录。换电脑请按</span>
+          <a href="#migration"><span data-zh="数据迁移步骤" data-en="data migration steps">数据迁移步骤</span></a><span data-zh="。" data-en=".">。</span>
+        </div>
+      </section>
+      <details class="card config-card config-reserved">
+        <summary><span><span data-zh="端口与窗口" data-en="Ports and windows">端口与窗口</span></span><span class="config-status config-status-reserved" data-zh="当前不生效" data-en="Not applied in this version">当前不生效</span></summary>
+        <p class="step-text"><span data-zh="这些字段会写入配置文件，但 1.2.1 不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。" data-en="Version 1.2.1 stores these fields but does not apply them. The defaults below come from the file, not the actual window size or position.">这些字段会写入配置文件，但 1.2.1 不会应用它们。下面列出的是文件默认值，不是窗口的实际位置或大小。</span></p>
+        <dl class="config-list">
+          <div class="config-entry"><dt><code>server.port</code></dt><dd class="config-defaults"><code>18080</code></dd><dd><span data-zh="修改此项不会改变同步端口，同步仍使用 18080。" data-en="Editing this key does not change the sync port, which remains 18080.">修改此项不会改变同步端口，同步仍使用 18080。</span></dd></div>
+          <div class="config-entry"><dt><code>ui.floating_window.x</code><code>ui.floating_window.y</code></dt><dd class="config-defaults"><code>100</code><code>200</code></dd><dd><span data-zh="悬浮窗位置不受这两个值控制。" data-en="These values do not control the floating-window position.">悬浮窗位置不受这两个值控制。</span></dd></div>
+          <div class="config-entry"><dt><code>ui.main_window.width</code><code>ui.main_window.height</code></dt><dd class="config-defaults"><code>800</code><code>600</code></dd><dd><span data-zh="这两个值不会改变主窗口的初始大小。" data-en="These values do not change the initial main-window size.">这两个值不会改变主窗口的初始大小。</span></dd></div>
+        </dl>
+      </details>
+    </div>
   </section>
+
+    </div>
+  </div>
 </main>
 
 <!-- footer -->
@@ -209,5 +258,55 @@
 
 
 
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll(".guide-toc a"));
+    const panel = document.querySelector(".guide-toc-float");
+    const wide = matchMedia("(min-width: 1640px)");
+    function fitDirectory() { panel.open = wide.matches; }
+    fitDirectory();
+    wide.addEventListener("change", fitDirectory);
+    for (const link of links) {
+      link.addEventListener("click", (event) => {
+        if (!wide.matches && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) panel.open = false;
+      });
+    }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && panel.open && panel.contains(document.activeElement)) {
+        panel.open = false;
+        panel.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!wide.matches && panel.open && !panel.contains(event.target)) panel.open = false;
+    });
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    let pending = false;
+    function refresh() {
+      pending = false;
+      const header = document.querySelector(".nav");
+      const readingLine = (header ? header.getBoundingClientRect().bottom : 0) + 64;
+      let index = 0;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].getBoundingClientRect().top <= readingLine) index = i;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = links.length - 1;
+      links.forEach((link, i) => {
+        if (i === index) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function requestRefresh() {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(refresh);
+      }
+    }
+    window.addEventListener("scroll", requestRefresh, {passive: true});
+    window.addEventListener("resize", requestRefresh);
+    window.addEventListener("pageshow", requestRefresh);
+    requestRefresh();
+  })();
+</script>
 </body>
 </html>
