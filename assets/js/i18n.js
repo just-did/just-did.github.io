@@ -20,8 +20,12 @@
     }
     var toggles = document.querySelectorAll("[data-lang-btn]");
     for (var j = 0; j < toggles.length; j++) {
-      toggles[j].classList.toggle("active", toggles[j].getAttribute("data-lang-btn") === lang);
+      var active = toggles[j].getAttribute("data-lang-btn") === lang;
+      toggles[j].classList.toggle("active", active);
+      toggles[j].setAttribute("aria-pressed", String(active));
     }
+    var navToggle = document.getElementById("nav-toggle");
+    if (navToggle) navToggle.setAttribute("aria-label", lang === "en" ? "Navigation menu" : "导航菜单");
   }
 
   function setLang(lang) {
@@ -42,8 +46,16 @@
     var toggle = document.getElementById("nav-toggle");
     var links = document.getElementById("nav-links");
     if (toggle && links) {
-      toggle.addEventListener("click", function () {
-        links.classList.toggle("open");
+      function setMenu(open) {
+        links.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      toggle.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && links.classList.contains("open")) {
+          setMenu(false);
+          toggle.focus();
+        }
       });
     }
   });

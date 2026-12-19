@@ -8,29 +8,32 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/48x48.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/journal.css">
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/network-feedback.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
 
 <!-- nav -->
 <header class="nav">
   <div class="container nav-inner">
     <a class="nav-logo" href="index.html"><img src="assets/icons/32x32.png" alt="just-did">just-did</a>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html" data-zh="首页" data-en="Home"></a>
-      <a href="download.html" data-zh="下载" data-en="Download"></a>
-      <a href="guide.html" data-zh="使用指南" data-en="Guide"></a>
-      <a href="reliability.html" data-zh="可靠性" data-en="Reliability"></a>
-      <a href="faq.html" data-zh="FAQ" data-en="FAQ"></a>
-      <a href="privacy.html" aria-current="page" data-zh="隐私权政策" data-en="Privacy"></a>
+      <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+      <a href="download.html" data-zh="下载" data-en="Download">下载</a>
+      <a href="guide.html" data-zh="使用指南" data-en="Guide">使用指南</a>
+      <a href="reliability.html" data-zh="可靠性" data-en="Reliability">可靠性</a>
+      <a href="faq.html" data-zh="FAQ" data-en="FAQ">FAQ</a>
+      <a href="privacy.html" aria-current="page" data-zh="隐私权政策" data-en="Privacy">隐私权政策</a>
     </nav>
     <div class="lang-switch">
       <button type="button" data-lang-btn="zh">中文</button>
       <button type="button" data-lang-btn="en">EN</button>
     </div>
     <button type="button" class="theme-toggle" data-theme-toggle>
-      <span class="sr-only" data-zh="切换日间/夜间模式" data-en="Toggle light/dark mode"></span>
+      <span class="sr-only" data-zh="切换日间/夜间模式" data-en="Toggle light/dark mode">切换日间/夜间模式</span>
       <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
       </svg>
@@ -41,18 +44,19 @@
         </g>
       </svg>
     </button>
-    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="menu">☰</button>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="导航菜单"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
 </header>
 <!-- /nav -->
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-head container">
-    <h1 class="page-title" data-zh="隐私权政策" data-en="Privacy Policy"></h1>
-    <p class="page-lead" data-zh="最后更新于 2026-09-10" data-en="Last Updated: 2026-09-10"></p>
+    <p class="eyebrow" data-zh="数据与隐私" data-en="DATA & PRIVACY">数据与隐私</p>
+    <h1 class="page-title" data-zh="隐私权政策" data-en="Privacy Policy">隐私权政策</h1>
+    <p class="page-lead" data-zh="最后更新于 2026-09-10" data-en="Last Updated: 2026-09-10">最后更新于 2026-09-10</p>
   </section>
 
-  <section class="section-tight container">
+  <section class="section-tight container privacy-copy">
 
 <p>政策版本：2026-09-10 更新日期：2026年9月10日 生效日期：2026年9月10日</p>
 <h2>一、引言</h2>
@@ -430,7 +434,7 @@
       <a href="https://github.com/just-did">GitHub</a>
       <a href="https://github.com/just-did/just-did-desktop">just-did-desktop</a>
       <a href="https://github.com/just-did/just-did-app">just-did-app</a>
-      <a href="https://github.com/just-did/just-did.github.io" data-zh="本站仓库" data-en="This site"></a>
+      <a href="https://github.com/just-did/just-did.github.io" data-zh="本站仓库" data-en="This site">本站仓库</a>
     </div>
     <div class="footer-copy">just-did · Apache-2.0</div>
   </div>

@@ -8,28 +8,31 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/48x48.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/journal.css">
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/network-feedback.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
 
 <!-- nav -->
 <header class="nav">
   <div class="container nav-inner">
     <a class="nav-logo" href="index.html"><img src="assets/icons/32x32.png" alt="just-did">just-did</a>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html" data-zh="首页" data-en="Home"></a>
-      <a href="download.html" aria-current="page" data-zh="下载" data-en="Download"></a>
-      <a href="guide.html" data-zh="使用指南" data-en="Guide"></a>
-      <a href="reliability.html" data-zh="可靠性" data-en="Reliability"></a>
-      <a href="faq.html" data-zh="FAQ" data-en="FAQ"></a>
+      <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+      <a href="download.html" aria-current="page" data-zh="下载" data-en="Download">下载</a>
+      <a href="guide.html" data-zh="使用指南" data-en="Guide">使用指南</a>
+      <a href="reliability.html" data-zh="可靠性" data-en="Reliability">可靠性</a>
+      <a href="faq.html" data-zh="FAQ" data-en="FAQ">FAQ</a>
     </nav>
     <div class="lang-switch">
       <button type="button" data-lang-btn="zh">中文</button>
       <button type="button" data-lang-btn="en">EN</button>
     </div>
     <button type="button" class="theme-toggle" data-theme-toggle>
-      <span class="sr-only" data-zh="切换日间/夜间模式" data-en="Toggle light/dark mode"></span>
+      <span class="sr-only" data-zh="切换日间/夜间模式" data-en="Toggle light/dark mode">切换日间/夜间模式</span>
       <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
       </svg>
@@ -40,15 +43,16 @@
         </g>
       </svg>
     </button>
-    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="menu">☰</button>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="导航菜单"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
 </header>
 <!-- /nav -->
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-head container">
-    <h1 class="page-title" data-zh="下载" data-en="Download"></h1>
-    <p class="page-lead" data-zh="两个客户端均为开源软件（Apache-2.0），下载即用，无需注册。" data-en="Both clients are open source (Apache-2.0). Download and go — no sign-up."></p>
+    <p class="eyebrow" data-zh="获取客户端" data-en="GET THE APPS">获取客户端</p>
+    <h1 class="page-title" data-zh="下载" data-en="Download">下载</h1>
+    <p class="page-lead" data-zh="两个客户端均为开源软件（Apache-2.0），下载即用，无需注册。" data-en="Both clients are open source (Apache-2.0). Download and go — no sign-up.">两个客户端均为开源软件（Apache-2.0），下载即用，无需注册。</p>
   </section>
 
   <section class="section-tight">
@@ -58,53 +62,61 @@
         <div class="dl-card-head">
           <img src="assets/icons/128x128.png" alt="just-did-desktop icon">
           <div>
-            <div class="dl-title">just-did-desktop</div>
-            <div class="dl-sub" data-zh="电脑端 · 本地记录 + 局域网同步服务（Qt6/C++）" data-en="Desktop · local recording + LAN sync server (Qt6/C++)"></div>
+            <h2 class="dl-title" data-zh="Windows 电脑版" data-en="Windows desktop">Windows 电脑版</h2>
+            <div class="dl-sub" data-zh="电脑端 · 本地记录 + 局域网同步服务（Qt6/C++）" data-en="Desktop · local recording + LAN sync server (Qt6/C++)">电脑端 · 本地记录 + 局域网同步服务（Qt6/C++）</div>
           </div>
         </div>
+        <div class="dl-actions">
+          <a class="btn btn-primary" data-release-download href="https://github.com/just-did/just-did-desktop/releases/download/v1.2.1/JustDid_v1.2.1_portable.zip" data-zh="下载电脑端" data-en="Download desktop">下载电脑端</a>
+          <a class="btn btn-ghost" href="https://github.com/just-did/just-did-desktop/releases/tag/v1.2.1" data-zh="发布说明" data-en="Release notes">发布说明</a>
+        </div>
+        <div class="download-notice" hidden><span role="status" aria-atomic="true" data-download-message></span></div>
         <dl class="dl-meta">
-          <div><dt data-zh="当前版本" data-en="Version"></dt><dd class="mono">v1.2.0</dd></div>
-          <div><dt data-zh="大小" data-en="Size"></dt><dd data-zh="约 33.3 MiB" data-en="~33.3 MiB"></dd></div>
-          <div><dt data-zh="格式" data-en="Format"></dt><dd data-zh="便携 ZIP，解压即用，免安装 Qt" data-en="Portable ZIP — unzip and run, no Qt install"></dd></div>
-          <div><dt>SHA-256</dt><dd class="mono">eea7efdee2fb1b3b1fc646e183c99de3db86b4ddf6855c5d02f4ac76b6105714</dd></div>
-          <div><dt data-zh="系统要求" data-en="Requires"></dt><dd>Windows 10/11 x64</dd></div>
+          <div><dt data-zh="当前版本" data-en="Version">当前版本</dt><dd class="mono">v1.2.1</dd></div>
+          <div><dt data-zh="大小" data-en="Size">大小</dt><dd data-zh="约 33.3 MiB" data-en="~33.3 MiB">约 33.3 MiB</dd></div>
+          <div><dt data-zh="格式" data-en="Format">格式</dt><dd data-zh="便携 ZIP，解压即用，免安装 Qt" data-en="Portable ZIP — unzip and run, no Qt install">便携 ZIP，解压即用，免安装 Qt</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">92e9bf0eb2183e5402d2be5dce9d1f13b77b05abf070b8bb3a8abc0012cd8ed1</dd></div>
+          <div><dt data-zh="系统要求" data-en="Requires">系统要求</dt><dd>Windows 10/11 x64</dd></div>
         </dl>
         <ol class="dl-steps">
-          <li><b>1</b><span data-zh="下载 ZIP 到本地" data-en="Download the ZIP"></span></li>
-          <li><b>2</b><span data-zh="解压到任意目录" data-en="Unzip anywhere"></span></li>
-          <li><b>3</b><span data-zh="运行 JustDid.exe，悬浮窗出现在屏幕右侧" data-en="Run JustDid.exe — the floating window docks to the right edge"></span></li>
+          <li><b>1</b><span data-zh="下载 ZIP 到本地" data-en="Download the ZIP">下载 ZIP 到本地</span></li>
+          <li><b>2</b><span data-zh="解压到任意目录" data-en="Unzip anywhere">解压到任意目录</span></li>
+          <li><b>3</b><span data-zh="运行 JustDid.exe，悬浮窗出现在屏幕右侧" data-en="Run JustDid.exe — the floating window docks to the right edge">运行 JustDid.exe，悬浮窗出现在屏幕右侧</span></li>
         </ol>
-        <a class="btn btn-primary" href="https://github.com/just-did/just-did-desktop/releases/download/v1.2.0/JustDid_v1.2.0_portable.zip" data-zh="下载电脑端" data-en="Download desktop"></a>
       </div>
 
       <div class="card dl-card">
         <div class="dl-card-head">
           <img src="assets/icons/128x128.png" alt="just-did-app icon">
           <div>
-            <div class="dl-title">just-did-app</div>
-            <div class="dl-sub" data-zh="手机端 · 随手记录 + 扫码推送（Kotlin/Compose）" data-en="Mobile · capture on the go + scan-to-push (Kotlin/Compose)"></div>
+            <h2 class="dl-title" data-zh="Android 手机版" data-en="Android app">Android 手机版</h2>
+            <div class="dl-sub" data-zh="手机端 · 随手记录 + 扫码推送（Kotlin/Compose）" data-en="Mobile · capture on the go + scan-to-push (Kotlin/Compose)">手机端 · 随手记录 + 扫码推送（Kotlin/Compose）</div>
           </div>
         </div>
+        <div class="dl-actions">
+          <a class="btn btn-primary" data-release-download href="https://github.com/just-did/just-did-app/releases/download/v1.2.0/just-did-v1.2.0-release.apk" data-zh="下载手机端" data-en="Download app">下载手机端</a>
+          <a class="btn btn-ghost" href="https://github.com/just-did/just-did-app/releases/tag/v1.2.0" data-zh="发布说明" data-en="Release notes">发布说明</a>
+        </div>
+        <div class="download-notice" hidden><span role="status" aria-atomic="true" data-download-message></span></div>
         <dl class="dl-meta">
-          <div><dt data-zh="当前版本" data-en="Version"></dt><dd class="mono">v1.2.0</dd></div>
-          <div><dt data-zh="大小" data-en="Size"></dt><dd data-zh="约 13.8 MiB" data-en="~13.8 MiB"></dd></div>
-          <div><dt data-zh="格式" data-en="Format"></dt><dd>APK</dd></div>
+          <div><dt data-zh="当前版本" data-en="Version">当前版本</dt><dd class="mono">v1.2.0</dd></div>
+          <div><dt data-zh="大小" data-en="Size">大小</dt><dd data-zh="约 13.8 MiB" data-en="~13.8 MiB">约 13.8 MiB</dd></div>
+          <div><dt data-zh="格式" data-en="Format">格式</dt><dd>APK</dd></div>
           <div><dt>SHA-256</dt><dd class="mono">8dc824d045e0c96f6a3fd92e64bf859cbcb416f38cb9e2035ac49ec69f96a6ee</dd></div>
-          <div><dt data-zh="系统要求" data-en="Requires"></dt><dd>Android 8.0+ (minSdk 26)</dd></div>
+          <div><dt data-zh="系统要求" data-en="Requires">系统要求</dt><dd>Android 8.0+ (minSdk 26)</dd></div>
         </dl>
         <ol class="dl-steps">
-          <li><b>1</b><span data-zh="下载 APK 到手机" data-en="Download the APK to your phone"></span></li>
-          <li><b>2</b><span data-zh="允许安装未知来源应用" data-en="Allow installing from unknown sources"></span></li>
-          <li><b>3</b><span data-zh="打开 App，扫描电脑端二维码完成连接" data-en="Open the app and scan the desktop QR code to connect"></span></li>
+          <li><b>1</b><span data-zh="下载 APK 到手机" data-en="Download the APK to your phone">下载 APK 到手机</span></li>
+          <li><b>2</b><span data-zh="允许安装未知来源应用" data-en="Allow installing from unknown sources">允许安装未知来源应用</span></li>
+          <li><b>3</b><span data-zh="打开 App，扫描电脑端二维码完成连接" data-en="Open the app and scan the desktop QR code to connect">打开 App，扫描电脑端二维码完成连接</span></li>
         </ol>
-        <a class="btn btn-primary" href="https://github.com/just-did/just-did-app/releases/download/v1.2.0/just-did-v1.2.0-release.apk" data-zh="下载手机端" data-en="Download app"></a>
       </div>
 
     </div>
 
     <div class="container">
-      <div class="note-box"><span data-zh="升级 Windows 端前，请先退出旧版并保留原有数据目录和 config.yml；Android 可直接覆盖安装正式版，不用卸载。换电脑时，请把旧电脑、新电脑和 Android 都升级至 1.2.0，再按" data-en="Before upgrading on Windows, exit the old version and keep its data folder and config.yml. Install the Android release over the existing official app without uninstalling. To move to a new PC, upgrade both PCs and Android to 1.2.0, then follow the"></span> <a href="guide.html#migration" data-zh="迁移指南" data-en="migration guide"></a><span data-zh="。" data-en="."></span></div>
-      <div class="note-box" data-zh="提示：SHA-256 校验值随每次 Release 发布；下载后遇到问题或有建议，请到对应仓库的 Issues 反馈。" data-en="Note: the SHA-256 checksum ships with each release. Questions and feedback belong in the repo's Issues."></div>
+      <div class="note-box"><span data-zh="升级 Windows 端前，请先退出旧版并保留原有数据目录和 config.yml；Android 可直接覆盖安装正式版，不用卸载。换电脑时，请把旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，再按" data-en="Before upgrading on Windows, exit the old version and keep its data folder and config.yml. Install the Android release over the existing official app without uninstalling. To move to a new PC, use version 1.2.0 or newer on both PCs and Android, then follow the">升级 Windows 端前，请先退出旧版并保留原有数据目录和 config.yml；Android 可直接覆盖安装正式版，不用卸载。换电脑时，请把旧电脑、新电脑和 Android 都使用 1.2.0 或更新版本，再按</span> <a href="guide.html#migration" data-zh="迁移指南" data-en="migration guide">迁移指南</a><span data-zh="。" data-en=".">。</span></div>
+      <div class="note-box" data-zh="提示：SHA-256 校验值随每次 Release 发布；下载后遇到问题或有建议，请到对应仓库的 Issues 反馈。" data-en="Note: the SHA-256 checksum ships with each release. Questions and feedback belong in the repo's Issues.">提示：SHA-256 校验值随每次 Release 发布；下载后遇到问题或有建议，请到对应仓库的 Issues 反馈。</div>
     </div>
   </section>
 </main>
@@ -116,7 +128,7 @@
       <a href="https://github.com/just-did">GitHub</a>
       <a href="https://github.com/just-did/just-did-desktop">just-did-desktop</a>
       <a href="https://github.com/just-did/just-did-app">just-did-app</a>
-      <a href="https://github.com/just-did/just-did.github.io" data-zh="本站仓库" data-en="This site"></a>
+      <a href="https://github.com/just-did/just-did.github.io" data-zh="本站仓库" data-en="This site">本站仓库</a>
     </div>
     <div class="footer-copy">just-did · Apache-2.0</div>
   </div>
