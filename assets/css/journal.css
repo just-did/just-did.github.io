@@ -510,6 +510,10 @@ main > .hero ~ .section:has(.rel-teaser) { padding-block-start: clamp(10px, 1.8v
 .reliability-index-copy > span { color: var(--muted); font-size: 12px; }
 .reliability-index-arrow { color: var(--brand); text-align: center; font-size: 17px; }
 .reliability-page > section[aria-labelledby="sync-reliability"] { --rel-accent: var(--rel-sync); }
+.reliability-page > section[aria-labelledby="access-reliability"] {
+  --rel-accent: var(--rel-sync);
+  border-top: 1px solid var(--line);
+}
 .reliability-page > section[aria-labelledby="migration-reliability"] {
   --rel-accent: var(--rel-migration);
   border-top: 1px solid var(--line);
@@ -559,6 +563,7 @@ main > .hero ~ .section:has(.rel-teaser) { padding-block-start: clamp(10px, 1.8v
 @media (max-width: 850px) {
   .reliability-intro-grid { grid-template-columns: minmax(0,1fr); gap: 17px; }
   .reliability-index { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .reliability-index-link--access { grid-column: 1 / -1; }
 }
 @media (max-width: 540px) {
   .reliability-chapter-head { grid-template-columns: 31px minmax(0,1fr); column-gap: 9px; }

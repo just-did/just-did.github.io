@@ -54,7 +54,7 @@
       <div class="reliability-intro-copy">
     <p class="eyebrow" data-zh="工程细节" data-en="UNDER THE HOOD">工程细节</p>
     <h1 class="page-title" data-zh="为可靠而设计" data-en="Designed for reliability">为可靠而设计</h1>
-    <p class="page-lead" data-zh="同步和换电脑是两件事。日常同步防止同一批记录重复写入；电脑迁移先校验、再合并，成功后才启用新数据。" data-en="Daily sync and moving to a new PC have different safeguards. Sync prevents duplicate batch writes. Migration verifies the package, merges entries, and only then activates the new data.">同步和换电脑是两件事。日常同步防止同一批记录重复写入；电脑迁移先校验、再合并，成功后才启用新数据。</p>
+    <p class="page-lead" data-zh="日常同步防止重复写入；电脑迁移先校验、再合并。Windows v1.2.4 起还可选用应用访问保护，锁定本地界面而不改变数据格式。" data-en="Daily sync prevents duplicate writes; migration verifies data before merging. Windows v1.2.4 also offers optional access protection, locking the local interface without changing data formats.">日常同步防止重复写入；电脑迁移先校验、再合并。Windows v1.2.4 起还可选用应用访问保护，锁定本地界面而不改变数据格式。</p>
       </div>
     <nav class="reliability-index" aria-label="可靠性章节 / Reliability sections">
       <a class="reliability-index-link reliability-index-link--sync" href="#sync-reliability">
@@ -70,6 +70,14 @@
         <span class="reliability-index-copy">
           <strong data-zh="迁移可靠性" data-en="Migration reliability">迁移可靠性</strong>
           <span data-zh="8 项机制 · 2 张图" data-en="8 safeguards · 2 diagrams">8 项机制 · 2 张图</span>
+        </span>
+        <span class="reliability-index-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="reliability-index-link reliability-index-link--access" href="#access-reliability">
+        <span class="reliability-index-number" aria-hidden="true">03</span>
+        <span class="reliability-index-copy">
+          <strong data-zh="应用访问保护" data-en="App access protection">应用访问保护</strong>
+          <span data-zh="4 项机制 · Windows" data-en="4 safeguards · Windows">4 项机制 · Windows</span>
         </span>
         <span class="reliability-index-arrow" aria-hidden="true">↓</span>
       </a>
@@ -495,6 +503,25 @@
         <span data-zh="准备换电脑？旧电脑、新电脑和 Android 请使用 1.2.0 或更新版本。" data-en="Moving to a new PC? Use 1.2.0 or newer on both PCs and Android.">准备换电脑？旧电脑、新电脑和 Android 请使用 1.2.0 或更新版本。</span>
         <a href="guide.html#migration" data-zh="查看迁移步骤" data-en="See the migration steps">查看迁移步骤</a>
       </div>
+    </div>
+  </section>
+  <section class="section-tight" aria-labelledby="access-reliability">
+    <div class="container">
+      <div class="reliability-chapter-head">
+        <span class="reliability-chapter-number" aria-hidden="true">03</span>
+        <div class="reliability-chapter-copy">
+          <h2 class="guide-sub" id="access-reliability" data-zh="应用访问保护" data-en="App access protection">应用访问保护</h2>
+          <p class="section-lead" data-zh="Windows v1.2.4 起可选启用。界面锁定与数据存储、同步和迁移独立。" data-en="Optional on Windows v1.2.4 and later. Interface locking is separate from data storage, sync and migration.">Windows v1.2.4 起可选启用。界面锁定与数据存储、同步和迁移独立。</p>
+        </div>
+      </div>
+      <div class="mech-list">
+        <article class="mech"><span class="mech-tag">shared-lock</span><div><h3 class="mech-name" data-zh="统一锁定状态" data-en="Shared lock state">统一锁定状态</h3><p class="mech-desc" data-zh="主窗口、悬浮窗共用锁定状态。启动、手动锁定、Windows 会话锁定和空闲超时触发保护；锁定时拒绝新的本地界面业务操作。" data-en="The main and floating windows share one lock state. Launch, manual lock, Windows session lock and idle timeouts trigger protection; new local interface operations are denied while locked.">主窗口、悬浮窗共用锁定状态。启动、手动锁定、Windows 会话锁定和空闲超时触发保护；锁定时拒绝新的本地界面业务操作。</p></div></article>
+        <article class="mech"><span class="mech-tag">local-password</span><div><h3 class="mech-name" data-zh="本机密码校验" data-en="Local password verification">本机密码校验</h3><p class="mech-desc" data-zh="应用密码使用随机盐和 PBKDF2-HMAC-SHA256（600,000 次）生成摘要，仅保存在独立的本机 Windows 用户配置中，不保存密码明文；配置损坏时保持锁定。" data-en="The app derives a randomly salted PBKDF2-HMAC-SHA256 hash (600,000 iterations) in a separate local Windows user configuration, without storing the plaintext password. A damaged configuration keeps the app locked.">应用密码使用随机盐和 PBKDF2-HMAC-SHA256（600,000 次）生成摘要，仅保存在独立的本机 Windows 用户配置中，不保存密码明文；配置损坏时保持锁定。</p></div></article>
+        <article class="mech"><span class="mech-tag">windows-hello</span><div><h3 class="mech-name" data-zh="系统身份验证" data-en="System authentication">系统身份验证</h3><p class="mech-desc" data-zh="可用时通过 Windows Hello 验证解锁、修改密码和关闭保护，从不保存系统 PIN、指纹或人脸。每次验证仅绑定本次操作与会话，取消、失败、超时和失效结果不会授权。" data-en="When available, Windows Hello verifies unlocking, password changes and disabling protection; system PINs, fingerprints and faces are never stored by JustDid. Each verification is bound to its operation and session. Cancellation, failure, timeout or stale results do not grant authorization.">可用时通过 Windows Hello 验证解锁、修改密码和关闭保护，从不保存系统 PIN、指纹或人脸。每次验证仅绑定本次操作与会话，取消、失败、超时和失效结果不会授权。</p></div></article>
+        <article class="mech"><span class="mech-tag">sync-isolation</span><div><h3 class="mech-name" data-zh="界面与服务分离" data-en="Interface and service separation">界面与服务分离</h3><p class="mech-desc" data-zh="锁定不强制中断已启动的手机同步或已接受的后台操作；本地界面须解锁后才能发起新的数据管理操作。原有同步、迁移和备份的完整性机制不变。" data-en="Locking does not forcibly interrupt an already running phone sync service or accepted background operations. Unlock the local interface before starting new data management operations. Existing sync, migration and backup integrity safeguards remain unchanged.">锁定不强制中断已启动的手机同步或已接受的后台操作；本地界面须解锁后才能发起新的数据管理操作。原有同步、迁移和备份的完整性机制不变。</p></div></article>
+      </div>
+      <p class="note-box" data-zh="应用访问保护不加密日报、数据库或备份，不改变文件权限，不限制直接文件访问或为网络接口增加认证。保护设置仅限本机 Windows 用户，不随数据迁移。" data-en="App access protection does not encrypt reports, databases or backups, change file permissions, prevent direct file access, or add network API authentication. Settings belong to the local Windows user and are not transferred with the data.">应用访问保护不加密日报、数据库或备份，不改变文件权限，不限制直接文件访问或为网络接口增加认证。保护设置仅限本机 Windows 用户，不随数据迁移。</p>
+      <p class="guide-related"><a href="guide.html#access" data-zh="查看访问保护使用指南" data-en="See the access protection guide">查看访问保护使用指南</a></p>
     </div>
   </section>
   <section class="section-tight" aria-labelledby="backup-reliability">

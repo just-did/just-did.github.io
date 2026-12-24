@@ -98,6 +98,26 @@
       <p class="faq-a" data-zh="v1.1.0 起数据统一存放于数据根 just-did-data/，旧版本数据不会自动迁移。先退出程序，把旧安装目录下的 just_do.db 与 data/ 文件夹整体移入新数据根 just-did-data/ 下，重启后即可恢复。" data-en="Since v1.1.0 all data lives under the data root just-did-data/ and old data is not migrated automatically. Quit the app, move just_do.db and the data/ folder from the old install directory into just-did-data/, then restart — your records come back.">v1.1.0 起数据统一存放于数据根 just-did-data/，旧版本数据不会自动迁移。先退出程序，把旧安装目录下的 just_do.db 与 data/ 文件夹整体移入新数据根 just-did-data/ 下，重启后即可恢复。</p>
     </details>
 
+    <details class="faq-item">
+      <summary class="faq-q"><span data-zh="怎么开启电脑端访问保护？" data-en="How do I enable desktop access protection?">怎么开启电脑端访问保护？</span></summary>
+      <p class="faq-a"><span data-zh="Windows v1.2.4 起，「数据管理 → 访问保护 → 进入」可开启保护。先设置至少 6 位应用密码，再用密码或可用的 Windows Hello 解锁。支持手动锁定、空闲自动锁定和 Windows 锁屏联动，默认不启用保护。" data-en="On Windows v1.2.4 and later, open Data Management → Access Protection → Enter. Set an app password of at least 6 characters, then unlock with the password or available Windows Hello. Manual, idle and Windows session locking are supported. Protection is off by default.">Windows v1.2.4 起，「数据管理 → 访问保护 → 进入」可开启保护。先设置至少 6 位应用密码，再用密码或可用的 Windows Hello 解锁。支持手动锁定、空闲自动锁定和 Windows 锁屏联动，默认不启用保护。</span> <a href="guide.html#access" data-zh="查看操作步骤" data-en="See the steps">查看操作步骤</a></p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span data-zh="忘记应用密码，或者不能使用 Windows Hello 怎么办？" data-en="What if I forget my password or Windows Hello is unavailable?">忘记应用密码，或者不能使用 Windows Hello 怎么办？</span></summary>
+      <p class="faq-a" data-zh="已配置且可用的 Windows Hello 可以用于解锁、修改密码和关闭保护；不可用时须使用原应用密码。JustDid 不提供密码找回服务，开启前请妥善保存密码。系统 PIN、指纹或人脸由 Windows 验证，不会由 JustDid 保存。保护设置不会随数据迁移到另一台电脑。" data-en="If configured and available, Windows Hello can unlock the app, change your password or disable protection. If Hello is unavailable, use the current app password. There is no password recovery service, so keep your password safe. Windows verifies your PIN, fingerprint or face; JustDid does not store them. Protection settings do not move with your data.">已配置且可用的 Windows Hello 可以用于解锁、修改密码和关闭保护；不可用时须使用原应用密码。JustDid 不提供密码找回服务，开启前请妥善保存密码。系统 PIN、指纹或人脸由 Windows 验证，不会由 JustDid 保存。保护设置不会随数据迁移到另一台电脑。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span data-zh="应用锁定后，手机还能同步吗？" data-en="Can my phone still sync when the app is locked?">应用锁定后，手机还能同步吗？</span></summary>
+      <p class="faq-a" data-zh="可以。锁定前已经启动的手机同步服务继续运行，手机正常推送或拉取日报；锁定时须先解锁才能在电脑界面启动或管理服务、查看或写入日报、进行迁移和备份等管理操作。" data-en="Yes. A phone sync service already running can continue to receive entries and provide reports. Unlock first to start or manage the service, read or write reports, or manage migration and backups from the PC interface.">可以。锁定前已经启动的手机同步服务继续运行，手机正常推送或拉取日报；锁定时须先解锁才能在电脑界面启动或管理服务、查看或写入日报、进行迁移和备份等管理操作。</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span data-zh="开启访问保护后，日报文件也会加密吗？" data-en="Are report files encrypted when access protection is enabled?">开启访问保护后，日报文件也会加密吗？</span></summary>
+      <p class="faq-a" data-zh="不会。访问保护只限制 JustDid 的本地界面，不改变日报文本、数据库、备份格式、文件权限或同步迁移协议。可以直接访问数据文件的人仍能查看内容；它不能替代 Windows 账户权限、磁盘加密或安全备份。" data-en="No. Access protection restricts only the local JustDid interface. It does not change report text, the database, backup format, file permissions, or sync and migration protocols. Anyone who can access the files directly can still read them. This is not a substitute for Windows account permissions, disk encryption or secure backups.">不会。访问保护只限制 JustDid 的本地界面，不改变日报文本、数据库、备份格式、文件权限或同步迁移协议。可以直接访问数据文件的人仍能查看内容；它不能替代 Windows 账户权限、磁盘加密或安全备份。</p>
+    </details>
+
   </section>
 </main>
 
