@@ -145,7 +145,7 @@
             <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
             <div class="card-title" data-zh="换电脑，记录一起带走" data-en="Take your records to a new PC">换电脑，记录一起带走</div>
           </div>
-          <p class="card-text" data-zh="可以用手机扫码迁移，也可以用 ZIP 备份导入。两种方式都保留新电脑已有的记录；Windows v1.2.5 起，合并结果回到配置的数据根。" data-en="Move records with a phone and QR codes, or import a ZIP backup. Both keep the records already on the destination PC. From Windows v1.2.5, merged data goes back to the configured data root.">可以用手机扫码迁移，也可以用 ZIP 备份导入。两种方式都保留新电脑已有的记录；Windows v1.2.5 起，合并结果回到配置的数据根。</p>
+          <p class="card-text" data-zh="可扫码迁移或用 ZIP 备份导入，保留新电脑已有记录，合并结果写回配置的数据根。Windows v1.2.6 起，迁移历史随数据根保存。" data-en="Move records by phone and QR codes, or import a ZIP backup. Both preserve the destination’s records and publish the merge to the configured data root. From Windows v1.2.6, migration history stays with that root.">可扫码迁移或用 ZIP 备份导入，保留新电脑已有记录，合并结果写回配置的数据根。Windows v1.2.6 起，迁移历史随数据根保存。</p>
           <p class="guide-related"><a href="guide.html#backup" data-zh="查看备份与导入" data-en="See backup and import">查看备份与导入</a></p>
         </div>
       </div>
@@ -157,7 +157,7 @@
       <div class="card rel-teaser home-card-surface">
         <div>
           <h2 class="section-title" data-zh="为可靠而设计" data-en="Designed for reliability">为可靠而设计</h2>
-          <p class="section-lead" data-zh="同步失败可以重试，已完成的同一批次不会重复写入。Windows v1.2.5 起，换电脑先校验并预览，确认后才合并；启动时检查数据完整性。" data-en="Retry a failed sync without rewriting a completed batch. From Windows v1.2.5, verify and preview a migration before confirming the merge; data integrity is checked on startup.">同步失败可以重试，已完成的同一批次不会重复写入。Windows v1.2.5 起，换电脑先校验并预览，确认后才合并；启动时检查数据完整性。</p>
+          <p class="section-lead" data-zh="同步失败可以重试，已完成的同一批次不会重复写入。迁移先校验预览、确认后归位；Windows v1.2.6 起，管理记录与数据根一同保存，启动时保护数据完整性。" data-en="Retry failed sync without rewriting completed batches. Migrations verify and preview before the confirmed merge. From Windows v1.2.6, management records stay inside the data root, with data integrity checked at startup.">同步失败可以重试，已完成的同一批次不会重复写入。迁移先校验预览、确认后归位；Windows v1.2.6 起，管理记录与数据根一同保存，启动时保护数据完整性。</p>
         </div>
         <a class="btn btn-primary" href="reliability.html" data-zh="了解可靠性设计" data-en="Explore the design">了解可靠性设计</a>
       </div>

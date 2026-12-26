@@ -54,7 +54,7 @@
       <div class="reliability-intro-copy">
     <p class="eyebrow" data-zh="工程细节" data-en="UNDER THE HOOD">工程细节</p>
     <h1 class="page-title" data-zh="为可靠而设计" data-en="Designed for reliability">为可靠而设计</h1>
-    <p class="page-lead" data-zh="日常同步通过批 ID 防止重复写入；Windows v1.2.5 的迁移先校验并分析、确认后合并归位，启动时核验数据完整性。v1.2.4 起可选用应用访问保护，锁定本地界面而不加密数据文件。" data-en="Daily sync uses batch IDs to avoid duplicate writes. Windows v1.2.5 verifies and analyzes migrations before confirmation, then publishes the merge, and checks data integrity at startup. Optional access protection on v1.2.4 and later locks the local interface without encrypting data files.">日常同步通过批 ID 防止重复写入；Windows v1.2.5 的迁移先校验并分析、确认后合并归位，启动时核验数据完整性。v1.2.4 起可选用应用访问保护，锁定本地界面而不加密数据文件。</p>
+    <p class="page-lead" data-zh="日常同步通过批 ID 防重复写入；迁移先校验并分析，确认后合并归位。Windows v1.2.6 将管理历史与恢复日志保存在数据根内，启动时核验完整性。应用访问保护仍可选启用，仅锁定本地界面，不加密数据文件。" data-en="Daily sync prevents duplicate writes through batch IDs. Migrations first verify and analyze, then publish the confirmed merge. Windows v1.2.6 stores management history and recovery journals inside the data root and validates integrity on startup. App access protection remains optional and locks the local interface without encrypting data files.">日常同步通过批 ID 防重复写入；迁移先校验并分析，确认后合并归位。Windows v1.2.6 将管理历史与恢复日志保存在数据根内，启动时核验完整性。应用访问保护仍可选启用，仅锁定本地界面，不加密数据文件。</p>
       </div>
     <nav class="reliability-index" aria-label="可靠性章节 / Reliability sections">
       <a class="reliability-index-link reliability-index-link--sync" href="#sync-reliability">
@@ -266,6 +266,13 @@
           </div>
         </article>
         <article class="mech">
+          <span class="mech-tag">root-management</span>
+          <div>
+            <h3 class="mech-name" data-zh="固定管理目录与数据根锁" data-en="Fixed management directory and data-root lock">固定管理目录与数据根锁</h3>
+            <p class="mech-desc" data-zh="v1.2.6 在配置根内使用固定 .justdid/ 管历史、任务、覆盖日志和暂存，运行时持有 .justdid.lock，同一根只允许一个新版实例。已存在根可读写且能可靠读取父目录旧位置时，不要求父目录写权限。管理文件不进入日报扫描、快照、数据摘要或传输 ZIP。旧版不识别新版固定锁，禁止新旧同时使用同一根；不同权限账号的旧程序及外部直接修改不保证被该锁阻止。" data-en="v1.2.6 uses fixed .justdid/ inside the configured root for history, tasks, replacement journals and staging. A runtime .justdid.lock allows only one new-version instance per root. An existing readable and writable root needs no parent-directory write permission when earlier locations can be read reliably. Management files are excluded from scans, snapshots, digests and transfer ZIPs. Older versions do not recognize the new fixed lock, so do not run old and new versions together; the lock cannot guarantee exclusion of older apps in different user permissions or direct external edits.">v1.2.6 在配置根内使用固定 .justdid/ 管历史、任务、覆盖日志和暂存，运行时持有 .justdid.lock，同一根只允许一个新版实例。已存在根可读写且能可靠读取父目录旧位置时，不要求父目录写权限。管理文件不进入日报扫描、快照、数据摘要或传输 ZIP。旧版不识别新版固定锁，禁止新旧同时使用同一根；不同权限账号的旧程序及外部直接修改不保证被该锁阻止。</p>
+          </div>
+        </article>
+        <article class="mech">
           <span class="mech-tag">snapshot</span>
           <div>
             <h3 class="mech-name" data-zh="一致性快照" data-en="Consistent snapshot">一致性快照</h3>
@@ -308,6 +315,13 @@
           </div>
         </article>
         <article class="mech">
+          <span class="mech-tag">legacy-history</span>
+          <div>
+            <h3 class="mech-name" data-zh="旧版历史安全接管" data-en="Safe adoption of earlier history">旧版历史安全接管</h3>
+            <p class="mech-desc" data-zh="已完成旧历史按原字节复制并校验 SHA-256，正式数据库可用后才清理匹配旧记录；旧外置历史只读时保留原处和根内接管标记。旧位置不可可靠读取、内容冲突或无法核验时阻断。旧 v1.2.5 未完成绝对路径事务仅在原位置恢复或保守阻断，不搬未完成日志。" data-en="Completed earlier history is copied byte-for-byte and verified by SHA-256; matching records are cleared only after the official database is usable. Read-only external history stays in place with adoption markers inside the root. Unreadable or conflicting state stops startup. Unfinished v1.2.5 transactions with absolute paths recover only in their original location or are conservatively blocked; unfinished journals are not moved.">已完成旧历史按原字节复制并校验 SHA-256，正式数据库可用后才清理匹配旧记录；旧外置历史只读时保留原处和根内接管标记。旧位置不可可靠读取、内容冲突或无法核验时阻断。旧 v1.2.5 未完成绝对路径事务仅在原位置恢复或保守阻断，不搬未完成日志。</p>
+          </div>
+        </article>
+        <article class="mech">
           <span class="mech-tag">idempotency</span>
           <div>
             <h3 class="mech-name" data-zh="导入幂等性" data-en="Import idempotency">导入幂等性</h3>
@@ -316,7 +330,7 @@
         </article>
       </div>
 
-      <p class="note-box" data-zh="配置根与迁移历史独立。v1.2.5 成功持久化回执后清理内部迁移包、分片、暂存及补偿数据；外部备份 ZIP 和发送方原始数据不删除。只清已完成历史不影响日常同步，但可能失去重复导入保护。" data-en="The configured root and migration history are independent. After v1.2.5 records a successful receipt, it cleans internal transfer packages, parts, staging and compensation data. External backup ZIPs and the source PC’s original data are preserved. Clearing completed history does not affect daily sync, but may remove duplicate-import protection.">配置根与迁移历史独立。v1.2.5 成功持久化回执后清理内部迁移包、分片、暂存及补偿数据；外部备份 ZIP 和发送方原始数据不删除。只清已完成历史不影响日常同步，但可能失去重复导入保护。</p>
+      <p class="note-box" data-zh="v1.2.6 在同一配置根内分开保存业务数据与管理历史。成功持久化回执后清理内部迁移包、分片、暂存及补偿数据；外部 ZIP 和发送方原始数据不删除。完成所有事务且彻底退出后整体搬迁根，可继续识别保留的历史回执。删除已完成回执可能失去重复导入保护；勿删除未完成任务、锁、只读旧历史或接管标记。" data-en="v1.2.6 stores business data separately from management history inside the same configured root. After recording a successful receipt, it cleans internal packages, parts, staging and compensation data while preserving external ZIPs and the source PC’s original data. Once all transactions finish and the app fully quits, moving the whole root preserves retained receipts. Deleting completed receipts may remove duplicate-import protection; never delete unfinished tasks, locks, read-only earlier history or adoption markers.">v1.2.6 在同一配置根内分开保存业务数据与管理历史。成功持久化回执后清理内部迁移包、分片、暂存及补偿数据；外部 ZIP 和发送方原始数据不删除。完成所有事务且彻底退出后整体搬迁根，可继续识别保留的历史回执。删除已完成回执可能失去重复导入保护；勿删除未完成任务、锁、只读旧历史或接管标记。</p>
       <p class="guide-related"><a href="guide.html#legacy-migration" data-zh="了解旧版迁移升级" data-en="See migration upgrade guidance">了解旧版迁移升级</a> <a href="guide.html#migration-history" data-zh="了解历史清理边界" data-en="See history cleanup guidance">了解历史清理边界</a></p>
       <details class="flow-wrap exchange-diagram-disclosure" open>
         <summary id="migration-exchange-heading" class="state-diagram-heading"><h3 data-zh="迁移交互图" data-en="Migration exchange diagram">迁移交互图</h3></summary>
@@ -533,7 +547,7 @@
   <section class="section-tight" aria-labelledby="backup-reliability">
     <div class="container">
       <h2 class="guide-sub" id="backup-reliability" data-zh="本地备份与导入可靠性" data-en="Local backup and import reliability">本地备份与导入可靠性</h2>
-      <p class="section-lead" data-zh="本地备份用一个 ZIP，无需手机中转、分片或扫码回执。电脑保留本地导入回执；备份或导入期间可以读日报，写入和同步会暂停。" data-en="Local backup uses one ZIP without a phone relay, chunks or a QR receipt. The PC retains a local import receipt. Reports remain readable while writes and sync are paused.">本地备份用一个 ZIP，无需手机中转、分片或扫码回执。电脑保留本地导入回执；备份或导入期间可以读日报，写入和同步会暂停。</p>
+      <p class="section-lead" data-zh="本地备份用一个 ZIP，无需手机中转、分片或扫码回执。电脑保留本地导入回执；v1.2.6 的管理目录 .justdid/ 与运行锁不进入 ZIP，备份、扫码迁移与手机协议不变。备份或导入期间可以读日报，写入和同步会暂停。" data-en="Local backup uses one ZIP without a phone relay, chunks or a QR receipt. The PC retains a local import receipt; the v1.2.6 management directory .justdid/ and runtime lock are not included in ZIPs. Backup, QR migration and phone protocols are unchanged. Reports remain readable while writes and sync are paused.">本地备份用一个 ZIP，无需手机中转、分片或扫码回执。电脑保留本地导入回执；v1.2.6 的管理目录 .justdid/ 与运行锁不进入 ZIP，备份、扫码迁移与手机协议不变。备份或导入期间可以读日报，写入和同步会暂停。</p>
       <div class="mech-list">
         <article class="mech"><span class="mech-tag">integrity-check</span><div><h3 class="mech-name" data-zh="先校验，再预览" data-en="Verify before preview">先校验，再预览</h3><p class="mech-desc" data-zh="只接受 JustDid 导出的备份 ZIP。v1.2.5 校验并只读分析预览，确认之前不生成实际合并结果，也不修改当前日报。" data-en="Only JustDid backup ZIPs are accepted. v1.2.5 verifies and analyzes a read-only preview without generating a merged result or changing current reports before confirmation.">只接受 JustDid 导出的备份 ZIP。v1.2.5 校验并只读分析预览，确认之前不生成实际合并结果，也不修改当前日报。</p></div></article>
         <article class="mech"><span class="mech-tag">staged-commit</span><div><h3 class="mech-name" data-zh="确认后合并并归位" data-en="Confirm, merge and publish">确认后合并并归位</h3><p class="mech-desc" data-zh="确认后生成完整合并结果并校验，使用可补偿替换事务发布 data/ 和 just_do.db 到配置根。成功后清理内部临时文件，保留用户选中的原始 ZIP，界面无需重启。" data-en="After confirmation, build and validate the full merged result, then publish data/ and just_do.db to the configured root through a journaled replacement. Clean internal temporary files after success, keep the user-selected original ZIP, and refresh the view without restarting.">确认后生成完整合并结果并校验，使用可补偿替换事务发布 data/ 和 just_do.db 到配置根。成功后清理内部临时文件，保留用户选中的原始 ZIP，界面无需重启。</p></div></article>
