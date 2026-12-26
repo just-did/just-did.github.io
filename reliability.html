@@ -54,7 +54,7 @@
       <div class="reliability-intro-copy">
     <p class="eyebrow" data-zh="工程细节" data-en="UNDER THE HOOD">工程细节</p>
     <h1 class="page-title" data-zh="为可靠而设计" data-en="Designed for reliability">为可靠而设计</h1>
-    <p class="page-lead" data-zh="日常同步通过批 ID 防重复写入；迁移先校验并分析，确认后合并归位。Windows v1.2.6 将管理历史与恢复日志保存在数据根内，启动时核验完整性。应用访问保护仍可选启用，仅锁定本地界面，不加密数据文件。" data-en="Daily sync prevents duplicate writes through batch IDs. Migrations first verify and analyze, then publish the confirmed merge. Windows v1.2.6 stores management history and recovery journals inside the data root and validates integrity on startup. App access protection remains optional and locks the local interface without encrypting data files.">日常同步通过批 ID 防重复写入；迁移先校验并分析，确认后合并归位。Windows v1.2.6 将管理历史与恢复日志保存在数据根内，启动时核验完整性。应用访问保护仍可选启用，仅锁定本地界面，不加密数据文件。</p>
+    <p class="page-lead" data-zh="日常同步通过批 ID 防重复写入；迁移先校验分析、确认后归位，启动时核验数据完整性。Windows v1.2.7 的搜索索引独立于正式日报，损坏可重建。应用访问保护仍可选，仅锁定界面而不加密数据文件。" data-en="Daily sync prevents duplicate writes through batch IDs. Migrations verify and analyze before publishing a confirmed merge, and startup checks data integrity. Windows v1.2.7 keeps a rebuildable search index separate from official reports. Optional app access protection locks the interface but does not encrypt data.">日常同步通过批 ID 防重复写入；迁移先校验分析、确认后归位，启动时核验数据完整性。Windows v1.2.7 的搜索索引独立于正式日报，损坏可重建。应用访问保护仍可选，仅锁定界面而不加密数据文件。</p>
       </div>
     <nav class="reliability-index" aria-label="可靠性章节 / Reliability sections">
       <a class="reliability-index-link reliability-index-link--sync" href="#sync-reliability">
@@ -73,10 +73,18 @@
         </span>
         <span class="reliability-index-arrow" aria-hidden="true">↓</span>
       </a>
-      <a class="reliability-index-link reliability-index-link--access" href="#access-reliability">
+      <a class="reliability-index-link" href="#access-reliability">
         <span class="reliability-index-number" aria-hidden="true">03</span>
         <span class="reliability-index-copy">
           <strong data-zh="应用访问保护" data-en="App access protection">应用访问保护</strong>
+          <span data-zh="4 项机制 · Windows" data-en="4 safeguards · Windows">4 项机制 · Windows</span>
+        </span>
+        <span class="reliability-index-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="reliability-index-link" href="#search-reliability">
+        <span class="reliability-index-number" aria-hidden="true">04</span>
+        <span class="reliability-index-copy">
+          <strong data-zh="日报搜索可靠性" data-en="Report search reliability">日报搜索可靠性</strong>
           <span data-zh="4 项机制 · Windows" data-en="4 safeguards · Windows">4 项机制 · Windows</span>
         </span>
         <span class="reliability-index-arrow" aria-hidden="true">↓</span>
@@ -542,6 +550,25 @@
       </div>
       <p class="note-box" data-zh="应用访问保护不加密日报、数据库或备份，不改变文件权限，不限制直接文件访问或为网络接口增加认证。保护设置仅限本机 Windows 用户，不随数据迁移。" data-en="App access protection does not encrypt reports, databases or backups, change file permissions, prevent direct file access, or add network API authentication. Settings belong to the local Windows user and are not transferred with the data.">应用访问保护不加密日报、数据库或备份，不改变文件权限，不限制直接文件访问或为网络接口增加认证。保护设置仅限本机 Windows 用户，不随数据迁移。</p>
       <p class="guide-related"><a href="guide.html#access" data-zh="查看访问保护使用指南" data-en="See the access protection guide">查看访问保护使用指南</a></p>
+    </div>
+  </section>
+  <section class="section-tight" aria-labelledby="search-reliability">
+    <div class="container">
+      <div class="reliability-chapter-head">
+        <span class="reliability-chapter-number" aria-hidden="true">04</span>
+        <div class="reliability-chapter-copy">
+          <h2 class="guide-sub" id="search-reliability" data-zh="日报搜索可靠性" data-en="Report search reliability">日报搜索可靠性</h2>
+          <p class="section-lead" data-zh="Windows v1.2.7 的搜索用于快速定位正式日报，不是新的数据存储格式或网络服务。" data-en="Windows v1.2.7 search locates official reports without introducing a new data storage format or network service.">Windows v1.2.7 的搜索用于快速定位正式日报，不是新的数据存储格式或网络服务。</p>
+        </div>
+      </div>
+      <div class="mech-list">
+        <article class="mech"><span class="mech-tag">separate-cache</span><div><h3 class="mech-name" data-zh="独立派生缓存" data-en="Separate derived cache">独立派生缓存</h3><p class="mech-desc" data-zh="正式日报 TXT 仍是权威正文，just_do.db 的业务索引和同步批次表保持原样。SQLite FTS5 本地搜索库与业务数据分离、不进入快照、业务摘要、备份或扫码迁移 ZIP。只对兼容版本的缓存复用；索引损坏不据此修改或恢复正式内容。" data-en="Report TXT files remain the authoritative text; the business index and sync batch tables in just_do.db remain unchanged. The local SQLite FTS5 search database stays separate and is excluded from snapshots, business digests, backups and QR migration ZIPs. Only compatible caches are reused; a damaged index is never used to modify or restore official files.">正式日报 TXT 仍是权威正文，just_do.db 的业务索引和同步批次表保持原样。SQLite FTS5 本地搜索库与业务数据分离、不进入快照、业务摘要、备份或扫码迁移 ZIP。只对兼容版本的缓存复用；索引损坏不据此修改或恢复正式内容。</p></div></article>
+        <article class="mech"><span class="mech-tag">pending-date</span><div><h3 class="mech-name" data-zh="待更新日期与单日事务" data-en="Pending dates and per-day transactions">待更新日期与单日事务</h3><p class="mech-desc" data-zh="修改业务数据前先记录待更新日期，业务确认后才可写搜索索引；普通应用内增删更新对应日，批量同步或迁移导入完成后由用户更新。待更新日期始终排除旧结果；单日事务校验变更标识，失败回滚，不消除后续新变更。" data-en="Mark affected dates before changing business data and index them only after confirmation. Normal desktop additions and clearing update those dates; after bulk sync merges or migration/import, users update pending dates themselves. Pending dates exclude stale results. Per-day transactions check change IDs and roll back on failure without discarding newer changes.">修改业务数据前先记录待更新日期，业务确认后才可写搜索索引；普通应用内增删更新对应日，批量同步或迁移导入完成后由用户更新。待更新日期始终排除旧结果；单日事务校验变更标识，失败回滚，不消除后续新变更。</p></div></article>
+        <article class="mech"><span class="mech-tag">source-reconcile</span><div><h3 class="mech-name" data-zh="源文件摘要对账" data-en="Source-hash reconciliation">源文件摘要对账</h3><p class="mech-desc" data-zh="启动时对照正式日期、源 TXT 原字节 SHA-256、索引和待更新队列，识别中断窗口或外部变更。新旧源无法确认时暂不返回相关旧结果。搜索索引故障不把已成功的正式日报提交当作失败，外部手工编辑不承诺瞬时一致。" data-en="At startup, reconcile committed dates and source TXT byte-level SHA-256 hashes with indexed entries and the pending queue to identify interrupted writes and external edits. Do not return stale entries when the source cannot be confirmed. A search-index failure does not turn an already successful report write into a failure; external manual editing is not guaranteed to be instantly consistent.">启动时对照正式日期、源 TXT 原字节 SHA-256、索引和待更新队列，识别中断窗口或外部变更。新旧源无法确认时暂不返回相关旧结果。搜索索引故障不把已成功的正式日报提交当作失败，外部手工编辑不承诺瞬时一致。</p></div></article>
+        <article class="mech"><span class="mech-tag">search-scope</span><div><h3 class="mech-name" data-zh="查询范围和旧结果隔离" data-en="Query scope and stale-result isolation">查询范围和旧结果隔离</h3><p class="mech-desc" data-zh="中文按词、英文按单词及技术词查询，最多 30 个相关日期。只显示原文真实匹配范围，不执行日报中的 HTML。锁定、根切换或数据处理期间搜索暂停，旧请求不会覆盖新查询或解锁后的结果。" data-en="Search uses segmented Chinese words, English words and technical terms, returning at most 30 ranked dates. Snippets highlight actual source offsets without executing report text as HTML. Search pauses when locked, changing roots or processing data; stale requests cannot overwrite newer queries or results after unlock.">中文按词、英文按单词及技术词查询，最多 30 个相关日期。只显示原文真实匹配范围，不执行日报中的 HTML。锁定、根切换或数据处理期间搜索暂停，旧请求不会覆盖新查询或解锁后的结果。</p></div></article>
+      </div>
+      <p class="note-box" data-zh="搜索库可能包含正文副本，同样未加密；逻辑删除不等于物理安全擦除。清除搜索缓存后需更新索引才能恢复搜索；不要删除迁移回执、未完成事务或整个 .justdid/。" data-en="The search database may contain copies of report text and is also unencrypted. Logical deletion is not secure physical erasure. After clearing the search cache, update the index to restore search; never remove migration receipts, unfinished transactions or the entire .justdid/.">搜索库可能包含正文副本，同样未加密；逻辑删除不等于物理安全擦除。清除搜索缓存后需更新索引才能恢复搜索；不要删除迁移回执、未完成事务或整个 .justdid/。</p>
+      <p class="guide-related"><a href="guide.html#diary-search" data-zh="查看搜索使用指南" data-en="See the report-search guide">查看搜索使用指南</a></p>
     </div>
   </section>
   <section class="section-tight" aria-labelledby="backup-reliability">
