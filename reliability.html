@@ -583,6 +583,15 @@
       <p class="guide-related"><a href="guide.html#backup" data-zh="查看备份与导入步骤" data-en="See the backup and import steps">查看备份与导入步骤</a></p>
     </div>
   </section>
+  <section class="section-tight container" id="theme-reliability">
+    <h2 class="guide-sub" data-zh="手机端主题安全与回退" data-en="Mobile theme safety and fallback">手机端主题安全与回退</h2>
+    <div class="mech-list">
+      <article class="mech"><span class="mech-tag">signature</span><div><h3 class="mech-name" data-zh="签名验证" data-en="Signature verification">签名验证</h3><p class="mech-desc" data-zh="应用使用内置官方公钥验证已签名主题；来源未验证的个人主题需要用户明确确认。签名验证不是内容加密，也不保证绝对安全。" data-en="The app verifies signed themes with an embedded official public key. Unverified personal themes require explicit consent. Signature verification is not content encryption or a guarantee of absolute safety.">应用使用内置官方公钥验证已签名主题；来源未验证的个人主题需要用户明确确认。签名验证不是内容加密，也不保证绝对安全。</p></div></article>
+      <article class="mech"><span class="mech-tag">validation</span><div><h3 class="mech-name" data-zh="包检查与本地渲染" data-en="Package checks and local rendering">包检查与本地渲染</h3><p class="mech-desc" data-zh="安装检查主题包文件、路径、完整性、兼容性与渲染安全；主题资源仅从本地受限目录读取，不加载远程图片。主题只负责展示，记录、同步等业务操作由应用控制。" data-en="Installation checks package files, paths, integrity, compatibility and rendering safety. Theme assets are read only from a restricted local directory; remote images are not loaded. The app controls recording, sync and other business operations.">安装检查主题包文件、路径、完整性、兼容性与渲染安全；主题资源仅从本地受限目录读取，不加载远程图片。主题只负责展示，记录、同步等业务操作由应用控制。</p></div></article>
+      <article class="mech"><span class="mech-tag">fallback</span><div><h3 class="mech-name" data-zh="兼容性及安全回退" data-en="Compatibility and safe fallback">兼容性及安全回退</h3><p class="mech-desc" data-zh="安装和加载会进行兼容与安全检查；主题无法安全加载或渲染时，回退到安全主题。安装、切换和卸载主题不改变日报存储格式。" data-en="Installation and loading perform compatibility and safety checks. The app falls back to a safe theme if a theme cannot load or render safely. Installing, applying and removing a theme do not change the report storage format.">安装和加载会进行兼容与安全检查；主题无法安全加载或渲染时，回退到安全主题。安装、切换和卸载主题不改变日报存储格式。</p></div></article>
+    </div>
+    <p class="guide-related"><a href="guide.html#themes" data-zh="查看主题使用步骤" data-en="See theme instructions">查看主题使用步骤</a></p>
+  </section>
 </main>
 
 <!-- footer -->
