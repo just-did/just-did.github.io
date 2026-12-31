@@ -64,6 +64,7 @@
         <div class="themes-intro-actions">
           <a class="btn btn-primary" href="guide.html#themes" data-zh="主题安装指南" data-en="Theme installation guide">主题安装指南</a>
           <a class="themes-text-link" href="download.html" data-zh="下载 Android 应用" data-en="Get the Android app">下载 Android 应用</a>
+          <a class="themes-text-link" href="#theme-development" data-zh="开发自己的主题" data-en="Create your own theme">开发自己的主题</a>
         </div>
         <p class="themes-compat" data-zh="Android v1.3.0 起支持主题，优化版 V1 已内置。建议使用最新版本。" data-en="Themes are supported since Android v1.3.0. The optimized V1 theme is built in; use the latest app version.">Android v1.3.0 起支持主题，优化版 V1 已内置。建议使用最新版本。</p>
       </div>
@@ -113,6 +114,72 @@
       <div class="market-group-heading"><div><div class="market-title-line"><h2 class="section-title" id="community-heading" data-zh="社区主题" data-en="Community themes">社区主题</h2><span class="group-count" id="community-count" aria-label="社区主题数量"></span></div><p class="market-group-lead" data-zh="来自独立主题仓库，通过官方校验和签名后收录。作者仍保留自己的仓库与主题归属。" data-en="Themes from independent repositories, listed after official validation and signing. The author retains ownership.">来自独立主题仓库，通过官方校验和签名后收录。作者仍保留自己的仓库与主题归属。</p></div></div>
       <div class="market-grid" id="community-grid"></div>
       <p class="market-source"><span data-zh="收录依据：" data-en="Listed in the ">收录依据：</span><a href="https://github.com/just-did/just-did-theme-registry/blob/release-state/catalog.json" target="_blank" rel="noopener noreferrer" data-zh="JustDid 正式主题目录" data-en="JustDid theme registry">JustDid 正式主题目录</a></p>
+    </section>
+
+    <section class="market-group theme-development" aria-labelledby="theme-dev-heading" id="theme-development">
+      <div class="market-group-heading">
+        <div>
+          <h2 class="section-title" id="theme-dev-heading" data-zh="主题开发与发布" data-en="Theme development &amp; publishing">主题开发与发布</h2>
+          <p class="market-group-lead" data-zh="制作自己的主题，可以在手机上免签安装，也可以申请官方认证并公开发布。" data-en="Create a theme of your own. Install it unsigned on your phone, or apply for official certification and public release.">制作自己的主题，可以在手机上免签安装，也可以申请官方认证并公开发布。</p>
+        </div>
+      </div>
+      <div class="theme-dev-grid">
+        <article class="theme-dev-card">
+          <span class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18m-14 5 2 2-2 2m6 0h4"/></svg>
+          </span>
+          <div class="theme-dev-copy">
+            <h3 data-zh="主题开发手册" data-en="Theme development guide">主题开发手册</h3>
+            <p data-zh="从模板开始，设计首页布局、日报样式、明暗配色和素材，完成个人打包与手机测试。" data-en="Start from the template. Design layouts, journal styles, light and dark colors, and assets; package and test on your phone.">从模板开始，设计首页布局、日报样式、明暗配色和素材，完成个人打包与手机测试。</p>
+            <div class="theme-dev-actions">
+              <a class="btn btn-primary" href="https://github.com/just-did/just-did-theme-template/blob/main/docs/%E4%B8%BB%E9%A2%98%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C.md" target="_blank" rel="noopener noreferrer" data-zh="阅读开发手册" data-en="Read development guide">阅读开发手册</a>
+              <a class="themes-text-link" href="https://github.com/just-did/just-did-theme-template" target="_blank" rel="noopener noreferrer" data-zh="获取模板" data-en="Get the template">获取模板</a>
+            </div>
+          </div>
+        </article>
+        <article class="theme-dev-card">
+          <span class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4 4 7 8 9 4-2 8-5 8-9V7l-8-4Z"/><path d="m8 12 3 3 5-6"/></svg>
+          </span>
+          <div class="theme-dev-copy">
+            <h3 data-zh="主题注册与发布手册" data-en="Theme registration &amp; release guide">主题注册与发布手册</h3>
+            <p data-zh="登记开发者与主题，授权指定仓库，提交版本申请，了解官方审核、签名和发布流程。" data-en="Register as a developer, list your theme, authorize its repository, request a version, and follow review, signing and release.">登记开发者与主题，授权指定仓库，提交版本申请，了解官方审核、签名和发布流程。</p>
+            <div class="theme-dev-actions">
+              <a class="btn btn-primary" href="https://github.com/just-did/just-did-theme-registry/blob/main/docs/%E4%B8%BB%E9%A2%98%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%91%E5%B8%83%E6%89%8B%E5%86%8C.md" target="_blank" rel="noopener noreferrer" data-zh="阅读发布手册" data-en="Read release guide">阅读发布手册</a>
+              <a class="themes-text-link" href="https://github.com/just-did/just-did-theme-registry" target="_blank" rel="noopener noreferrer" data-zh="注册与发布仓库" data-en="Registration &amp; release repository">注册与发布仓库</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="theme-dev-case" aria-labelledby="theme-case-heading">
+        <div class="theme-case-header">
+          <div>
+            <div class="theme-case-title"><h3 id="theme-case-heading" data-zh="真实案例：绿聊风格" data-en="In practice: Green Chat">真实案例：绿聊风格</h3><span class="theme-card-version">v1.0.0</span></div>
+            <p class="theme-case-byline"><span data-zh="社区作者" data-en="Community author">社区作者</span> <a href="https://github.com/zhouyp001/jdat-green-chat-style" target="_blank" rel="noopener noreferrer">zhouyp001</a> <span class="theme-sign-label" data-zh="官方签名" data-en="Officially signed">官方签名</span><span class="theme-sign-label" data-zh="实机验收通过" data-en="Device tested">实机验收通过</span></p>
+          </div>
+          <div class="theme-dev-actions">
+            <a class="btn btn-ghost" href="https://github.com/zhouyp001/jdat-green-chat-style/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-zh="查看正式发布" data-en="View release">查看正式发布</a>
+            <a class="themes-text-link" href="guide.html#themes" data-zh="安装指南" data-en="Installation guide">安装指南</a>
+          </div>
+        </div>
+        <ol class="theme-case-steps" aria-label="发布流程 / Release process">
+          <li><span class="theme-step-number" aria-hidden="true">1</span><span data-zh="制作主题" data-en="Create theme">制作主题</span></li>
+          <li><span class="theme-step-number" aria-hidden="true">2</span><span data-zh="登记与版本申请" data-en="Register &amp; request">登记与版本申请</span></li>
+          <li><span class="theme-step-number" aria-hidden="true">3</span><span data-zh="官方校验与签发" data-en="Validate &amp; sign">官方校验与签发</span></li>
+          <li><span class="theme-step-number" aria-hidden="true">4</span><span data-zh="发布与收录" data-en="Publish &amp; list">发布与收录</span></li>
+        </ol>
+        <p class="theme-case-note" data-zh="该案例验证了个人仓库的正式签名、发布与实际安装。作者和维护者为同一 GitHub 账号；不同账号的独立审核及自动触发仍待首次实践。" data-en="This pilot verified official signing, release to a personal repository, and installation on a device. Author and maintainer used the same GitHub account; independent review and the automatic trigger across separate accounts await their first live trial.">该案例验证了个人仓库的正式签名、发布与实际安装。作者和维护者为同一 GitHub 账号；不同账号的独立审核及自动触发仍待首次实践。</p>
+        <details class="theme-case-evidence">
+          <summary><span data-zh="查看真实发布记录" data-en="View actual release records">查看真实发布记录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary>
+          <ul class="theme-case-links">
+            <li><a href="https://github.com/just-did/just-did-theme-registry/pull/27" target="_blank" rel="noopener noreferrer" data-zh="主题登记 #27" data-en="Registration #27">主题登记 #27</a></li>
+            <li><a href="https://github.com/just-did/just-did-theme-registry/pull/28" target="_blank" rel="noopener noreferrer" data-zh="登记授权 #28" data-en="Authorization #28">登记授权 #28</a></li>
+            <li><a href="https://github.com/just-did/just-did-theme-registry/pull/29" target="_blank" rel="noopener noreferrer" data-zh="版本申请 #29" data-en="Version request #29">版本申请 #29</a></li>
+            <li><a href="https://github.com/just-did/just-did-theme-registry/actions/runs/52887024550" target="_blank" rel="noopener noreferrer" data-zh="实际签发流水线" data-en="Actual publishing workflow">实际签发流水线</a></li>
+          </ul>
+        </details>
+      </article>
     </section>
   </div>
 </main>
