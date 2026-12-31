@@ -1,0 +1,222 @@
+/* 对话随记。手机视口也可能出现在多方案对照的小窗口中。 */
+.jd-phone[data-look="chat"] {
+  --paper: light-dark(#f4f2fa, #181624);
+  --sheet: light-dark(#fff, #211e31);
+  --main: light-dark(#6943d7, #c2abff);
+  --onmain: light-dark(#fff, #261744);
+  --ink: light-dark(#28213d, #f7f4ff);
+  --sub: light-dark(#6d6584, #bfb6d5);
+  --quiet: light-dark(#ada6c0, #9086a7);
+  --line: light-dark(#e8e4f2, #383449);
+  --accent-soft: light-dark(#f0eaff, #342957);
+  --tint: light-dark(#e2d9ff, #453468);
+  --tinted: light-dark(#40277a, #eee6ff);
+  --weak: light-dark(#ece7fa, #342c48);
+  --weakink: light-dark(#453369, #e3d7ff);
+  --chat-bubble: light-dark(#e6defd, #3d335b);
+  --chat-text: light-dark(#342453, #f7f1ff);
+  --chat-sent: light-dark(#6e46d8, #704ad7);
+  --chat-meta: light-dark(#716882, #b7adca);
+  --chat-focus: light-dark(#946ff0, #b89cfa);
+}
+
+/* 双行头像区，上方为标题，下方为连接状态和推送操作。 */
+.jd-phone[data-look="chat"] .journal-header {
+  display: grid;
+  grid-template-columns: 54px minmax(0,1fr) repeat(3, 40px);
+  grid-template-rows: 26px 24px;
+  align-items: center;
+  padding: 11px var(--gutter) 10px;
+  background: var(--sheet);
+}
+.jd-phone[data-look="chat"] .journal-title { display: contents; }
+.jd-phone[data-look="chat"] .chat-avatar {
+  grid-area: 1 / 1 / 3 / 2;
+  width: 44px;
+  height: 44px;
+  stroke: none;
+}
+.jd-phone[data-look="chat"] .journal-title h1 {
+  grid-area: 1 / 2;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: .25px;
+}
+.jd-phone[data-look="chat"] .connection-row {
+  grid-area: 2 / 2;
+  min-height: 0;
+  gap: 6px;
+  white-space: nowrap;
+}
+.jd-phone[data-look="chat"] #jd-status {
+  font-size: 12px;
+  margin: 0;
+  gap: 5px;
+}
+.jd-phone[data-look="chat"] #jd-status::before {
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  box-shadow: none;
+}
+.jd-phone[data-look="chat"] #jd-push {
+  height: 26px;
+  gap: 3px;
+  padding: 0 7px;
+  font-size: 12px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--main);
+}
+.jd-phone[data-look="chat"] #jd-push:disabled { color: var(--sub); background: var(--paper); }
+.jd-phone[data-look="chat"] #jd-push svg { width: 13px; height: 13px; }
+.jd-phone[data-look="chat"] .journal-header :is(#jd-connect, #jd-calendar, #jd-manage) {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 44px;
+  color: var(--ink);
+  margin: 0;
+}
+.jd-phone[data-look="chat"] #jd-connect { grid-column: 3; }
+.jd-phone[data-look="chat"] #jd-connect span { display: none; }
+.jd-phone[data-look="chat"] #jd-calendar { grid-column: 4; }
+.jd-phone[data-look="chat"] #jd-manage { grid-column: 5; }
+
+/* 气泡顺着时间靠右排列，日期按钮保留完整行的点击范围。 */
+.jd-phone[data-look="chat"] .journal-body {
+  background: linear-gradient(158deg, var(--paper), color-mix(in srgb, var(--sheet) 40%, var(--paper)));
+}
+.jd-phone[data-look="chat"] .jd-feed {
+  mask-image: linear-gradient(transparent, #000 12px);
+}
+.jd-phone[data-look="chat"] #jd-days { padding: 0 calc(var(--gutter) + 3px) 16px; }
+.jd-phone[data-look="chat"] .journal-day + .journal-day { margin-top: 4px; }
+.jd-phone[data-look="chat"] .journal-day .jd-day {
+  height: 50px;
+  width: 100%;
+  justify-content: center;
+  margin: 0;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  background: transparent;
+  color: var(--sub);
+}
+.jd-phone[data-look="chat"] .journal-day .jd-day::after,
+.jd-phone[data-look="chat"] .journal-line::before,
+.jd-phone[data-look="chat"] .journal-line .track { display: none; }
+.jd-phone[data-look="chat"] .journal-day .jd-day:hover { background: transparent; color: var(--main); }
+.jd-phone[data-look="chat"] .journal-day.current .jd-day { font-weight: 600; color: var(--main); }
+.jd-phone[data-look="chat"] .jd-day .weekday { color: inherit; font-weight: 400; }
+.jd-phone[data-look="chat"] .jd-day .chevron { border-color: currentColor; width: 5px; height: 5px; }
+.jd-phone[data-look="chat"] .journal-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0;
+  gap: 4px;
+  --bubble: var(--chat-bubble);
+  --copy: var(--chat-text);
+}
+.jd-phone[data-look="chat"] .journal-line.pending { --bubble: var(--chat-sent); --copy: #fff; }
+.jd-phone[data-look="chat"] .journal-line + .journal-line { margin-top: var(--entry-gap); }
+.jd-phone[data-look="chat"] .journal-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 88%;
+}
+.jd-phone[data-look="chat"] .journal-line .jd-entry {
+  max-width: 100%;
+  position: relative;
+  padding: 10px 15px;
+  line-height: 1.55;
+  border-radius: 19px 19px 7px 19px;
+  letter-spacing: .1px;
+  text-wrap: pretty;
+  color: var(--copy);
+  background: var(--bubble);
+}
+.jd-phone[data-look="chat"] .journal-line .jd-entry:last-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -5px;
+  width: 14px;
+  height: 13px;
+  background: var(--bubble);
+  clip-path: path("M0 13V0H9Q9 9 14 12Q11 14 0 11Z");
+}
+.jd-phone[data-look="chat"] .chat-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 1px;
+}
+.jd-phone[data-look="chat"] .chat-meta :is(time,small) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  background: none;
+  color: var(--chat-meta);
+}
+.jd-phone[data-look="chat"] .chat-meta svg { width: 13px; height: 13px; stroke-width: 2; }
+.jd-phone[data-look="chat"] .pending .chat-meta small { color: var(--main); }
+.jd-phone[data-look="chat"] .journal-empty { text-align: center; font-size: 13px; padding: 0 0 16px; }
+.jd-phone[data-look="chat"] #jd-today {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  box-shadow: 0 3px 18px #3c246824;
+}
+
+/* 输入栏由原始文本控件驱动，换行时发送按钮保持贴底。 */
+.jd-phone[data-look="chat"] .composer {
+  gap: 10px;
+  padding: 12px var(--gutter) max(14px, env(safe-area-inset-bottom));
+}
+.jd-phone[data-look="chat"] .composer #jd-text {
+  padding-inline: 17px;
+  border-radius: 23px;
+  font-size: 16px;
+  border-color: transparent;
+  background: var(--paper);
+}
+.jd-phone[data-look="chat"] .composer #jd-text:focus {
+  outline-color: var(--chat-focus);
+  border-color: var(--chat-focus);
+  box-shadow: none;
+}
+.jd-phone[data-look="chat"] .composer #jd-record {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  padding: 0;
+  color: #fff;
+  background: var(--chat-sent);
+}
+.jd-phone[data-look="chat"] .composer #jd-record:disabled {
+  background: light-dark(#dcd2fa, #493e69);
+  color: light-dark(#7550bf, #baa7eb);
+}
+.jd-phone[data-look="chat"] #jd-record svg {
+  width: 22px;
+  height: 22px;
+  transform: translate(-1px, 1px);
+  stroke-width: 1.9;
+}
+@media (max-width: 350px) {
+  .jd-phone[data-look="chat"] .journal-header { grid-template-columns: 48px minmax(0,1fr) repeat(3, 36px); }
+  .jd-phone[data-look="chat"] .chat-avatar { width: 39px; height: 39px; }
+  .jd-phone[data-look="chat"] .journal-header :is(#jd-connect, #jd-calendar, #jd-manage) { width: 36px; }
+  .jd-phone[data-look="chat"] .journal-title h1 { font-size: 17px; }
+  .jd-phone[data-look="chat"] .journal-copy { max-width: 93%; }
+}

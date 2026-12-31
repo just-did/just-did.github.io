@@ -1,0 +1,66 @@
+/* 浏览器中只展示应用内容。小屏铺满可用区域，宽屏居中显示手机视口。 */
+:root { color-scheme: light dark; }
+body {
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: light-dark(#e8edf3, #0b1119);
+}
+[hidden] { display: none !important; }
+button, select, textarea { font: inherit; color: inherit; }
+button { border: 0; margin: 0; padding: 0; background: none; }
+button:enabled, select:enabled { cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--main); outline-offset: -2px; }
+body > .jd-phone {
+  width: min(100%, 390px);
+  height: min(844px, calc(100dvh - 40px));
+  border-radius: 26px;
+  box-shadow: 0 0 0 1px #47618221, 0 14px 52px -14px #142d4d35;
+}
+#jd-screen, #jd-page { width: 100%; height: 100%; }
+#jd-page { position: relative; overflow: auto; }
+.jd-phone * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.jd-phone .jd-feed { scrollbar-width: none; }
+.jd-phone .jd-shade { z-index: 10; }
+#jd-toast { z-index: 12; max-width: 94%; white-space: normal; text-align: center; }
+#jd-dialog.jd-policy {
+  display: flex;
+  flex-direction: column;
+  width: min(340px, calc(100% - 48px));
+  max-height: 90%;
+}
+#jd-dialog .policy-content {
+  overflow-y: auto;
+  white-space: pre-line;
+  max-height: 520px;
+  margin: 16px 0;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+#jd-dialog .policy-content button { font-weight: bold; }
+#jd-dialog.jd-policy .jd-row { flex-wrap: wrap; }
+#jd-dialog.jd-policy button { padding-inline: 8px; }
+@media (max-width: 500px), (max-height: 540px) {
+  body > .jd-phone {
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 500px) {
+  body > .jd-phone { width: 100%; }
+}
+
+/* A stand-alone visit is clearly labelled without changing the embedded phone design. */
+#jd-demo-note { position:absolute; top:5px; width:100%; z-index:1; text-align:center; font:600 12px/18px system-ui,sans-serif; color:light-dark(#405469,#d0d7e2); pointer-events:none; }
+html:not([data-embedded]) body > .jd-phone { height:min(844px,calc(100dvh - 32px)); margin-top:22px; }
+.jd-demo-install,.jd-demo-item { display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px; }
+.jd-demo-install small,.jd-demo-item small { display:block;color:var(--sub);font-size:12px;margin-top:4px; }
+.jd-demo-install button { padding:9px 12px;background:var(--accent-soft);color:var(--main);border-radius:10px;white-space:nowrap; }
+.jd-demo-installed { margin-top:12px; }
+.jd-demo-installed h2 { padding:12px; }
+.jd-demo-item + .jd-demo-item { border-top:1px solid var(--line); }
+.jd-demo-theme-note { color:var(--sub);font-size:12px;line-height:1.6;padding:8px 12px; }

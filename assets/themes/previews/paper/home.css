@@ -1,0 +1,176 @@
+/* V1 的可调项。原版与本版共用预览外壳，页面细节仅在此处覆盖。 */
+.jd-phone {
+  --text-size: 16px;
+  --entry-gap: 14px;
+  --gutter: 16px;
+  --paper: light-dark(#f5f7fa, #0f1924);
+  --sub: light-dark(#64748b, #afbece);
+  --line: light-dark(#e1e8f0, #334454);
+  --accent-line: light-dark(#b9d3ee, #476480);
+  --accent-soft: light-dark(#eaf3fd, #233f5e);
+  --quiet: light-dark(#8d9cb0, #91a2b6);
+  --ui-font: Roboto, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-family: var(--ui-font);
+}
+.jd-home { background: var(--sheet); padding: 0; gap: 0; }
+.jd-home svg, #jd-dialog svg {
+  flex: none; width: 21px; height: 21px;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.jd-home button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: inherit; font-weight: 500; padding: 0;
+}
+.journal-header {
+  flex: none; padding: 6px var(--gutter) 4px;
+  border-bottom: 1px solid var(--line); background: var(--sheet);
+}
+.journal-title, .connection-row { display: flex; align-items: center; }
+.journal-title { margin-right: -9px; }
+.journal-title h1 {
+  color: var(--ink); margin: 0 auto 0 0; font-size: 20px; line-height: 28px;
+  font-weight: 650; letter-spacing: .3px;
+}
+.journal-title button { width: 44px; height: 44px; color: var(--ink); }
+.connection-row { min-height: 38px; gap: 8px; }
+#jd-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 400; }
+#jd-status::before {
+  content: ""; width: 7px; height: 7px; background: var(--quiet);
+  border-radius: 50%; box-shadow: 0 0 0 3px var(--paper); margin-left: 3px;
+}
+.online #jd-status::before { background: light-dark(#2e916a,#72d6a8); }
+.online #jd-status { color: var(--connected); }
+.connection-row button { height: 36px; font-size: 13px; border-radius: 10px; padding-inline: 8px; }
+.connection-row svg, #jd-today svg { width: 16px; height: 16px; stroke-width: 1.9; }
+.journal-header > .connection-row:not(.online) #jd-connect { margin-right: -7px; }
+.journal-header > .online #jd-connect { color: var(--sub); width: 36px; }
+.journal-header > .online #jd-connect span { display: none; }
+#jd-push { padding-inline: 14px; color: var(--onmain); background: var(--main); }
+#jd-push:disabled { color: var(--sub); background: var(--paper); }
+/* 标题栏的连接入口占用固定宽度，连接后留出推送图标的位置。 */
+.journal-title:has(.connection-row) h1 { white-space: nowrap; font-size: clamp(17px, 5.3vw, 20px); }
+.journal-title .connection-row {
+  flex: none; width: 98px; gap: 2px; margin-right: 4px;
+}
+.journal-title .connection-row #jd-connect {
+  flex: 1; width: auto; padding: 0; margin: 0; gap: 5px; border-radius: 10px;
+  color: var(--main); background: var(--accent-soft);
+}
+.journal-title #jd-status {
+  display: inline-flex; margin: 0; font: inherit; color: inherit; gap: 5px;
+}
+.journal-title .connection-row:not(.online) #jd-status::before,
+.journal-title .online #jd-connect svg { display: none; }
+.journal-title .online #jd-connect { color: var(--connected); background: transparent; }
+.journal-title .online #jd-status::before { margin: 0; box-shadow: none; }
+.journal-title #jd-push {
+  width: 36px; padding: 0; font-size: 0; gap: 0;
+}
+.journal-title #jd-push svg { width: 18px; height: 18px; }
+@media (max-width: 350px) {
+  .journal-title .connection-row { width: 92px; margin-right: 2px; }
+  .journal-title .connection-row button { font-size: 12px; }
+}
+.journal-body { position: relative; min-height: 0; flex: 1; }
+.journal-body .jd-feed {
+  height: 100%; padding: 0; border-radius: 0; overflow-anchor: none;
+  scroll-padding: 46px 0 24px; overscroll-behavior: contain;
+}
+#jd-days { padding: 0 var(--gutter) 24px; }
+.journal-day { flex: none; }
+.journal-day + .journal-day { margin-top: 10px; }
+.jd-phone .journal-day .jd-day {
+  display: flex; justify-content: flex-start;
+  color: var(--ink); height: 44px; font-size: 16px; font-weight: 650; gap: 7px;
+  padding: 0; background: var(--sheet); border-radius: 0;
+}
+.jd-phone .journal-day .jd-day:hover { background: var(--sheet); color: var(--main); }
+.journal-day .jd-day::after { content: ""; height: 1px; flex: 1; background: var(--line); margin-left: 4px; }
+.jd-phone .journal-day.current .jd-day { color: var(--main); }
+.jd-day .weekday { font-size: 12px; font-weight: 400; color: var(--sub); }
+.jd-day .chevron {
+  width: 6px; height: 6px; border: solid var(--sub); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg); margin-inline: 1px 2px;
+}
+.journal-line {
+  display: grid; grid-template-columns: 36px 12px minmax(0, 1fr) auto;
+  align-items: start; gap: 0 8px; position: relative;
+  padding-block: 3px calc(var(--entry-gap) - 3px);
+}
+.journal-line:last-child { padding-bottom: 0; }
+.journal-line time, .journal-line .track {
+  line-height: calc(var(--text-size) * 1.55);
+  font-variant-numeric: tabular-nums; font-size: 12px; color: var(--sub);
+}
+.journal-line .track::before {
+  content: ""; display: block; position: relative; margin: calc(var(--text-size) * .775 - 3.5px) auto 0;
+  width: 7px; height: 7px; border-radius: 50%; background: light-dark(#b5c4d5,#788fa7);
+  box-shadow: 0 0 0 3px var(--sheet); z-index: 0;
+}
+.journal-line:not(:last-child)::before {
+  content: ""; position: absolute; top: calc(var(--text-size) * .775 + 3px);
+  left: 49.5px; height: 100%; width: 1px; background: var(--line);
+}
+.journal-line.pending .track::before { background: var(--main); }
+.journal-line .jd-entry {
+  padding: 0; color: var(--ink); font-size: var(--text-size); line-height: 1.55;
+  overflow-wrap: anywhere; letter-spacing: .1px;
+}
+.journal-line .jd-entry + .jd-entry { margin-top: 5px; }
+.journal-line:not(.pending) .journal-copy { grid-column: 3 / -1; }
+.journal-line small {
+  font-size: 11px; line-height: 19px; padding: 0 5px; white-space: nowrap;
+  margin-top: calc(var(--text-size) * .775 - 9.5px);
+  color: var(--main); border-radius: 5px; background: var(--accent-soft);
+}
+.journal-empty { padding-block: 0 8px; color: var(--sub); }
+#jd-today {
+  position: absolute; bottom: 12px; right: var(--gutter); z-index: 2;
+  padding-inline: 14px; height: 38px; background: var(--sheet); font-size: 13px;
+  border: 1px solid var(--line); box-shadow: 0 4px 14px #1028491a;
+}
+#jd-today:hover { background: var(--accent-soft); }
+.composer {
+  display: flex; align-items: flex-end; gap: 10px; flex: none;
+  padding: 12px var(--gutter) max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); background: var(--sheet);
+}
+.composer #jd-text {
+  min-width: 0; flex: 1; padding: 10px 13px; height: 46px; max-height: 94px;
+  font-family: inherit; font-size: 16px; letter-spacing: .1px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 13px;
+}
+.composer #jd-text:focus { border-color: var(--main); background: var(--sheet); outline-offset: -2px; }
+.composer #jd-record {
+  border-radius: 13px; padding-inline: 19px; height: 46px;
+  font-size: 15px; color: var(--onmain); background: var(--main); font-weight: 600;
+}
+.composer #jd-record:disabled { background: var(--weak); color: light-dark(#607996,#adbed0); }
+#jd-push:enabled:hover, #jd-record:enabled:hover { filter: brightness(1.08); }
+.jd-phone .jd-shade { background: rgb(10 24 43 / 42%); }
+.jd-phone #jd-dialog {
+  width: min(348px, calc(100% - 32px)); border-radius: 20px;
+  background: var(--sheet); padding: 14px 16px; box-shadow: 0 16px 50px #07182c26;
+}
+.jd-phone #jd-dialog.jd-confirm { padding: 22px 20px 14px; }
+#jd-dialog strong { font-size: 19px; font-weight: 600; }
+#jd-dialog button, #jd-dialog select { font-family: inherit; }
+#jd-dialog .calendar-title button { font-size: 16px; font-weight: 600; }
+#jd-dialog .calendar-title .month-arrow { font-size: 24px; font-weight: 400; width: 40px; }
+#jd-dialog.jd-confirm button:last-child { font-weight: 600; }
+#jd-dialog .jd-grid button { height: 40px; }
+#jd-dialog .jd-grid b { border-radius: 50%; background: var(--accent-soft); color: var(--main); }
+#jd-dialog .jd-grid button:hover b { background: var(--tint); }
+#jd-dialog .jd-grid [aria-current=date] b { background: var(--main); color: var(--onmain); }
+#jd-dialog .jd-grid button:disabled { color: var(--sub); opacity: .55; }
+#jd-dialog .jd-grid span { font-size: 12px; line-height: 28px; }
+#jd-dialog .jd-footer { margin-top: 12px; padding-top: 10px; }
+#jd-dialog .jd-soft { background: var(--main); color: var(--onmain); border-radius: 12px; }
+@media (max-width: 350px) {
+  .jd-phone { --gutter: 12px; }
+  .journal-line { column-gap: 6px; }
+  .journal-line:not(:last-child)::before { left: 47.5px; }
+  .composer #jd-record { padding-inline: 15px; }
+  .jd-phone #jd-dialog { padding-inline: 10px; }
+}

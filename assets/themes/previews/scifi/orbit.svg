@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="88" viewBox="0 0 200 88" fill="none">
+  <defs><linearGradient id="planet" x2="90%" y2="90%"><stop stop-color="#e9fff5"/><stop offset=".25" stop-color="#a2eae4"/><stop offset=".53" stop-color="#76aecf"/><stop offset=".84" stop-color="#53618f"/><stop offset="1" stop-color="#39466b"/></linearGradient><clipPath id="limb"><circle cx="114" cy="45" r="23"/></clipPath></defs>
+  <g stroke="#83b8c4" stroke-width=".6" opacity=".65"><ellipse cx="113" cy="44" rx="89" ry="25" transform="rotate(-18 113 44)" stroke-dasharray="2 4"/><path d="M17 78L188 13M59 78L145 7" opacity=".6"/></g>
+  <path d="M52 65C43 52 73 35 109 25C148 14 175 14 177 23" stroke="#b7b7ed" stroke-width="1.5"/>
+  <circle cx="114" cy="45" r="23" fill="url(#planet)"/>
+  <g clip-path="url(#limb)"><g stroke="#7199b0" stroke-width="1.7" opacity=".65" transform="rotate(-16 114 45)"><path d="M85 33q19 6 51 0M85 38q19 6 51 0M85 48q28 4 51 -2M88 55q26 3 49 -3"/></g></g>
+  <path d="M52 65C55 73 79 72 115 61C153 49 180 33 177 23" stroke="#e5dff8" stroke-width="2.35" stroke-linecap="round"/>
+  <g fill="#87eddb"><circle cx="58" cy="42" r="2.5"/><circle cx="165" cy="68" r="1.1"/><circle cx="72" cy="13" r="1.1"/></g>
+  <g stroke="#cad6e9"><path d="M155 10h6m-3-3v6m-121 46h4m-2-2v4M180 51h5m-2.5-2.5v5"/></g></svg>

@@ -905,3 +905,15 @@ main > .hero ~ .section .home-card-surface {
   main > .hero ~ .section .home-card-surface { background: Canvas; border-color: CanvasText; }
   .home-card-surface::before { display: none; }
 }
+
+/* Theme market adds one live navigation entry. Keep the wider menu usable without altering historical pages. */
+@media (min-width: 851px) and (max-width: 980px) {
+  .nav-inner:has(.nav-links a[href="themes.html"]) { gap: 8px; }
+  .nav-links:has(a[href="themes.html"]) { display: none; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 2px; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 18px 16px; margin: 0; box-shadow: var(--shadow); }
+  .nav-links:has(a[href="themes.html"]).open { display: flex; }
+  .nav-inner:has(.nav-links a[href="themes.html"]) .nav-toggle { display: inline-block; margin-left: 0; }
+  .nav-inner:has(.nav-links a[href="themes.html"]) .lang-switch { margin-left: auto; }
+}
+@media (max-width: 980px) {
+  .nav-links:has(a[href="themes.html"]).open { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; }
+}

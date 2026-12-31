@@ -1,0 +1,178 @@
+/* 10 · Cyberpunk. Industrial terminal: hazard-yellow signals, graphite panels,
+   cropped metal edges and a hard time rail. Diary text stays clean and readable. */
+.jd-phone{
+  --paper:light-dark(#e8e9e5,#141619);
+  --sheet:light-dark(#f6f7f2,#1c2025);--low:var(--sheet);
+  --ink:light-dark(#171b1d,#f0f2ef);--sub:light-dark(#505758,#a9b0b5);--quiet:light-dark(#616a6b,#8e969c);
+  --line:light-dark(#bfc5c4,#3d474d);--main:light-dark(#685700,#e9fa38);--onmain:light-dark(#fff,#1b2107);
+  --signal:#e7fa38;--signal-ink:#191f0a;--cyan:light-dark(#05666c,#69e2e4);--connected:var(--cyan);
+  --pending:light-dark(#a02831,#ff8e91);--tile:light-dark(#daddd5,#303940);
+  --accent-soft:light-dark(#eff3cb,#3b411d);--tint:var(--accent-soft);--tinted:var(--main);--accent-line:var(--line);
+  --weak:light-dark(#d5d9d3,#2d363a);--weakink:var(--sub);--outline-jd:var(--quiet);
+  --cut:10px;--gutter:clamp(10px,3.6vw,16px);
+  --panel-shape:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  --digital:Bahnschrift,"Cascadia Mono",Consolas,monospace;
+  --ui-font:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font:400 14px/1.5 var(--ui-font);background:var(--paper);color:var(--ink);
+}
+.jd-phone :is(button,select,textarea):focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.jd-home{background:var(--paper)}
+/* All four actions stay on the one fixed row, regardless of connection. */
+.journal-header{position:relative;padding:4px var(--gutter) 7px;background:var(--sheet);border:0;border-bottom:1px solid var(--line)}
+.journal-header::after{
+  position:absolute;content:"";bottom:-1px;left:0;width:calc(var(--gutter) + 35px);height:3px;
+  background:var(--signal);clip-path:polygon(0 0,100% 0,calc(100% - 3px) 100%,0 100%);pointer-events:none
+}
+.journal-title{min-height:44px;margin:0;gap:0}
+.jd-phone .journal-title h1{flex:none;margin:0 auto 0 0;white-space:nowrap;color:var(--ink);font:750 clamp(16px,4.85vw,20px)/1.35 var(--ui-font);letter-spacing:-.35px}
+.journal-title button{border-radius:0}
+.journal-title > :is(#jd-calendar,#jd-manage){flex:none;width:40px;height:44px;color:var(--sub)}
+.journal-title > :is(#jd-calendar,#jd-manage) svg{width:20px;height:20px;stroke-width:1.8;stroke-linecap:square}
+.journal-title .connection-row{flex:none;display:grid;grid-template-columns:79px 36px;gap:0;width:115px;min-height:44px;margin:0 1px 0 0;padding:0}
+.journal-title .connection-row #jd-connect,.journal-title .connection-row.online #jd-connect{
+  min-width:0;width:100%;height:44px;justify-content:flex-start;gap:5px;padding:0 2px;background:transparent;border:0;border-radius:0;color:var(--main)
+}
+.journal-title .connection-row.online #jd-connect{color:var(--connected)}
+.journal-title .connection-row #jd-connect svg{display:block;flex:none;width:18px;height:18px;stroke-width:1.9;stroke-linecap:square}
+.journal-title .connection-row #jd-status{display:inline-flex;align-items:center;margin:0;color:inherit;font:650 12px/18px var(--ui-font);white-space:nowrap}
+.journal-title .connection-row #jd-status::before{display:none}
+.journal-title .connection-row #jd-push{width:36px;height:44px;padding:0;gap:0;background:transparent;color:var(--cyan);border-radius:0}
+.journal-title #jd-push .push-label{display:none}
+.journal-title #jd-push svg{width:19px;height:19px;stroke-width:1.9;stroke-linecap:square}
+.journal-title .connection-row #jd-push:disabled{color:var(--quiet)}
+.journal-title button:enabled:is(:hover,:active),.journal-title .connection-row button:enabled:is(:hover,:active){background:var(--weak)}
+/* Indexed log sheets. A yellow date switch signals the active day, not a fake system state. */
+.journal-body .jd-feed{
+  padding:0;background-color:var(--paper);
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--line) 24%,transparent) 1px,transparent 1px);
+  background-size:48px 100%;
+}
+#jd-days{padding:0 var(--gutter) 12px}
+.journal-day+.journal-day{margin-top:18px}
+.jd-phone .journal-day .jd-day{
+  isolation:isolate;position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr) 13px;align-items:center;justify-items:start;gap:9px;
+  width:100%;height:40px;padding:0 13px;margin:0 0 7px;background:var(--tile);border-radius:0;color:var(--ink);text-align:left;
+  font:750 16px/1.3 var(--ui-font);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)
+}
+.jd-phone .journal-day .jd-day:enabled:hover{background:var(--weak);color:var(--ink)}
+.journal-day .jd-day::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;height:auto;margin:0;background:var(--quiet);pointer-events:none
+}
+.jd-phone .journal-day.current .jd-day{
+  --notch:10px;
+  height:46px;z-index:1;color:var(--signal-ink);background:var(--signal);font-size:20px;
+}
+.jd-phone .journal-day.current .jd-day:enabled:hover{color:var(--signal-ink);background:#f0ff62}
+.journal-day.current .jd-day::after{background:var(--signal-ink);width:4px;height:23px;bottom:auto;top:12px;clip-path:polygon(0 0,100% 3px,100% 100%,0 calc(100% - 3px))}
+.journal-day.current .jd-day::before{
+  content:"";position:absolute;right:30px;bottom:0;width:min(15%,46px);height:10px;opacity:.65;z-index:-1;
+  background:repeating-linear-gradient(125deg,var(--signal-ink) 0 3px,transparent 3px 6px);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%);
+  pointer-events:none
+}
+.jd-day .weekday{font:600 12px/18px var(--ui-font);color:var(--sub);white-space:nowrap;letter-spacing:.1px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.journal-day.current .jd-day .weekday{color:#333b13}
+.jd-day .chevron{width:7px;height:7px;transform:rotate(-45deg);margin:0 3px;border:solid var(--sub);border-width:0 2px 2px 0;justify-self:end}
+.journal-day.current .chevron{border-color:var(--signal-ink)}
+/* Each time-group has a cut metal shell, an actual timestamp, and an unbroken readable body. */
+.journal-line,.journal-line:last-child{
+  --cut:9px;
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:min-content minmax(0,1fr);align-items:start;
+  column-gap:8px;row-gap:5px;position:relative;isolation:isolate;
+  margin:0 0 7px 7px;padding:10px 12px calc(var(--entry-gap) * .55 + 5px) 14px;border:0;
+  color:var(--ink);background:none
+}
+.journal-line:last-child{margin-bottom:0}
+.journal-line::before,.journal-line:not(:last-child)::before{
+  content:"";position:absolute;inset:0;width:auto;height:auto;z-index:-2;clip-path:var(--panel-shape);background:var(--line);
+}
+.journal-line::after{
+  content:"";position:absolute;inset:1px;z-index:-1;clip-path:var(--panel-shape);background:var(--sheet);pointer-events:none
+}
+.journal-line time{
+  grid-column:1;grid-row:1;color:var(--cyan);font:700 15px/20px var(--digital);
+  font-variant-numeric:tabular-nums;letter-spacing:.4px;justify-self:start
+}
+.journal-line .track{
+  position:absolute;left:-7px;top:0;height:calc(100% + 7px);width:2px;background:var(--line)
+}
+.journal-line:last-child .track{height:100%}
+.journal-line .track::before{
+  position:absolute;display:block;content:"";width:7px;height:7px;left:-2px;top:15px;margin:0;
+  border-radius:0;box-shadow:0 0 0 2px var(--paper);background:var(--cyan);transform:rotate(45deg)
+}
+.journal-line.pending .track::before{background:var(--signal);box-shadow:0 0 0 1px var(--quiet),0 0 0 3px var(--paper)}
+.journal-line small{grid-row:1;grid-column:2;display:inline-flex;align-items:center;align-self:center;justify-self:end;gap:5px;margin:0;padding:0;color:var(--pending);background:none;font:650 11px/18px var(--ui-font);letter-spacing:.2px}
+.journal-line small::before{content:"";display:block;width:5px;height:5px;background:currentColor}
+.journal-line .journal-copy,.journal-line:not(.pending) .journal-copy{grid-column:1/-1;grid-row:2;min-width:0;max-width:100%}
+.journal-line .jd-entry{font:400 var(--text-size)/1.58 var(--ui-font);color:var(--ink);letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-width:100%}
+.journal-line .jd-entry+.jd-entry{margin-top:6px}
+.journal-empty{padding:12px;color:var(--sub);background:var(--sheet);border-left:2px solid var(--line)}
+#jd-today{right:var(--gutter);height:42px;padding-inline:12px;background:var(--sheet);color:var(--main);border:1px solid var(--line);border-radius:0}
+.composer{
+  position:relative;gap:8px;padding:10px var(--gutter) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--sheet)
+}
+.composer::before{
+  content:"";position:absolute;top:-3px;right:var(--gutter);width:33px;height:3px;background:var(--signal);
+  clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)
+}
+.composer #jd-text{
+  flex:1;min-width:0;border:1px solid var(--line);border-left:2px solid var(--cyan);
+  border-radius:0;background:var(--paper);padding:10px 11px;font-family:var(--ui-font);color:var(--ink)
+}
+.composer #jd-text:focus{outline:2px solid var(--cyan);outline-offset:-2px;box-shadow:none;background:var(--sheet)}
+.composer #jd-record{
+  height:46px;min-width:59px;padding-inline:12px;border-radius:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);
+  color:var(--signal-ink);background:var(--signal);font-weight:750
+}
+.composer #jd-record:disabled{color:var(--sub);background:var(--weak)}
+/* The same physical language extends to calendars, management, dialogs and migration. */
+.jd-phone .jd-shade,.settings-page .settings-modal,.migration-page .mg-shade{background:rgb(7 14 16/.66)}
+.jd-phone #jd-dialog,.jd-phone #jd-dialog.jd-confirm,.settings-page .settings-dialog,.migration-page .mg-dialog{
+  background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:0;
+  box-shadow:0 0 0 3px #1a232b1f,0 10px 30px #070d1150
+}
+#jd-dialog .jd-grid b,.settings-page .settings-days button>span{border-radius:0}
+#jd-dialog .jd-grid [aria-current=date] b,#jd-dialog .jd-soft{
+  background:var(--signal);color:var(--signal-ink);font-weight:700
+}
+#jd-dialog .jd-footer .jd-soft,#jd-dialog.jd-confirm button{min-height:44px;border-radius:0}
+#jd-dialog .jd-footer button{min-height:44px}
+#jd-dialog.jd-policy .policy-content{line-height:1.65;color:var(--ink)}
+#jd-dialog .calendar-title .month-arrow{font-family:var(--digital)}
+#jd-toast{background:var(--ink);color:var(--sheet);border-radius:0;border-left:3px solid var(--signal)}
+.settings-page,.migration-page{--danger:var(--pending);--danger-bg:light-dark(#fce4e3,#48252a)}
+.settings-page .settings-scroll,.migration-page .mg-list{padding-inline:var(--gutter)}
+.settings-page header,.migration-page .mg-title{color:var(--ink);border-bottom:2px solid var(--line);margin-bottom:10px}
+.settings-page header button,.migration-page .mg-back{color:var(--main);min-width:44px;min-height:44px}
+.settings-page section,.migration-page :is(.mg-summary,.mg-package,.mg-empty){
+  position:relative;border:1px solid var(--line);border-left:2px solid var(--quiet);border-radius:0;
+}
+.settings-page section::before,.migration-page :is(.mg-summary,.mg-package,.mg-empty)::before{
+  position:absolute;content:"";top:-1px;right:-1px;width:10px;height:10px;pointer-events:none;
+  background:linear-gradient(45deg,transparent 43%,var(--line) 44% 55%,var(--paper) 56%)
+}
+.settings-page .settings-modes,.settings-page .settings-modes button,.settings-page .settings-actions button,.settings-page [data-act="connect"],.migration-page .mg-primary,.migration-page .mg-number{
+  border-radius:0
+}
+.settings-page .settings-modes button[aria-pressed="true"]{background:var(--sheet);box-shadow:inset 0 -2px var(--accent);font-weight:700}
+.settings-page .settings-days button>span>span{bottom:4px}
+.settings-page .settings-actions button,.settings-page [data-act="connect"],.settings-page .settings-privacy button{min-height:44px}
+.settings-page .settings-submit:enabled,.migration-page .mg-primary,.settings-page [data-act="connect"]{
+  background:var(--signal);color:var(--signal-ink);font-weight:650;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)
+}
+.settings-page[data-mode="clear"] .settings-submit:enabled{background:var(--danger-bg);color:var(--danger)}
+.settings-page .settings-menu{border-radius:0}
+.settings-page .settings-dialog button{border-radius:0}
+.settings-page .settings-legend i,.settings-page .settings-days i{border-radius:0}
+.migration-page .mg-step[aria-current] .mg-number{background:var(--signal);color:var(--signal-ink);border-color:var(--signal);font-family:var(--digital)}
+.migration-page .mg-file>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){
+  .jd-phone{--gutter:10px}.journal-header{padding-inline:10px}
+  .journal-title .connection-row{grid-template-columns:70px 34px;width:104px;margin:0}
+  .journal-title .connection-row #jd-connect{gap:3px;padding-inline:1px}
+  .journal-title .connection-row #jd-push{width:34px}
+  .journal-title>:is(#jd-calendar,#jd-manage){width:36px}
+  .journal-line,.journal-line:last-child{padding-inline:11px}
+  .jd-phone .journal-day.current .jd-day{padding-inline:12px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.jd-phone *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

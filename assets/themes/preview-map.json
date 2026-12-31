@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "catalogSource": {
+    "repository": "just-did/just-did-theme-registry",
+    "ref": "release-state",
+    "commit": "9430dd523068780c83c76de36f0c1f31d2603de4",
+    "sha256": "5a0ef990341f64fd21e08282c7e009c6b6239781ca4bc1633b2e2376f8d50a1d"
+  },
+  "previews": [
+    {
+      "id": "justdid.paper",
+      "path": "paper/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Paper Style",
+      "descriptionZh": "温润纸色、山水装饰和清晰时间层级。",
+      "descriptionEn": "Warm paper tones, ink-wash details and a clear timeline.",
+      "accent": "#7c6953",
+      "order": 0
+    },
+    {
+      "id": "justdid.list",
+      "path": "list/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Minimal List Style",
+      "descriptionZh": "干净清单布局，让时间和记录内容一目了然。",
+      "descriptionEn": "A quiet list layout with clear times and focused entries.",
+      "accent": "#087961",
+      "order": 1
+    },
+    {
+      "id": "justdid.chat",
+      "path": "chat/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Chat Style",
+      "descriptionZh": "紫色气泡、头像和轻松的对话式记录。",
+      "descriptionEn": "Purple bubbles, avatars and a conversational presentation.",
+      "accent": "#7454d1",
+      "order": 2
+    },
+    {
+      "id": "justdid.week",
+      "path": "week/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Week View Style",
+      "descriptionZh": "按周浏览日期，专注当天日报与上下滑动。",
+      "descriptionEn": "Browse a week of dates and focus on one day at a time.",
+      "accent": "#365ac7",
+      "order": 3
+    },
+    {
+      "id": "justdid.scifi",
+      "path": "scifi/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Star Trail Style",
+      "descriptionZh": "星轨、深蓝轨道与带科技感的时间轴。",
+      "descriptionEn": "Orbital accents, deep blue tones and a futuristic timeline.",
+      "accent": "#087d78",
+      "order": 4
+    },
+    {
+      "id": "justdid.iphone",
+      "path": "iphone/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "iOS-inspired Style",
+      "descriptionZh": "系统蓝、简洁分组和克制圆角。非 Apple 官方主题。",
+      "descriptionEn": "System blue and restrained, grouped layouts. Not affiliated with Apple.",
+      "accent": "#0066cd",
+      "order": 5
+    },
+    {
+      "id": "justdid.tech",
+      "path": "tech/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Technology Style",
+      "descriptionZh": "现代蓝紫冷光、数字线条与精细时间层级。",
+      "descriptionEn": "Cool blue-violet accents, digital lines and a precise timeline.",
+      "accent": "#6653d7",
+      "order": 6
+    },
+    {
+      "id": "justdid.cyberpunk",
+      "path": "cyberpunk/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Cyberpunk Style",
+      "descriptionZh": "黑黄工业警示色，方正布局与鲜明状态。",
+      "descriptionEn": "Black-and-yellow industrial accents and crisp geometric layouts.",
+      "accent": "#8a7300",
+      "order": 7
+    },
+    {
+      "id": "zhouyp001.green-chat",
+      "path": "green-chat/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Green Chat Style",
+      "descriptionZh": "清爽灰色界面，原创绿芽头像与绿色气泡。",
+      "descriptionEn": "Fresh grey panels, original sprout avatars and green bubbles.",
+      "accent": "#268747",
+      "order": 8
+    }
+  ]
+}

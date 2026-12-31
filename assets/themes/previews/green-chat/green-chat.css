@@ -1,0 +1,136 @@
+/* 绿聊风格：仅原型，宿主可用的标题+副标题顺序是默认。 */
+.jd-phone[data-look="green-chat"]{
+  --paper:light-dark(#EDEDED,#171717);
+  --sheet:light-dark(#FFFFFF,#242424);
+  --low:light-dark(#F7F7F7,#202020);
+  --main:light-dark(#176B3A,#91D7A1);
+  --onmain:light-dark(#FFFFFF,#14321D);
+  --ink:light-dark(#1B1B1B,#F0F0F0);
+  --sub:light-dark(#626761,#BCBCBC);
+  --quiet:light-dark(#777E78,#A1A1A1);
+  --line:light-dark(#D9DEDA,#393D39);
+  --accent-soft:light-dark(#E0EDD9,#334039);
+  --tint:light-dark(#DDE7DD,#334039);
+  --tinted:light-dark(#29372D,#EDF4EE);
+  --weak:light-dark(#DDE7DD,#334039);
+  --weakink:light-dark(#29372D,#EDF4EE);
+  --tile:light-dark(#EFF4ED,#303831);
+  --outline-jd:light-dark(#7E9583,#81978A);
+  --connected:light-dark(#176B3A,#91D7A1);
+  --bubble-synced:light-dark(#D5EECB,#2F5A40);
+  --bubble-synced-fg:light-dark(#192E17,#F1FAEE);
+  --bubble-pending:light-dark(#95EC69,#285D3D);
+  --bubble-pending-fg:light-dark(#142A0F,#FFFFFF);
+  --text-size:16px;
+  --entry-gap:14px;
+  --gutter:12px;
+  --ui-font:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+}
+.jd-phone .journal-header {
+  display:flex;align-items:center;gap:0;
+  padding:7px 8px;background:var(--low);border-bottom:1px solid var(--line);
+  min-height:63px;
+}
+.jd-phone .journal-title {
+  flex:1;min-width:0;display:flex;gap:8px;align-items:center;
+  margin:0;
+}
+.brand-avatar{width:40px;height:40px;border-radius:8px;flex:none;display:block}
+.brand-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.jd-phone .journal-title h1{margin:0;font-size:18px;line-height:23px;font-weight:650;white-space:nowrap;letter-spacing:0}
+.jd-phone #jd-status{font-size:11px;line-height:14px;white-space:nowrap;gap:5px;margin:0;color:var(--sub)}
+.jd-phone #jd-status::before{width:6px;height:6px;box-shadow:none;margin:0;flex:none;background:var(--quiet)}
+.jd-phone:has(.connection-row.online) #jd-status{color:var(--connected)}
+.jd-phone:has(.connection-row.online) #jd-status::before{background:var(--connected)}
+.jd-phone .journal-header .connection-row{flex:none;display:flex;min-height:48px;gap:0}
+.jd-phone .journal-header :is(#jd-connect,#jd-push,#jd-calendar,#jd-manage){
+  width:48px;height:48px;min-width:48px;padding:0;margin:0;flex:none;
+  color:var(--ink);background:transparent;border-radius:9px;
+}
+.jd-phone .journal-header :is(#jd-connect,#jd-push,#jd-calendar,#jd-manage) svg{width:21px;height:21px;stroke-width:1.8}
+.jd-phone #jd-connect span{display:none}
+.jd-phone .journal-header .connection-row.online #jd-connect{color:var(--connected)}
+.jd-phone .journal-header #jd-push{color:var(--main)}
+.jd-phone .journal-header #jd-push:disabled{opacity:.48}
+.jd-phone .journal-header button:enabled:hover{background:var(--accent-soft)}
+.jd-phone .journal-body{background:var(--paper)}
+.jd-phone .jd-feed{mask-image:none}
+.jd-phone #jd-days{min-height:100%;justify-content:flex-start;padding:0 12px 19px}
+.jd-phone .journal-day+.journal-day{margin-top:14px}
+.jd-phone .journal-day .jd-day{
+  width:100%;height:47px;justify-content:center;gap:5px;
+  margin:0;padding:0;font-size:12px;line-height:18px;
+  font-weight:500;background:transparent;color:var(--sub);
+}
+.jd-phone .journal-day .jd-day:hover{background:transparent;color:var(--main)}
+.jd-phone .journal-day.current .jd-day{color:var(--sub);font-weight:600}
+.jd-phone .journal-day .jd-day .weekday{color:inherit;font-weight:400}
+.jd-phone .journal-day .jd-day::after,.jd-phone .jd-day .chevron,.jd-phone .journal-line::before,.jd-phone .journal-line .track{display:none}
+.jd-phone .journal-line{
+  display:grid;grid-template-columns:minmax(0,1fr) 34px;
+  align-items:start;gap:4px 8px;padding:0 0 0 20px;
+  --bubble:var(--bubble-synced);--bubble-ink:var(--bubble-synced-fg);
+}
+.jd-phone .journal-line.pending{--bubble:var(--bubble-pending);--bubble-ink:var(--bubble-pending-fg)}
+.jd-phone .journal-line+.journal-line{margin-top:var(--entry-gap)}
+.jd-phone .journal-line .journal-copy,.jd-phone .journal-line:not(.pending) .journal-copy{
+  grid-column:1;grid-row:1;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-end;
+}
+.jd-phone .journal-line .jd-entry{
+  max-width:100%;width:fit-content;min-width:0;position:relative;
+  padding:10px 12px;color:var(--bubble-ink);background:var(--bubble);
+  font-size:var(--text-size);line-height:1.55;font-weight:400;
+  border-radius:8px 3px 8px 8px;letter-spacing:.05px;
+  overflow-wrap:anywhere;white-space:pre-wrap;word-break:normal;
+}
+.jd-phone .journal-line .jd-entry+.jd-entry{margin-top:5px}
+.jd-phone .entry-avatar{grid-column:2;grid-row:1;width:34px;height:34px;border-radius:6px;display:block;align-self:start}
+.jd-phone .chat-meta{
+  grid-column:1;grid-row:2;display:flex;justify-content:flex-end;align-items:center;gap:7px;min-width:0;padding-right:1px;
+}
+.jd-phone .chat-meta :is(time,small){
+  display:inline-flex;align-items:center;gap:3px;padding:0;margin:0;background:none;
+  font-size:11px;line-height:18px;font-weight:400;color:var(--sub);
+  font-variant-numeric:tabular-nums;
+}
+.jd-phone .chat-meta svg{width:13px;height:13px;stroke-width:1.8}
+.jd-phone .pending .chat-meta small{color:var(--main)}
+.jd-phone .journal-empty{text-align:center;font-size:13px;color:var(--sub);padding:0 8px 16px}
+.jd-phone #jd-today{left:50%;right:auto;transform:translateX(-50%);height:38px;padding-inline:15px;color:var(--main);background:var(--sheet);border:1px solid var(--line);box-shadow:0 2px 8px #00000012;border-radius:20px;white-space:nowrap}
+.jd-phone .composer{
+  padding:9px 12px max(10px,env(safe-area-inset-bottom));
+  gap:9px;border-top:1px solid var(--line);background:var(--low);
+}
+.jd-phone .composer #jd-text{
+  height:48px;min-height:48px;padding:11px 12px;max-height:94px;
+  color:var(--ink);background:var(--sheet);border:1px solid var(--line);
+  border-radius:6px;font-size:16px;line-height:24px;box-shadow:none;
+}
+.jd-phone .composer #jd-text:focus{border-color:var(--main);outline:1px solid var(--main);outline-offset:0}
+.jd-phone .composer #jd-record{
+  height:48px;width:69px;flex:none;border-radius:6px;padding:0;background:var(--main);color:var(--onmain);
+  font-size:15px;font-weight:600;
+}
+.jd-phone .composer #jd-record:disabled{background:var(--weak);color:var(--weakink);opacity:.74}
+.jd-phone button:focus-visible{outline:2px solid var(--main);outline-offset:-2px}
+.jd-phone .settings-page :is(.settings-link,header button){min-height:48px}
+.jd-phone .prototype-theme-note{padding:15px;color:var(--sub);font-size:13px;line-height:1.55}
+.jd-phone .prototype-theme-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.jd-phone .prototype-theme-row:last-child{border:0}
+.jd-phone .prototype-theme-row img{width:34px;height:34px;border-radius:6px}
+.jd-phone .prototype-theme-row span{flex:1}
+.jd-phone .prototype-theme-row small{color:var(--main);font-weight:500}
+.jd-phone .prototype-theme-install{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.jd-phone .prototype-theme-install button{background:var(--main);color:var(--onmain);border-radius:6px;padding:0 13px;min-height:48px}
+@media(max-width:350px){
+  .jd-phone .journal-header{padding-inline:6px}
+  .jd-phone .journal-title{gap:4px}
+  .brand-avatar{width:19px;height:19px;border-radius:4px}
+  .jd-phone .journal-title h1{font-size:14px;line-height:19px}
+  .jd-phone #jd-status{font-size:10px}
+  .jd-phone .journal-line{padding-left:12px;grid-template-columns:minmax(0,1fr) 32px;column-gap:7px}
+  .jd-phone .entry-avatar{width:32px;height:32px}
+  .jd-phone #jd-days{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

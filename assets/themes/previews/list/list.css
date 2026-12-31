@@ -1,0 +1,103 @@
+/* B · 极简清单：深色表头与按天分组的等宽时间列。 */
+.jd-phone[data-look="list"] {
+  --main: light-dark(#067454, #56e5b2);
+  --onmain: light-dark(white, #08291f);
+  --ink: light-dark(#18201f, #eff4f1);
+  --sub: light-dark(#59635f, #adb9b5);
+  --paper: light-dark(#f2f5f4, #232b29);
+  --sheet: light-dark(#fff, #171e1c);
+  --line: light-dark(#e3e8e6, #323c39);
+  --accent-soft: light-dark(#dff8ee, #174436);
+  --ledger-green: #67efb6;
+  --ledger-head: light-dark(#15231f, #0b1210);
+  --ledger-numbers: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  & .journal-header {
+    padding: 4px var(--gutter) 2px;
+    background: var(--ledger-head);
+    color: #fafefb;
+    border: 0;
+  }
+  & .journal-title h1 { font-size: 18px; font-weight: 650; color: inherit; letter-spacing: .2px; }
+  & .journal-title button { width: 40px; height: 42px; color: #eff6f3; border-radius: 6px; }
+  & .journal-title button svg { width: 19px; height: 19px; }
+  & .journal-title .ledger-mark {
+    margin-right: 9px;
+    color: var(--ledger-green);
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  & .connection-row { min-height: 36px; gap: 5px; }
+  & #jd-status { color: #c3cfca; font-size: 12px; gap: 7px; }
+  & #jd-status::before { background: #a7b6af; box-shadow: none; margin-left: 0; width: 6px; height: 6px; }
+  & .online #jd-status::before { background: var(--ledger-green); }
+  & #jd-connect { color: var(--ledger-green); font-size: 13px; border-radius: 5px; }
+  & .journal-header button:hover { background: #ffffff17; }
+  & .journal-header button:focus-visible { outline-color: var(--ledger-green); }
+  & #jd-push { height: 29px; border-radius: 5px; background: var(--ledger-green); color: #0e2a20; }
+  & #jd-push:disabled { color: #adbbb5; background: #33453e; }
+
+  & #jd-days { padding: 0 0 5px; }
+  & .journal-day + .journal-day { margin-top: 0; }
+  & .journal-day .jd-day {
+    background: var(--paper);
+    height: 31px;
+    padding: 0 var(--gutter);
+    font-size: 13px;
+    gap: 0;
+  }
+  & .journal-day .jd-day::after, & .journal-line::before, & .journal-line .track { display: none; }
+  & .jd-day .ledger-date {
+    min-width: 56px;
+    padding-right: 8px;
+    font: 700 14px/1 var(--ledger-numbers);
+    letter-spacing: -.25px;
+    text-align: start;
+  }
+  & .jd-day .weekday { color: var(--sub); font-weight: 500; }
+  & .jd-day .chevron { margin-left: 8px; width: 5px; height: 5px; border-width: 0 1px 1px 0; }
+  & .journal-day.current .jd-day { background: var(--accent-soft); color: var(--main); }
+  & .current .weekday { color: inherit; font-weight: 600; }
+  & .current .chevron { border-color: currentColor; }
+  & .journal-day .jd-day:hover { background: color-mix(in srgb, var(--main) 12%, var(--sheet)); }
+
+  & .journal-line, & .journal-line:last-child {
+    grid-template-columns: 56px minmax(0,1fr) auto;
+    gap: 0;
+    margin: 0 var(--gutter);
+    padding: calc(var(--entry-gap) / 2 + 1px) 0;
+  }
+  & .journal-line + .journal-line { border-top: 1px solid var(--line); }
+  & .journal-line .journal-copy { grid-column: 2; }
+  & .journal-copy .jd-entry, & .journal-line time {
+    line-height: calc((var(--text-size) - 1px) * 1.48);
+    letter-spacing: 0;
+  }
+  & .journal-copy .jd-entry { font-size: calc(var(--text-size) - 1px); }
+  & .journal-line time { color: var(--sub); font-family: var(--ledger-numbers); font-size: 13px; }
+  & .journal-line small {
+    padding: 0;
+    color: var(--main);
+    margin: 0 0 0 8px;
+    line-height: calc((var(--text-size) - 1px) * 1.48);
+    font-weight: 500;
+    background: none;
+  }
+  & .journal-empty { padding: 10px var(--gutter); font-size: 13px; }
+  & #jd-today { border-radius: 6px; background: var(--ledger-head); color: #fff; border: none; }
+
+  & .composer {
+    padding: 10px var(--gutter) max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    gap: 8px;
+  }
+  & .composer #jd-text { border-radius: 7px; border-color: transparent; padding-inline: 12px; }
+  & .composer #jd-text:focus { border-color: var(--main); outline: none; }
+  & .composer #jd-record {
+    border-radius: 7px;
+    padding: 0 19px;
+    background: var(--ledger-green);
+    color: #0c2b20;
+  }
+  & .composer #jd-record:disabled { color: var(--sub); background: var(--line); }
+}

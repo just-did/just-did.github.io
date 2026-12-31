@@ -1,0 +1,2 @@
+# Keep the verified catalogue byte-for-byte across Windows and Linux.
+catalog.json -text

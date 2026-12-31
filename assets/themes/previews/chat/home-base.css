@@ -1,0 +1,57 @@
+.jd-phone{
+  --paper:light-dark(#f1f5fa,#0f1924);--sheet:light-dark(#fff,#192635);--low:light-dark(#f6f9fc,#182636);
+  --main:light-dark(#24558f,#afcfff);--onmain:light-dark(#fff,#13365b);--ink:light-dark(#172637,#e2ebf5);
+  --sub:light-dark(#4d6074,#bccbdd);--line:light-dark(#cfdce9,#3a4d5e);--outline-jd:light-dark(#697e92,#879aaf);
+  --tint:light-dark(#ddeaff,#213e60);--tinted:light-dark(#153d6a,#dae9ff);--tile:light-dark(#e0e9f4,#293b4e);
+  --weak:light-dark(#e0ebf6,#2b4457);--weakink:light-dark(#2a4359,#d9e8f5);--connected:light-dark(#366450,#a0d2b7);
+  width:100%;height:100%;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 14px/20px Roboto,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif
+}
+.jd-phone *{box-sizing:border-box}
+.jd-home{height:100%;display:flex;flex-direction:column;padding:8px 14px;gap:8px}
+.jd-row{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:48px;flex-shrink:0}
+.jd-title strong{font-size:22px;font-weight:600;line-height:28px}
+:where(.jd-home,#jd-dialog) button,:where(.jd-home,#jd-dialog) select{
+  background:transparent;color:var(--main);border:0;padding:0 12px;margin:0;border-radius:30px;
+  font:500 14px/20px Roboto,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  height:40px;white-space:nowrap;letter-spacing:.1px
+}
+:where(.jd-home,#jd-dialog) button:enabled:hover{background-color:color-mix(in srgb,var(--main) 8%,transparent)}
+:where(.jd-home,#jd-dialog) button:disabled{color:color-mix(in srgb,var(--ink) 38%,transparent);cursor:default}
+.jd-phone .jd-main{background:var(--main);color:var(--onmain);min-width:58px}
+.jd-phone .jd-main:enabled:hover{background:color-mix(in srgb,var(--main) 88%,var(--onmain))}
+.jd-phone .jd-main:disabled{background:color-mix(in srgb,var(--ink) 10%,transparent);color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.jd-surface{background:var(--sheet);border:1px solid var(--line);border-radius:14px}
+.jd-sync{background:var(--low);padding:0 8px 0 10px}
+#jd-status{font-size:12px;font-weight:500;color:var(--sub);margin-right:auto}
+.jd-feed{flex:1;min-height:0;border-radius:16px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:8px 14px}
+#jd-days{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%}
+.jd-phone .jd-day{font-weight:700;color:var(--sub);width:100%;text-align:left;padding:10px 0 0;border-radius:4px;height:32px}
+.jd-time{display:flex;align-items:center;gap:6px;padding:10px 0 0;line-height:20px;color:var(--sub)}
+.jd-time:before{content:"";width:4px;height:10px;border-radius:3px;background:var(--tint)}
+.jd-time small{font-size:10px;line-height:14px;margin-left:-2px}
+.jd-entry{font-size:16px;line-height:24px;letter-spacing:.4px;padding:0 0 5px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.jd-unsent{color:var(--main)}
+.jd-editor{padding:8px 10px;flex-shrink:0;color:var(--main);font-weight:500}
+#jd-text{display:block;width:100%;height:56px;padding:15px 16px;border:1px solid var(--outline-jd);border-radius:10px;resize:none;letter-spacing:.5px;color:var(--ink);background:var(--sheet);font:400 16px/24px Roboto,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+#jd-text::placeholder{color:var(--sub)}
+#jd-text:focus{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);outline-color:var(--main)}
+.jd-shade{position:absolute;inset:0;background:rgb(0 0 0 / 60%);display:grid;place-items:center}
+#jd-dialog{width:min(calc(100% - 24px),300px);background:var(--low);border-radius:18px;padding:8px 12px;max-height:98%;overflow:auto}
+.jd-phone .jd-footer{margin-top:5px;border-top:1px solid var(--line);padding-top:4px}
+.jd-phone .jd-soft{background:var(--weak);color:var(--weakink);padding-inline:22px}
+.jd-phone .jd-soft:hover{background:var(--tint)}
+.jd-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;justify-items:center}
+.jd-grid span{font-size:11px;color:var(--sub);line-height:18px}
+.jd-phone .jd-grid button{width:100%;height:36px;padding:0;font-weight:400;display:grid;place-items:center}
+.jd-phone .jd-grid button:disabled{color:color-mix(in srgb,var(--sub) 50%,transparent)}
+.jd-phone .jd-grid b{width:32px;height:32px;background:var(--tile);color:var(--ink);font-weight:400;border-radius:8px;display:grid;place-items:center}
+.jd-phone .jd-grid [aria-current=date] b{background:var(--tint);color:var(--tinted)}
+.jd-phone .jd-grid button:hover b{background:var(--weak)}
+.jd-phone .jd-months{display:grid;grid-template-columns:repeat(3,1fr);row-gap:10px;padding:8px 0}
+.jd-phone .jd-months button{padding:0}
+#jd-dialog.jd-confirm{border-radius:28px;background:var(--tile);padding:24px;width:min(280px,92%)}
+.jd-confirm strong{font-size:24px;font-weight:400;line-height:32px}
+.jd-confirm p{color:var(--sub);margin:16px 0 24px;white-space:pre-line}
+.jd-confirm .jd-row{justify-content:flex-end}
+#jd-toast{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);width:max-content;border-radius:24px;padding:10px 16px;font-size:13px;background:var(--ink);color:var(--sheet);pointer-events:none}
+@media(max-width:340px){:where(.jd-home,#jd-dialog) button{padding-inline:8px}.jd-home{padding-inline:10px}.jd-title strong{font-size:20px}}

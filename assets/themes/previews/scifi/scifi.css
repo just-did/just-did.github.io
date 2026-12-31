@@ -1,0 +1,77 @@
+/* 星轨日志：一条时间轨道，一个独立的设备连接栏。界面不依赖网络或字体下载。 */
+.jd-phone {
+  --ui-font: "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono: "Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --paper: light-dark(#f2f6f6,#101923); --sheet: light-dark(#fbfdfd,#15212d); --low: var(--paper);
+  --ink: light-dark(#172e37,#e2edf1); --sub: light-dark(#435d68,#aec3cb);
+  --line: light-dark(#c2d1d5,#334952); --main: light-dark(#006961,#7ce5d6); --onmain:light-dark(#fff,#073531);
+  --weak:light-dark(#dae7e6,#273b42); --weakink:var(--ink); --tile:var(--weak);
+  --accent-line: light-dark(#99c5bf,#4c7877); --tint: light-dark(#d9f0ea,#224a47); --tinted:var(--ink);
+  --accent-soft:var(--tint); --connected:var(--main); --quiet: light-dark(#67818a,#90a7b2);
+  --violet:light-dark(#5d548b,#beb3ed); --gutter:clamp(13px,4.2vw,18px);
+  --entry-gap:14px;
+}
+.jd-home{background:var(--paper);padding:0}
+/* 标题与所有主页操作固定同一行。状态和重扫共用一个入口，避免连接前后标题位移。 */
+.journal-header{padding:0;position:relative;isolation:isolate;overflow:hidden;color:#eaf6f3;border-bottom:2px solid #3b5666;background:radial-gradient(ellipse at 72% 155%,#33516c 0,transparent 72%),linear-gradient(117deg,#11252f,#182b40 68%,#27354a)}
+.journal-header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,#76dacf 0 14%,#507980 14% 31%,#394c63 31% 100%);pointer-events:none}
+.jd-phone[data-look="scifi"] .journal-title{margin:0;padding:4px 8px 2px 12px;display:grid;grid-template-columns:minmax(0,1fr) 128px 40px 40px;align-items:center;gap:2px;position:relative;z-index:1;height:52px}
+.jd-phone[data-look="scifi"] .journal-title h1{white-space:nowrap;font:650 20px/1.35 var(--ui-font);letter-spacing:.1px;color:#f0f8f7;margin:0;align-self:center;width:max-content;max-width:100%;grid-column:1}
+.jd-phone[data-look="scifi"] .journal-title #jd-calendar,.jd-phone[data-look="scifi"] .journal-title #jd-manage{color:#e6f1f6;height:44px;width:40px;border-radius:8px;justify-self:center;min-width:0}
+.jd-phone[data-look="scifi"] .journal-title button:enabled:hover{background:#6c93a330}
+.jd-phone[data-look="scifi"] .journal-title .connection-row{display:flex;gap:4px;flex:none;align-items:center;width:100%;min-width:0;min-height:0;margin:0;padding:0;background:none;border:0}
+.jd-phone[data-look="scifi"] .journal-title .connection-row #jd-connect{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;width:auto;height:44px;min-height:44px;padding:0 3px;margin:0;gap:4px;border-radius:6px;border:0;background:transparent;color:#c4ebe5;text-align:left;font-family:var(--ui-font)}
+.jd-phone[data-look="scifi"] .journal-title .connection-row #jd-connect svg{display:block;flex:none;width:18px;height:18px;stroke-width:1.65}
+/* 与 08 一致：同一个扫码入口切换文字；在线时只显示扫描图标和已连接。 */
+.jd-phone[data-look="scifi"] .journal-title #jd-status{display:inline-flex;align-items:center;color:inherit;margin:0;font:550 12px/16px var(--ui-font);white-space:nowrap}
+.jd-phone[data-look="scifi"] .journal-title #jd-status::before{display:none;content:none}
+.jd-phone[data-look="scifi"] .journal-title .online #jd-connect{color:#a9e9d9}
+.jd-phone[data-look="scifi"] .journal-title #jd-push{position:relative;flex:none;width:36px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:6px;background:transparent;color:#e6f1f6;font-size:0;gap:0}
+.jd-phone[data-look="scifi"] .journal-title #jd-push svg{width:21px;height:21px;stroke-width:1.75}
+.jd-phone[data-look="scifi"] .journal-title #jd-push:disabled{opacity:.48}
+.jd-phone[data-look="scifi"] .journal-title .connection-row:not(.online) #jd-connect{justify-content:flex-end;padding-inline:0 8px}
+.jd-phone[data-look="scifi"] .journal-title button:focus-visible{outline-color:#b2efe3}
+
+.sf-visual{position:relative;height:43px;overflow:hidden;pointer-events:none;background:linear-gradient(175deg,transparent 55%,#78b4b015 56%,transparent 57%),linear-gradient(175deg,transparent 77%,#78b4b015 78%,transparent 79%)}
+.jd-home .sf-orbit{position:absolute;right:8px;top:-6px;width:160px;height:60px;object-fit:contain;opacity:.94;pointer-events:none}
+.sf-visual::before{content:"";position:absolute;left:12px;bottom:12px;width:42%;height:14px;border-left:1px solid #78b4b070;border-bottom:1px solid #78b4b060;transform:skewX(-30deg);opacity:.6}
+@media(max-width:350px){.jd-phone[data-look="scifi"] .journal-title{grid-template-columns:minmax(0,1fr) 118px 36px 36px;padding:4px 6px 2px 10px;gap:1px}.jd-phone[data-look="scifi"] .journal-title h1{font-size:17px;letter-spacing:0}.jd-phone[data-look="scifi"] .journal-title #jd-calendar,.jd-phone[data-look="scifi"] .journal-title #jd-manage{width:36px}.jd-phone[data-look="scifi"] .journal-title .connection-row{gap:3px}.jd-phone[data-look="scifi"] .journal-title .connection-row #jd-connect{gap:3px;padding-inline:2px}.jd-phone[data-look="scifi"] .journal-title .connection-row #jd-connect svg{width:15px;height:15px}.jd-phone[data-look="scifi"] .journal-title #jd-push{width:32px}}
+
+.journal-body,#jd-feed{background:var(--paper)}
+#jd-days{padding:5px var(--gutter) 19px}
+.journal-day+.journal-day{margin-top:14px}
+.jd-phone .journal-day .jd-day,.jd-phone .journal-day .jd-day:hover{background:transparent;gap:8px;height:44px;color:var(--ink);font-weight:680;font-size:16px}
+.jd-phone .journal-day.current .jd-day{color:var(--main)}
+.journal-day .jd-day::before{content:"";width:8px;height:8px;border:1.5px solid var(--quiet);transform:rotate(45deg);margin-inline:1px 3px}
+.journal-day.current .jd-day::before{border-color:var(--main);background:var(--main)}
+.journal-day .jd-day::after{height:1px;background:var(--line)}
+.journal-day .weekday{font-size:12px}
+.journal-line{grid-template-columns:48px minmax(0,1fr);grid-template-rows:min-content auto;gap:0 12px;padding:8px 1px max(10px,var(--entry-gap));align-items:start}
+.journal-line:last-child{padding-bottom:5px}
+.journal-line:not(:last-child)::before{content:none}
+.journal-line time{grid-area:1/1;white-space:nowrap;font:600 13px/1.75 var(--mono);letter-spacing:.25px;color:var(--violet)}
+.journal-line.pending{min-height:55px}
+.journal-line small{position:absolute;top:31px;left:1px;margin:0;padding:0;color:var(--main);background:transparent;line-height:17px;font-size:11px}
+.journal-line .track{position:absolute;left:49px;top:12px;bottom:-8px;width:1px;background:var(--line)}
+.journal-line:last-child .track{bottom:7px}
+.journal-line .track::before{position:absolute;top:3px;left:-2px;margin:0;width:5px;height:5px;background:var(--quiet);box-shadow:0 0 0 2px var(--paper)}
+.journal-line.pending .track::before{background:var(--main)}
+.journal-line .journal-copy,.journal-line:not(.pending) .journal-copy{grid-area:1/2/3/3;min-width:0}
+.journal-line .jd-entry{line-height:1.64;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.12px}
+.journal-line .jd-entry+.jd-entry{margin-top:7px}
+#jd-today{border-radius:8px;box-shadow:0 2px 8px #182e3915}
+.composer{background:var(--sheet);padding:10px var(--gutter) max(12px,env(safe-area-inset-bottom));gap:8px}
+.composer #jd-text{border-radius:8px;background:var(--paper);padding:10px 12px}
+.composer #jd-record{border-radius:8px;font-weight:650;padding:0 17px}
+.composer #jd-record:disabled{color:var(--sub);background:var(--weak)}
+.jd-phone #jd-dialog,.jd-phone #jd-dialog.jd-confirm,.migration-page .mg-dialog,.settings-page .settings-dialog{border-radius:12px;background:var(--sheet);border:1px solid var(--accent-line)}
+#jd-dialog .jd-grid b,#jd-dialog .jd-soft{border-radius:7px}
+.settings-page section,.migration-page :is(.mg-summary,.mg-package,.mg-empty){border-radius:8px}
+.settings-page header,.migration-page .mg-title{border-bottom:1px solid var(--line);margin-bottom:10px}
+.migration-page .mg-number{font-family:var(--mono);border-radius:7px}
+.settings-page .settings-modes{border-radius:7px}
+.settings-page .settings-modes button{border-radius:5px}
+:where(.jd-phone) :is(button,select):focus-visible{outline:2px solid var(--main);outline-offset:-2px}
+.journal-title button:focus-visible{outline-color:#b2efe3}
+@media(max-width:350px){.jd-day .weekday{font-size:11px}.journal-line{grid-template-columns:45px minmax(0,1fr);column-gap:10px}.journal-line .track{left:45px}.composer #jd-record{padding:0 14px}}
+@media (forced-colors:active){.sf-orbit{display:none}.journal-title,.journal-title h1,#jd-calendar,#jd-manage{color:CanvasText}.journal-line .track{background:CanvasText}.journal-day .jd-day::before{border-color:ButtonText}}
