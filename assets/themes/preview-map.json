@@ -3,8 +3,8 @@
   "catalogSource": {
     "repository": "just-did/just-did-theme-registry",
     "ref": "release-state",
-    "commit": "9430dd523068780c83c76de36f0c1f31d2603de4",
-    "sha256": "5a0ef990341f64fd21e08282c7e009c6b6239781ca4bc1633b2e2376f8d50a1d"
+    "commit": "10ee8f9b745e14d748f033ac28571cd61ee5e92b",
+    "sha256": "d5eedc18abc6ae39c7fce2b2b1a97aa87c90eb78c61953f59c9cbdb72263bfdf"
   },
   "previews": [
     {
@@ -86,6 +86,16 @@
       "descriptionEn": "Black-and-yellow industrial accents and crisp geometric layouts.",
       "accent": "#8a7300",
       "order": 7
+    },
+    {
+      "id": "justdid.line",
+      "path": "line/index.html",
+      "previewVersion": "1.0.0",
+      "nameEn": "Line Style",
+      "descriptionZh": "原创线描、柔和线条与时间列，注重长文阅读的编辑式排版。",
+      "descriptionEn": "Original contour art, fine rules and a clear timeline for readable long diary entries.",
+      "accent": "#66734D",
+      "order": 8
     },
     {
       "id": "zhouyp001.green-chat",

@@ -1,7 +1,7 @@
-/* Common fixed native-page demonstration for all nine design copies. */
+/* Common fixed native-page demonstration for all theme design copies. */
 (() => {
   'use strict';
-  const themes = Object.freeze({"paper":"纸页风格","list":"极简清单风格","chat":"对话风格","week":"周视图风格","scifi":"星轨科幻风格","iphone":"iOS 风格","tech":"科技风格","cyberpunk":"赛博朋克风格","green-chat":"绿聊风格"});
+  const themes = Object.freeze({"paper":"纸页风格","list":"极简清单风格","chat":"对话风格","week":"周视图风格","scifi":"星轨科幻风格","iphone":"iOS 风格","tech":"科技风格","cyberpunk":"赛博朋克风格","green-chat":"绿聊风格","line":"线条风格"});
   window.renderPrototypeThemes = function(container,api) {
     const page=document.createElement('div');
     page.className='settings-page';

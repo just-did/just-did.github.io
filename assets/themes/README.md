@@ -4,15 +4,15 @@
 
 ## 目录和来源
 
-- `catalog.json`：来自 [JustDid Registry 正式目录](https://github.com/just-did/just-did-theme-registry/blob/release-state/catalog.json) 的原字节快照。commit `9430dd523068780c83c76de36f0c1f31d2603de4`；SHA-256 `5a0ef990341f64fd21e08282c7e009c6b6239781ca4bc1633b2e2376f8d50a1d`。当前九项正式 v1.0.0 记录均为已发布状态。
+- `catalog.json`：来自 [JustDid Registry 正式目录](https://github.com/just-did/just-did-theme-registry/blob/release-state/catalog.json) 的原字节快照。commit `10ee8f9b745e14d748f033ac28571cd61ee5e92b`；SHA-256 `d5eedc18abc6ae39c7fce2b2b1a97aa87c90eb78c61953f59c9cbdb72263bfdf`。当前十项正式 v1.0.0 记录均为已发布状态。
 - `preview-map.json`：主题 ID、门户预览路径、对应正式版本、排序、外层中英文名称/简介和点缀色。正式版本不匹配时不展示过期交互预览；未收录主题不可进入预览列表。
-- `previews/`：原 JustDid 手机 UI 设计原型 03–10 的公开展示副本，以及社区绿聊主版原型的公开副本。保留原设计资源、视觉主体、合成日报和模拟交互，不包含原 01、内置 V1 下载项、绿聊未实现的左顶栏、测试报告、真实用户日报、APK 和 .jdtheme。
+- `previews/`：原 JustDid 手机 UI 设计原型 03–10 的公开展示副本，以及官方线条和社区绿聊视觉原型的公开副本。保留原设计资源、视觉主体、合成日报和模拟交互，不包含原 01、内置 V1 下载项、绿聊未实现的左顶栏、测试报告、真实用户日报、APK 和 .jdtheme。
 - `previews/shared/`：合成日报、公开演示样式及安全 iframe 通讯。统一替换历史隐私正文和主题管理为演示说明，避免模拟界面直接安装、读取文件或调用实际服务。
 - `../css/themes.css`、`../js/themes-market.js`：门户专用样式、目录校验、交互预览及放大/对比逻辑。
 
 ## 许可与素材
 
-官方八套主题仓（Apache-2.0）分别为：
+官方九套主题仓（Apache-2.0）分别为：
 [jdat-paper-style](https://github.com/just-did/jdat-paper-style)、
 [jdat-minimal-list-style](https://github.com/just-did/jdat-minimal-list-style)、
 [jdat-chat-style](https://github.com/just-did/jdat-chat-style)、
@@ -20,10 +20,11 @@
 [jdat-sci-fi-style](https://github.com/just-did/jdat-sci-fi-style)、
 [jdat-ios-style](https://github.com/just-did/jdat-ios-style)、
 [jdat-tech-style](https://github.com/just-did/jdat-tech-style)、
-[jdat-cyberpunk-style](https://github.com/just-did/jdat-cyberpunk-style)。
+[jdat-cyberpunk-style](https://github.com/just-did/jdat-cyberpunk-style)、
+[jdat-line-style](https://github.com/just-did/jdat-line-style)。
 社区绿聊来自 [zhouyp001/jdat-green-chat-style](https://github.com/zhouyp001/jdat-green-chat-style)（Apache-2.0），使用原创绿芽头像。
 
-门户中的 HTML 预览来自 JustDid 原 UI 预览工程及该作者确认公开的绿聊视觉原型；按 Apache-2.0 许可体系维护，保留正式主题仓的 LICENSE/NOTICE 来源链接。iOS 风格不是 Apple 官方主题，且无关联；没有使用微信标志或个人头像。预览使用同一组合成数据，公开资源不包含第三方账户、真实记录或签名凭据。
+门户中的 HTML 预览来自 JustDid 原 UI 预览工程及该作者确认公开的线条和绿聊视觉原型；按 Apache-2.0 许可体系维护，保留正式主题仓的 LICENSE/NOTICE 来源链接。iOS 风格不是 Apple 官方主题，且无关联；没有使用微信标志或个人头像。预览使用同一组合成数据，公开资源不包含第三方账户、真实记录或签名凭据。
 
 ## 更新方式
 
