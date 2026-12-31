@@ -4,7 +4,7 @@
 
 ## 目录和来源
 
-- `catalog.json`：来自 [JustDid Registry 正式目录](https://github.com/just-did/just-did-theme-registry/blob/release-state/catalog.json) 的原字节快照。commit `10ee8f9b745e14d748f033ac28571cd61ee5e92b`；SHA-256 `d5eedc18abc6ae39c7fce2b2b1a97aa87c90eb78c61953f59c9cbdb72263bfdf`。当前十项正式 v1.0.0 记录均为已发布状态。
+- `catalog.json`：来自 [JustDid Registry 正式目录](https://github.com/just-did/just-did-theme-registry/blob/release-state/catalog.json) 的原字节快照。commit `1b000b6fcaca4173d5382bb3a98ea43dec3f211b`；SHA-256 `f2f69b73cb3631e8531b633541ab97efc8ab7217e5303f8446a7a52e1d9f57ab`。当前十项正式记录均为已发布状态，其中极简清单和星轨科幻为 v1.0.1，其余八套为 v1.0.0。
 - `preview-map.json`：主题 ID、门户预览路径、对应正式版本、排序、外层中英文名称/简介和点缀色。正式版本不匹配时不展示过期交互预览；未收录主题不可进入预览列表。
 - `previews/`：原 JustDid 手机 UI 设计原型 03–10 的公开展示副本，以及官方线条和社区绿聊视觉原型的公开副本。保留原设计资源、视觉主体、合成日报和模拟交互，不包含原 01、内置 V1 下载项、绿聊未实现的左顶栏、测试报告、真实用户日报、APK 和 .jdtheme。
 - `previews/shared/`：合成日报、公开演示样式及安全 iframe 通讯。统一替换历史隐私正文和主题管理为演示说明，避免模拟界面直接安装、读取文件或调用实际服务。

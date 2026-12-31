@@ -3,8 +3,8 @@
   "catalogSource": {
     "repository": "just-did/just-did-theme-registry",
     "ref": "release-state",
-    "commit": "10ee8f9b745e14d748f033ac28571cd61ee5e92b",
-    "sha256": "d5eedc18abc6ae39c7fce2b2b1a97aa87c90eb78c61953f59c9cbdb72263bfdf"
+    "commit": "1b000b6fcaca4173d5382bb3a98ea43dec3f211b",
+    "sha256": "f2f69b73cb3631e8531b633541ab97efc8ab7217e5303f8446a7a52e1d9f57ab"
   },
   "previews": [
     {
@@ -20,7 +20,7 @@
     {
       "id": "justdid.list",
       "path": "list/index.html",
-      "previewVersion": "1.0.0",
+      "previewVersion": "1.0.1",
       "nameEn": "Minimal List Style",
       "descriptionZh": "干净清单布局，让时间和记录内容一目了然。",
       "descriptionEn": "A quiet list layout with clear times and focused entries.",
@@ -50,7 +50,7 @@
     {
       "id": "justdid.scifi",
       "path": "scifi/index.html",
-      "previewVersion": "1.0.0",
+      "previewVersion": "1.0.1",
       "nameEn": "Star Trail Style",
       "descriptionZh": "星轨、深蓝轨道与带科技感的时间轴。",
       "descriptionEn": "Orbital accents, deep blue tones and a futuristic timeline.",

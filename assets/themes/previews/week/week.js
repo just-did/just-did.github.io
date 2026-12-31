@@ -27,7 +27,7 @@
     return true;
   }
 
-  // 仅在周条和日期提示区域处理上下滑动，正文保留原生滚动。
+  // 日报区手势：原生物理滚动优先，边界上滑查看较新，下滑查看更早。
   // 移动超过阈值才切换；普通点按仍走日期按钮原有 click。
   function bindDayGestures(area, state) {
     const edge = dir => dir < 0
@@ -41,7 +41,7 @@
       const dx=x-g.x,dy=y-g.y;
       if (g.selected!==state.selected || Math.abs(dy)<55 || Math.abs(dy)<Math.abs(dx)*1.5) return;
       const dir=dy<0?-1:1;
-      if ((dir<0?g.bottom:g.top) && edge(dir)) moveDay(state,dir);
+      if ((dir<0?g.bottom:g.top) && edge(dir)) moveDay(state,-dir);
     };
     area.addEventListener('touchstart',e=>{
       if (e.touches.length===1) {const t=e.touches[0];begin(t.identifier,t.clientX,t.clientY);} else gesture=null;
@@ -50,7 +50,7 @@
     area.addEventListener('touchcancel',()=>{gesture=null;},{passive:true});
     area.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)begin(e.pointerId,e.clientX,e.clientY);});
     window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')finish(e.pointerId,e.clientX,e.clientY);});
-    window.addEventListener('pointercancel',()=>{gesture=null;});
+    window.addEventListener('pointercancel',e=>{if(e.pointerType==='mouse')gesture=null;});
     area.addEventListener('wheel',e=>{
       if(e.ctrlKey || Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
       const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?area.clientHeight:1);
@@ -61,7 +61,7 @@
       e.preventDefault();
       if(wheelTaken)return;
       wheelSum+=delta;
-      if(Math.abs(wheelSum)>=40){wheelTaken=true;moveDay(state,dir);}
+      if(Math.abs(wheelSum)>=40){wheelTaken=true;moveDay(state,-dir);}
     },{passive:false});
   }
 
@@ -123,8 +123,8 @@
         <div class="week-date-area">
           <div class="week-strip" role="group" aria-label="选择一天" aria-describedby="week-swipe-hint"></div>
           <div class="week-swipe-guide" id="week-swipe-hint">
-            <span class="week-swipe-earlier">↑ 日报上滑更早</span><i aria-hidden="true"></i>
-            <span class="week-swipe-later">↓ 日报下滑较新</span>
+            <span class="week-swipe-later">↑ 日报上滑较新</span><i aria-hidden="true"></i>
+            <span class="week-swipe-earlier">↓ 日报下滑更早</span>
           </div>
         </div>`;
       // 在周历上方画一道日落，保留标题和操作区的净空。
