@@ -9,6 +9,7 @@
   --line: light-dark(#e3e8e6, #323c39);
   --accent-soft: light-dark(#dff8ee, #174436);
   --ledger-green: #67efb6;
+  --ledger-time-column: 56px;
   --ledger-head: light-dark(#15231f, #0b1210);
   --ledger-numbers: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
@@ -62,7 +63,7 @@
   & .journal-day .jd-day:hover { background: color-mix(in srgb, var(--main) 12%, var(--sheet)); }
 
   & .journal-line, & .journal-line:last-child {
-    grid-template-columns: 56px minmax(0,1fr) auto;
+    grid-template-columns: var(--ledger-time-column) minmax(0,1fr) auto;
     gap: 0;
     margin: 0 var(--gutter);
     padding: calc(var(--entry-gap) / 2 + 1px) 0;
@@ -83,7 +84,7 @@
     font-weight: 500;
     background: none;
   }
-  & .journal-empty { padding: 10px var(--gutter); font-size: 13px; }
+  & .journal-empty { padding: 10px var(--gutter); padding-left: calc(var(--gutter) + var(--ledger-time-column)); font-size: 13px; }
   & #jd-today { border-radius: 6px; background: var(--ledger-head); color: #fff; border: none; }
 
   & .composer {

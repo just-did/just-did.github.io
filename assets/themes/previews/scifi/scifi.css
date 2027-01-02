@@ -9,7 +9,7 @@
   --accent-line: light-dark(#99c5bf,#4c7877); --tint: light-dark(#d9f0ea,#224a47); --tinted:var(--ink);
   --accent-soft:var(--tint); --connected:var(--main); --quiet: light-dark(#67818a,#90a7b2);
   --violet:light-dark(#5d548b,#beb3ed); --gutter:clamp(13px,4.2vw,18px);
-  --entry-gap:14px;
+  --entry-gap:14px;--scifi-time-column:48px;--scifi-track-gap:12px;--scifi-entry-edge:1px;
 }
 .jd-home{background:var(--paper);padding:0}
 /* 标题与所有主页操作固定同一行。状态和重扫共用一个入口，避免连接前后标题位移。 */
@@ -46,7 +46,7 @@
 .journal-day.current .jd-day::before{border-color:var(--main);background:var(--main)}
 .journal-day .jd-day::after{height:1px;background:var(--line)}
 .journal-day .weekday{font-size:12px}
-.journal-line{grid-template-columns:48px minmax(0,1fr);grid-template-rows:min-content auto;gap:0 12px;padding:8px 1px max(10px,var(--entry-gap));align-items:start}
+.journal-line{grid-template-columns:var(--scifi-time-column) minmax(0,1fr);grid-template-rows:min-content auto;gap:0 var(--scifi-track-gap);padding:8px var(--scifi-entry-edge) max(10px,var(--entry-gap));align-items:start}
 .journal-line:last-child{padding-bottom:5px}
 .journal-line:not(:last-child)::before{content:none}
 .journal-line time{grid-area:1/1;white-space:nowrap;font:600 13px/1.75 var(--mono);letter-spacing:.25px;color:var(--violet)}
@@ -59,6 +59,7 @@
 .journal-line .journal-copy,.journal-line:not(.pending) .journal-copy{grid-area:1/2/3/3;min-width:0}
 .journal-line .jd-entry{line-height:1.64;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.12px}
 .journal-line .jd-entry+.jd-entry{margin-top:7px}
+.journal-empty{padding-left:calc(var(--scifi-entry-edge) + var(--scifi-time-column) + var(--scifi-track-gap))}
 #jd-today{border-radius:8px;box-shadow:0 2px 8px #182e3915}
 .composer{background:var(--sheet);padding:10px var(--gutter) max(12px,env(safe-area-inset-bottom));gap:8px}
 .composer #jd-text{border-radius:8px;background:var(--paper);padding:10px 12px}
@@ -73,5 +74,5 @@
 .settings-page .settings-modes button{border-radius:5px}
 :where(.jd-phone) :is(button,select):focus-visible{outline:2px solid var(--main);outline-offset:-2px}
 .journal-title button:focus-visible{outline-color:#b2efe3}
-@media(max-width:350px){.jd-day .weekday{font-size:11px}.journal-line{grid-template-columns:45px minmax(0,1fr);column-gap:10px}.journal-line .track{left:45px}.composer #jd-record{padding:0 14px}}
+@media(max-width:350px){.jd-day .weekday{font-size:11px}.jd-phone{--scifi-time-column:45px;--scifi-track-gap:10px}.journal-line .track{left:45px}.composer #jd-record{padding:0 14px}}
 @media (forced-colors:active){.sf-orbit{display:none}.journal-title,.journal-title h1,#jd-calendar,#jd-manage{color:CanvasText}.journal-line .track{background:CanvasText}.journal-day .jd-day::before{border-color:ButtonText}}

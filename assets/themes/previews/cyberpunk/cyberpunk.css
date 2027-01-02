@@ -9,7 +9,7 @@
   --pending:light-dark(#a02831,#ff8e91);--tile:light-dark(#daddd5,#303940);
   --accent-soft:light-dark(#eff3cb,#3b411d);--tint:var(--accent-soft);--tinted:var(--main);--accent-line:var(--line);
   --weak:light-dark(#d5d9d3,#2d363a);--weakink:var(--sub);--outline-jd:var(--quiet);
-  --cut:10px;--gutter:clamp(10px,3.6vw,16px);
+  --cut:10px;--gutter:clamp(10px,3.6vw,16px);--cyber-entry-rail:7px;--cyber-entry-inset:14px;
   --panel-shape:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
   --digital:Bahnschrift,"Cascadia Mono",Consolas,monospace;
   --ui-font:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
@@ -78,7 +78,7 @@
   --cut:9px;
   display:grid;grid-template-columns:1fr auto;grid-template-rows:min-content minmax(0,1fr);align-items:start;
   column-gap:8px;row-gap:5px;position:relative;isolation:isolate;
-  margin:0 0 7px 7px;padding:10px 12px calc(var(--entry-gap) * .55 + 5px) 14px;border:0;
+  margin:0 0 7px var(--cyber-entry-rail);padding:10px 12px calc(var(--entry-gap) * .55 + 5px) var(--cyber-entry-inset);border:0;
   color:var(--ink);background:none
 }
 .journal-line:last-child{margin-bottom:0}
@@ -106,7 +106,7 @@
 .journal-line .journal-copy,.journal-line:not(.pending) .journal-copy{grid-column:1/-1;grid-row:2;min-width:0;max-width:100%}
 .journal-line .jd-entry{font:400 var(--text-size)/1.58 var(--ui-font);color:var(--ink);letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-width:100%}
 .journal-line .jd-entry+.jd-entry{margin-top:6px}
-.journal-empty{padding:12px;color:var(--sub);background:var(--sheet);border-left:2px solid var(--line)}
+.journal-empty{padding:12px;color:var(--sub);background:var(--sheet);border-left:2px solid var(--line);padding-left:calc(var(--cyber-entry-rail) + var(--cyber-entry-inset) - 2px)}
 #jd-today{right:var(--gutter);height:42px;padding-inline:12px;background:var(--sheet);color:var(--main);border:1px solid var(--line);border-radius:0}
 .composer{
   position:relative;gap:8px;padding:10px var(--gutter) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--sheet)
@@ -172,7 +172,7 @@
   .journal-title .connection-row #jd-connect{gap:3px;padding-inline:1px}
   .journal-title .connection-row #jd-push{width:34px}
   .journal-title>:is(#jd-calendar,#jd-manage){width:36px}
-  .journal-line,.journal-line:last-child{padding-inline:11px}
+  .jd-phone{--cyber-entry-inset:11px}.journal-line,.journal-line:last-child{padding-right:11px}
   .jd-phone .journal-day.current .jd-day{padding-inline:12px;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.jd-phone *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

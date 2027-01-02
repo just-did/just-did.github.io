@@ -11,7 +11,7 @@ body{background:light-dark(#ECECE8,#10120F)}
   --weak:light-dark(#EDEEE8,#292E24);--weakink:light-dark(#818577,#AAB09D);--tile:light-dark(#EBEDE4,#2B3025);
   --connected:light-dark(#5C7442,#B6C98E);
   --day-line:light-dark(#464940,#BFC5B3);--day-ink:light-dark(#24241F,#EDEEE6);--day-sub:light-dark(#60645A,#B9BDAF);--day-accent:light-dark(#6D7B53,#B3C397);
-  --text-size:15.5px;--entry-gap:12px;--gutter:16px;--time-column:67px;
+  --text-size:15.5px;--entry-gap:12px;--gutter:16px;--time-column:67px;--line-body-inset:13px;
   --ui-font:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
 }
 .jd-phone[data-look="line"] .journal-header{
@@ -85,7 +85,7 @@ html[data-theme="dark"] .line-art-dark{display:block}
 }
 .jd-phone .journal-line.pending .line-entry-meta small{color:var(--accent);font-weight:600}
 .jd-phone .journal-line .journal-copy,.jd-phone .journal-line:not(.pending) .journal-copy{
-  grid-column:2;grid-row:1;min-width:0;padding:12px 0 14px 13px;align-self:stretch
+  grid-column:2;grid-row:1;min-width:0;padding:12px 0 14px var(--line-body-inset);align-self:stretch
 }
 .jd-phone .journal-line .jd-entry{
   min-width:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
@@ -93,7 +93,7 @@ html[data-theme="dark"] .line-art-dark{display:block}
   font-weight:400;font-size:var(--text-size);line-height:1.625;letter-spacing:-.1px;color:var(--ink);background:transparent
 }
 .jd-phone .journal-line .jd-entry+.jd-entry{margin-top:9px}
-.jd-phone .journal-empty{border-bottom:1px solid var(--line);padding:14px 0 17px var(--time-column);font-size:13px;color:var(--sub)}
+.jd-phone .journal-empty{border-bottom:1px solid var(--line);padding:14px 0 17px calc(var(--time-column) + var(--line-body-inset));font-size:13px;color:var(--sub)}
 .jd-phone #jd-today{
   height:40px;left:50%;right:auto;transform:translateX(-50%);background:var(--sheet);color:var(--main);
   border:1px solid var(--strong-rule);border-radius:4px;box-shadow:none;font-size:13px
@@ -118,7 +118,7 @@ html[data-theme="dark"] .line-art-dark{display:block}
 .jd-phone .settings-page :is(.settings-link,header button){min-height:48px}
 .jd-phone .settings-page section{box-shadow:none;border:1px solid var(--line)}
 @media(max-width:350px){
-  .jd-phone[data-look="line"]{--gutter:12px;--time-column:58px;--text-size:15px}
+  .jd-phone[data-look="line"]{--gutter:12px;--time-column:58px;--line-body-inset:10px;--text-size:15px}
   .jd-phone[data-look="line"] .journal-header{padding-inline:6px}
   .jd-phone .journal-title{gap:4px}
   .line-brand-mark{width:19px;height:19px}
@@ -130,7 +130,6 @@ html[data-theme="dark"] .line-art-dark{display:block}
   .line-date-detail{font-size:11px}
   .line-entry-meta{padding-left:0;padding-right:8px}
   .jd-phone .line-entry-meta time{font-size:13.5px}
-  .jd-phone .journal-line .journal-copy,.jd-phone .journal-line:not(.pending) .journal-copy{padding-left:10px}
   .jd-phone .composer{gap:9px}
   .jd-phone .composer #jd-record{width:62px}
 }
