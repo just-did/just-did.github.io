@@ -70,8 +70,10 @@
         if (previous?.time !== note.time || previous.pending !== note.pending) {
           const line = make('div', 'journal-line' + (note.pending ? ' pending' : ''));
           copy = make('div', 'journal-copy');
-          line.append(make('time', '', note.time), make('span', 'track'), copy);
-          if (note.pending) line.append(make('small', '', '未同步'));
+          const timeColumn = make('div', 'ledger-time-status');
+          timeColumn.append(make('time', '', note.time));
+          if (note.pending) timeColumn.append(make('small', '', '未同步'));
+          line.append(timeColumn, copy);
           group.append(line);
         }
         copy.append(make('div', 'jd-entry', note.text));

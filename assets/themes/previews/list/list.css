@@ -63,11 +63,13 @@
   & .journal-day .jd-day:hover { background: color-mix(in srgb, var(--main) 12%, var(--sheet)); }
 
   & .journal-line, & .journal-line:last-child {
-    grid-template-columns: var(--ledger-time-column) minmax(0,1fr) auto;
+    grid-template-columns: var(--ledger-time-column) minmax(0,1fr);
     gap: 0;
     margin: 0 var(--gutter);
     padding: calc(var(--entry-gap) / 2 + 1px) 0;
   }
+  & .ledger-time-status { min-width: 0; overflow-wrap: anywhere; }
+  & .ledger-time-status time { display: block; }
   & .journal-line + .journal-line { border-top: 1px solid var(--line); }
   & .journal-line .journal-copy { grid-column: 2; }
   & .journal-copy .jd-entry, & .journal-line time {
@@ -79,7 +81,11 @@
   & .journal-line small {
     padding: 0;
     color: var(--main);
-    margin: 0 0 0 8px;
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
     line-height: calc((var(--text-size) - 1px) * 1.48);
     font-weight: 500;
     background: none;

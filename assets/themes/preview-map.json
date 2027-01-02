@@ -3,8 +3,8 @@
   "catalogSource": {
     "repository": "just-did/just-did-theme-registry",
     "ref": "release-state",
-    "commit": "c435508c01138b2f385b2096e1304b3b36dbb34a",
-    "sha256": "f2436bcdb88686808cffe87058dbb5a984cde9f4cc1ebc5e0ec37de42a6054d7"
+    "commit": "65d06fcd3d147062d79c1eeb46d30d0270128f51",
+    "sha256": "cec57a8e204020c43043340a2cb752a1bc798e5fbae1a290a360812aa676acec"
   },
   "previews": [
     {
@@ -20,7 +20,7 @@
     {
       "id": "justdid.list",
       "path": "list/index.html",
-      "previewVersion": "1.0.2",
+      "previewVersion": "1.0.3",
       "nameEn": "Minimal List Style",
       "descriptionZh": "干净清单布局，让时间和记录内容一目了然。",
       "descriptionEn": "A quiet list layout with clear times and focused entries.",
